@@ -46,7 +46,7 @@ V = dict(
     presepe="tpWv9IUVo1Q",
 )
 # ID di un video qualsiasi della playlist, usato solo per l'immagine di anteprima
-PLTHUMB = dict(lwas_list="", rallegrati_list="pd_WPPrkkUs", bibbia_list="TBaQmd4XdCM")
+PLTHUMB = dict(lwas_list="", rallegrati_list="pd_WPPrkkUs", bibbia_list="")
 
 # ---------------------------------------------------------------- TESTI
 UI = dict(
