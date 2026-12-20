@@ -44,6 +44,8 @@ V = dict(
     bibbia_list="PLsX01tEq6gVeDG4ToFZ_rXsbAADubudOU",
     presepe="tpWv9IUVo1Q",
 )
+# ID di un video qualsiasi della playlist, usato solo per l'immagine di anteprima
+PLTHUMB = dict(lwas_list="", rallegrati_list="pd_WPPrkkUs", bibbia_list="TBaQmd4XdCM")
 
 # ---------------------------------------------------------------- TESTI
 UI = dict(
@@ -170,42 +172,40 @@ T["narr_cap2"] = dict(
 
 T["bio_title"] = dict(en="Biography", it="Biografia", es="Biografía")
 T["bio_text"] = dict(
-    en="""Angelo Iossa, known simply as Iossa, was born in Caserta, Italy, in 1987, and stands as a versatile Singer, Songwriter, and Producer. As a Christian music artist, he draws inspiration from a diverse range of genres and styles. His journey unfolded in 2009 with a notable appearance on the talent TV show "Amici di Maria De Filippi," followed by a role in the musical "C'Era Una Volta… Scugnizzi” in 2010.
+    en="""Angelo Iossa, known as Iossa, comes from the small town of Villa Literno, a few kilometres from Naples, and is an Italian singer, songwriter and producer. As a Catholic Christian music artist rooted in contemporary popular music, in his works he sings in Italian, Neapolitan, English or Spanish, according to the cultural and stylistic expression of each project.
 
-Post-musical, Angelo steered his performances and songwriting toward Electronic Dance Music, collaborating with various DJs and Producers. One of his standout EDM tracks, "Surrender," co-produced with Daddy’s Groove and Mindshake, gained significant popularity in 2013, thanks to David Guetta featuring and performing the song in his shows, with Iossa joining him on stage.
+He began his artistic path in 2009 on the Italian talent show “Amici di Maria De Filippi” and then took part in the musical “C’Era Una Volta… Scugnizzi” in 2010.
 
-In 2015, Angelo released the acoustic session "Unplugged Live" as an album, featuring Emilio “Milo” Lanza, showcasing his musical diversity with the soulful ballad “Here I Am” following soon after.
+After that, Angelo focused on electronic music, collaborating with various DJs and producers. One of his hits in this genre, “Surrender”, co-produced with Daddy’s Groove and Mindshake, became popular in 2013 thanks to David Guetta, who included it in his shows and shared the stage with Iossa.
 
-Taking a significant step in his musical journey, Angelo released his first studio album, "Life Will Always Shine," in 2019 under Aftertouch Music, led by the Grammy-nominated producer Roger Ryan.
+He released his first live album, “Unplugged Live”, in 2015, and his first studio album, “Life Will Always Shine”, in 2019.
 
-In the pursuit of a more introspective connection with his Christian faith, Angelo chose a temporary hiatus from the stage lights to focus on his roles as a husband, father, and engaged community member in Naples. He actively contributes to nurturing and mentoring the new generation of talents in the city.
+Seeking a deeper connection with his faith, Angelo chose a short break from the spotlight to focus on his family and support new talents in Naples, where he lived for 10 years.
 
-Co-founding "Cantàmmo a Gesù!," one of Naples' pioneering Catholic music and musical theatre production companies, Angelo collaborates with a dedicated group of professionals, sharing his faith and dreams. Together, they work in the name of God to create meaningful and inspiring artistic expressions.
+As co-founder of “Cantàmmo a Gesù!”, a Catholic music company in Naples, Angelo created content unique in its genre, with the aim of evangelization. The Cantàmmo a Gesù! catalogue includes two musicals and a great many albums with international and national Catholic music hits, such as “M’ Shalem” and “Figlio di Re”, and Iossa’s discography is enriched with many more gems, as well as new collaborations with artists and producers such as Roger Ryan and Jonatan Narváez.
 
-Angelo Iossa is currently based in Argentina with his family.""",
-    it="""Angelo Iossa, noto semplicemente come Iossa, è nato a Caserta nel 1987 ed è un versatile cantante, cantautore e produttore. Artista di musica cristiana, trae ispirazione e influenze da un vasto range di generi e stili musicali.
+Since 2023, Angelo Iossa has lived in Tandil, Argentina, with his family. He sings among the tenors of the Coro Estable de Tandil and studies lyric singing and piano at the Isaías Orbe Conservatory. In his music studio, called Madre Del Canto Nuovo, in the city centre, he puts his gifts at the service of local artists through record production, collaborations, music education and artistic development.""",
+    it="""Angelo Iossa, conosciuto come Iossa, è originario del piccolo paese di Villa Literno, a pochi chilometri da Napoli, ed è un cantante, compositore e produttore italiano. Come artista di musica cristiana cattolica di radice popolare contemporanea, nelle sue opere lo si ascolta cantare in italiano, napoletano, inglese o spagnolo, secondo l’espressione culturale e stilistica di ciascun progetto.
 
-Il suo percorso è incominciato nel 2009 con un'apparizione significativa nel talent show televisivo "Amici di Maria De Filippi", seguita da un ruolo nel musical "C'Era Una Volta... Scugnizzi" nel 2010.
+Ha iniziato il suo percorso artistico nel 2009 nel talent show italiano “Amici di Maria De Filippi” e ha poi partecipato al musical “C’Era Una Volta… Scugnizzi” nel 2010.
 
-Dopo l'esperienza del musical, Angelo ha diretto la sua attenzione verso la Musica Dance Elettronica, collaborando con vari DJ e produttori. Uno dei suoi brani più noti, "Surrender", co-prodotto con Daddy’s Groove e Mindshake, ha ottenuto una significativa popolarità nel 2013, grazie alla "spinta" di David Guetta, che Iossa ha accompagnato sul palco in diverse occasioni.
+Dopo di ciò, Angelo si è concentrato sulla musica elettronica, collaborando con vari DJ e produttori. Uno dei suoi successi in questo genere, “Surrender”, co-prodotto con Daddy’s Groove e Mindshake, è diventato popolare nel 2013 grazie a David Guetta, che lo ha inserito nei suoi show e ha condiviso il palco con Iossa.
 
-Nel 2015, Angelo ha pubblicato una sessione acustica dei suoi primi brani dance, "Unplugged Live", con la partecipazione di Emilio “Milo” Lanza, e mostrato la sua versatilità musicale con la soulful ballad "Here I Am" che è seguita poco dopo.
+Pubblica il suo primo album dal vivo, “Unplugged Live”, nel 2015, e il suo primo album in studio, “Life Will Always Shine”, nel 2019.
 
-Compiendo un passo significativo nel suo percorso musicale, Angelo ha realizzato il suo primo album da studio, "Life Will Always Shine", uscito nel 2019 sotto l'etichetta Aftertouch Music, guidata dal produttore nominato ai Grammy Roger Ryan, seguito da altri singoli vertenti a una graduale “conversione” alla Christian Music.
+Cercando una connessione più profonda con la sua fede, Angelo ha scelto una breve pausa dai riflettori per dedicarsi alla famiglia e sostenere i nuovi talenti a Napoli, dove ha vissuto per 10 anni.
 
-Nella riscoperta della sua fede cristiana, Angelo ha ridimensionato il suo percorso artistico per lasciare spazio alla famiglia e la comunità a Napoli: si dedica a nutrire ed educare la nuova generazione di talenti nella città, pur senza rinunciare a nuove pubblicazioni auto prodotte e nuove collaborazioni. Notevole il successo di calibro internazionale del canto “M’Shalem”, che ha confermato la sua vocazione di messaggero per l’evangelizzazione.
+Come co-fondatore di “Cantàmmo a Gesù!”, una compagnia di musica cattolica a Napoli, Angelo è stato creatore di contenuti unici nel loro genere, con l’obiettivo dell’evangelizzazione. Il catalogo di Cantàmmo a Gesù! conta due musical e moltissimi dischi con successi internazionali e nazionali di musica cattolica, come “M’ Shalem” e “Figlio di Re”, e la discografia di Iossa si arricchisce di molte altre perle, oltre a nuove collaborazioni con artisti e produttori come Roger Ryan e Jonatan Narváez.
 
-Co-fondatore di "Cantàmmo a Gesù!", una delle iniziative di creazione di contenuti cattolici più innovative di Napoli, Angelo è produttore, autore, interprete, curatore e direttore artistico, ma principalmente è al servizio di un'equipe di professionisti e aspiranti artisti, con cui condivide la sua fede e i suoi sogni.
-
-Insieme, lavorano nel nome di Dio per lasciare nel mondo un impatto che profuma di santità.
-
-Attualmente, Angelo Iossa risiede in Argentina con la sua famiglia.""",
+Dal 2023, Angelo Iossa vive a Tandil, in Argentina, con la sua famiglia. È corista tra i tenori del Coro Estable de Tandil e studente di canto lirico e pianoforte presso il Conservatorio Isaías Orbe. Nel suo studio di musica, intitolato Madre Del Canto Nuovo, nel centro della città, mette i suoi doni al servizio degli artisti locali con registrazioni di dischi, collaborazioni, educazione musicale e sviluppo artistico.""",
     es="""Angelo Iossa, conocido como Iossa, es originario del pequeño pueblo de Villa Literno, a pocos kilómetros de Nápoles, y es un cantante, compositor y productor italiano. Como artista de música cristiana católica de raíz popular contemporánea, en sus obras se le escucha cantar en italiano, napolitano, inglés o español, según la respectiva expresión cultural y estilística de cada proyecto.
 
 Comenzó su camino artístico en 2009 en el talent show italiano “Amici di Maria De Filippi” y después participó en el musical “C’Era Una Volta… Scugnizzi” en 2010.
+
 Luego de eso, Angelo se enfocó en la música electrónica, colaborando con varios DJs y productores. Uno de sus éxitos en este género, “Surrender”, coproducido con Daddy’s Groove y Mindshake, se hizo popular en 2013 gracias a David Guetta, quien la incluyó en sus shows y compartió el escenario con Iossa.
 
 Publica su primer álbum en vivo, “Unplugged Live” 2015, y su primer álbum de estudio, “Life Will Always Shine” 2019.
+
 Buscando una conexión más profunda con su fe, Angelo optó por un breve receso de los focos para centrarse en su familia y apoyar a nuevos talentos en Nápoles, donde vivió durante 10 años.
 
 Como cofundador de “Cantàmmo a Gesù!”, una compañía de música católica en Nápoles, Angelo fue creador de contenido único en su género, con el objetivo de la evangelización. El catálogo de Cantàmmo a Gesù! cuenta con dos musicales y muchísimos discos con éxitos internacionales y nacionales de música católica, como “M’ Shalem” y “Figlio di Re”, y la discografía de Iossa se enriquece con muchas joyas más, además de nuevas colaboraciones con artistas y productores como Roger Ryan y Jonatan Narváez.
@@ -246,7 +246,7 @@ def md(s):
 def paras(s):
     out = []
     for p in s.strip().split("\n\n"):
-        out.append("<p>" + md(p.strip().replace("\n", "<br>")) + "</p>")
+        out.append("<p>" + "<br>".join(md(x.strip()) for x in p.strip().split("\n")) + "</p>")
     return "".join(out)
 
 
@@ -254,7 +254,7 @@ def tr(d, tag="span", fmt=md):
     return "".join(f'<{tag} class="l" lang="{l}">{fmt(d[l])}</{tag}>' for l in LANGS)
 
 
-def yt(vid=None, lst=None, caption=None, label="YouTube"):
+def yt(vid=None, lst=None, caption=None, label="YouTube", thumb=None):
     if vid:
         href = f"https://www.youtube.com/watch?v={vid}"
         data = f'data-id="{vid}"'
@@ -266,9 +266,16 @@ def yt(vid=None, lst=None, caption=None, label="YouTube"):
     else:
         href = f"https://www.youtube.com/playlist?list={lst}"
         data = f'data-list="{lst}"'
-        inner = f'<span class="pl-title">{html.escape(caption or "")}</span>'
-        cls = "yt pl"
-    cap = f"<figcaption>{html.escape(caption)}</figcaption>" if (caption and vid) else ""
+        if thumb:
+            inner = (
+                f'<img src="https://i.ytimg.com/vi/{thumb}/hqdefault.jpg" alt="" '
+                f'loading="lazy" width="480" height="360">'
+            )
+            cls = "yt"
+        else:
+            inner = f'<span class="pl-title">{html.escape(caption or "")}</span>'
+            cls = "yt pl"
+    cap = f"<figcaption>{html.escape(caption)}</figcaption>" if (caption and (vid or thumb)) else ""
     return (
         f'<figure class="vid"><a class="{cls}" href="{href}" {data} '
         f'aria-label="{html.escape(label)}" target="_blank" rel="noopener">'
@@ -386,7 +393,7 @@ def build_index():
         f'<div class="lead">{tr(T["disc_intro"], "div", lambda s: "<p>" + md(s) + "</p>")}</div>'
         + f'<a class="btn" href="{L["spotify_artist"]}" target="_blank" rel="noopener">Spotify ↗</a>',
         yt(vid=V["mshalem_ac"], caption="M’SHALEM (2023)", label="M’Shalem (2023)")
-        + yt(lst=V["lwas_list"], caption="LIFE WILL ALWAYS SHINE (2019)", label="Life Will Always Shine (2019)")
+        + yt(lst=V["lwas_list"], thumb=PLTHUMB["lwas_list"], caption="LIFE WILL ALWAYS SHINE (2019)", label="Life Will Always Shine (2019)")
         + yt(vid=V["surrender"], caption="SURRENDER (2013)", label="Surrender (2013)"),
     ))
 
@@ -443,21 +450,21 @@ def build_index():
         f'<a class="btn ghost" href="{L["cantammo_yt"]}" target="_blank" rel="noopener">YouTube ↗</a></div>'
         ,
         yt(vid=V["c1"], label="Cantàmmo a Gesù!") + yt(vid=V["c2"], label="Cantàmmo a Gesù!") + yt(vid=V["c3"], label="Cantàmmo a Gesù!"),
-        photo=simg("cantammo-group.webp", 1600, 1066, "ph", "Cantàmmo a Gesù!"),
+        photo=simg("cantammo-group.webp", 1600, 1219, "ph", "Cantàmmo a Gesù!"),
     ))
 
     # MUSICALS
     secs.append(section(
         "musicals", f'<h2>{tr(T["musicals_title"])}</h2>',
         clamp(tr(T["musicals_text"], "div", paras)),
-        yt(lst=V["rallegrati_list"], caption="RALLÉGRATI! (2022)", label="Rallégrati! (2022)")
+        yt(lst=V["rallegrati_list"], thumb=PLTHUMB["rallegrati_list"], caption="RALLÉGRATI! (2022)", label="Rallégrati! (2022)")
         + yt(vid=V["mshalem_musical"], caption="M’SHALEM (2023)", label="M’Shalem (2023)"),
         photo=pic("musicals"),
     ))
 
     # NARRATION
     narr_media = (
-        yt(lst=V["bibbia_list"], caption="LA BIBBIA AUDIO", label="La Bibbia Audio")
+        yt(lst=V["bibbia_list"], thumb=PLTHUMB["bibbia_list"], caption="LA BIBBIA AUDIO", label="La Bibbia Audio")
         + '<figure class="vid">'
         + yt(vid=V["presepe"], label="Presepe Vivente").replace('<figure class="vid">', "").replace("</figure>", "")
         + f"<figcaption>{tr(T['narr_cap2'])}</figcaption></figure>"
