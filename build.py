@@ -20,6 +20,7 @@ L = dict(
     cantammo_yt="https://www.youtube.com/cantammoagesu",
     cantammo_site="https://www.cantammoagesu.com",
     mcn_site="https://www.madredelcantonuovo.musica.ar",
+    mcn_book="https://www.madredelcantonuovo.musica.ar/reservar",
     mcn_map="https://maps.app.goo.gl/ob9vDQBQcPEF6bf28",
     mail="mailto:info.iossa@gmail.com",
     soundcloud="https://soundcloud.com/iossaofficial",
@@ -402,7 +403,7 @@ def build_index():
         "artist-development",
         f'<h2>{tr(T["artist_title"])}</h2>',
         clamp(tr(T["artist_text"], "div", lambda s: "<p>" + md(s) + "</p>"))
-        + f'<a class="btn" href="{L["mail"]}">{tr(T["artist_cta"])}</a>',
+        + f'<a class="btn" href="{L["mcn_book"]}" target="_blank" rel="noopener">{tr(T["artist_cta"])}</a>',
         yt(vid=V["spero"], caption="SUD IN SOUND - SPERO (2020)", label="Sud in Sound - Spero (2020)"),
         photo=pic("artist"),
     ))
@@ -444,8 +445,7 @@ def build_index():
     # CANTAMMO A GESU
     secs.append(section(
         "cantammo-a-gesu", h2(NAV[5][1]),
-        simg("cantammo-logo.webp", 900, 552, "logo", "Cantàmmo a Gesù! Musica Cattolica Napoli")
-        + clamp(tr(T["cantammo_text"], "div", lambda s: "<p>" + md(s) + "</p>"))
+        clamp(tr(T["cantammo_text"], "div", lambda s: "<p>" + md(s) + "</p>"))
         + f'<div class="btns"><a class="btn" href="{L["cantammo_site"]}" target="_blank" rel="noopener">cantammoagesu.com ↗</a>'
         f'<a class="btn ghost" href="{L["cantammo_yt"]}" target="_blank" rel="noopener">YouTube ↗</a></div>'
         ,
