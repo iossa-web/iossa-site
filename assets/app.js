@@ -25,9 +25,11 @@
     menu.hidden = !open;
     d.body.classList.toggle('menu-open', open);
   }
-  btn.addEventListener('click', function () { toggle(menu.hidden); });
-  menu.addEventListener('click', function (e) { if (e.target.closest('a')) toggle(false); });
-  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) toggle(false); });
+  if (btn && menu) {
+    btn.addEventListener('click', function () { toggle(menu.hidden); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) toggle(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) toggle(false); });
+  }
 
   /* embed YouTube solo al tocco */
   d.addEventListener('click', function (e) {
