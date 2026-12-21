@@ -530,7 +530,15 @@ d.lang=l;d.className='js';}})();
 </head>
 <body>
 """
-    tail = '\n<script src="/assets/app.js" defer></script>\n</body>\n</html>\n'
+    tail = '''
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
+'''
     ui_json = (
         '<script type="application/json" id="ui">'
         '{"more":{"en":"%s","it":"%s","es":"%s"},"less":{"en":"%s","it":"%s","es":"%s"},'
