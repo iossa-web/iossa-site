@@ -669,7 +669,7 @@ def trilogy():
         st += f'<a href="{TRI_LINKS[k]}" target="_blank" rel="noopener" aria-label="{LABEL[k]}" title="{LABEL[k]}">{svg}</a>'
     st += "</div>"
     return (
-        f'<section class="sec"><div class="txt"><p>{tr(TRI_T["intro"])}</p></div>'
+        f'<section class="sec tri-intro"><div class="txt"><p>{tr(TRI_T["intro"])}</p></div>'
         f'<div class="trks">{cards}</div>{st}</section>'
     )
 
@@ -888,6 +888,10 @@ h1{font:650 clamp(2.3rem,8vw,4.4rem)/1.06 var(--f-disp);letter-spacing:-.005em;t
  .trk.tri{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:48px;align-items:center}
  .tri .fig{margin:0}
  .trk.tri:nth-child(even) .fig{order:2}
+ .sec.proj{max-width:50rem;margin-left:auto;margin-right:auto}
+ .hero .wrap>.hero-tx.tri-hero{margin-left:auto;margin-right:auto;text-align:center}
+ .tri-intro h2{text-align:center}
+ .tri-intro .txt{margin-left:auto;margin-right:auto;text-align:center;max-width:46rem}
 }
 """
 
@@ -989,7 +993,7 @@ def build():
   </div>
 </div></section>
 <div class="wrap">
-  <section class="sec"><h2>{tr(T["h_project"])}</h2><div class="txt">{intro}</div></section>
+  <section class="sec proj"><h2>{tr(T["h_project"])}</h2><div class="txt">{intro}</div></section>
   <section class="sec"><h2>{tr(T["ph3"])}</h2><p class="eps">{tr(T["ep_way_s"])}</p><div class="trks">{ph3}</div></section>
   <section class="sec"><h2>{tr(T["ph2"])}</h2><p class="eps">{tr(T["ep_truth_s"])}</p><div class="trks">{ph2}</div></section>
   <section class="sec"><h2>{tr(T["h_out"])}</h2><p class="eps">{tr(T["ep_life_s"])}</p><div class="trks">{tracks}</div></section>
@@ -1046,7 +1050,7 @@ def build_trilogy():
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
-  <div class="hero-tx"><p class="eyebrow">Dean Mark Hilario Enoza &amp; Iossa</p><h1>{tr(title)}</h1></div>
+  <div class="hero-tx tri-hero"><p class="eyebrow">Dean Mark Hilario Enoza &amp; Iossa</p><h1>{tr(title)}</h1></div>
 </div></section>
 <div class="wrap">
   {trilogy()}
