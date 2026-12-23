@@ -243,3 +243,40 @@ body.menu-open{overflow:hidden}
 .ds-sub a{position:relative;z-index:3;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b8b2ac66}
 .ds-sub a:hover,.ds-sub a:focus-visible{color:#fff;text-decoration-color:currentColor}
 .ds-lnk:hover .ds-cta{color:#fff}
+
+/* pagina Musica Cattolica in Argentina */
+.ar-hero{position:relative;overflow:hidden;min-height:min(70svh,520px);display:flex;align-items:flex-end;background:#0a0504;padding-top:var(--hdr)}
+.ar-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.ar-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a050499,#0a050400 35%,#0a0504 100%)}
+.ar-hin{position:relative;z-index:2;padding-bottom:36px}
+.ar-eb{margin:0 0 8px;font:600 .72rem/1.3 var(--f-head);letter-spacing:.16em;text-transform:uppercase;color:#d9a98a}
+.ar-hero h1{margin:0;font:800 clamp(2rem,7vw,4rem)/1.05 var(--f-head);text-transform:uppercase}
+.ar-intro{max-width:680px;padding:36px 0 8px}
+.ar-intro a{color:#d9a98a}
+.ar-sec{padding:36px 0 8px}
+.ar-sec h2{margin:0 0 8px;font:800 1.1rem/1.3 var(--f-head);letter-spacing:.08em;text-transform:uppercase}
+.ar-s{color:var(--muted);margin:0 0 20px}
+.ar-list{display:grid;gap:36px;margin-top:22px}
+.ar-song{display:grid;gap:18px;grid-template-columns:1fr}
+.ar-cov{position:relative;display:block;width:100%;aspect-ratio:1;border:0;padding:0;background:#000;cursor:pointer;border-radius:6px;overflow:hidden}
+.ar-cov img{width:100%;height:100%;object-fit:cover}
+.ar-if{border:0;aspect-ratio:16/9;height:auto}
+.ar-play{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:#0a0504cc;border:1px solid #d9a98a;color:#d9a98a;display:grid;place-items:center;font-size:.9rem;padding-left:3px}
+.ar-tb .meta{margin:0 0 4px;font:600 .68rem/1.3 var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:#d9a98a}
+.ar-tb h3{margin:0 0 6px;font:800 1.35rem/1.15 var(--f-head);text-transform:uppercase}
+.ar-by{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.ar-tx{margin:0 0 14px}
+.ar-act{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.ar .dts{display:grid;gap:0;margin-top:8px}
+.ar .dt{border-top:1px solid var(--line);padding:2px 0}
+.ar .dt summary{cursor:pointer;padding:12px 0;font:800 .72rem/1.2 var(--f-head);letter-spacing:.12em;text-transform:uppercase}
+.ar .pray{margin:0 0 14px;color:#eadfd2;font-size:.95rem}
+.ar .ly{white-space:pre-wrap;font:400 .95rem/1.55 var(--f-body);margin:0 0 14px;color:#eadfd2}
+.ar .cr{margin:0 0 14px;display:grid;gap:8px;font-size:.9rem}
+.ar .cr div{display:grid;grid-template-columns:9.5em 1fr;gap:10px}
+.ar .cr dt{color:var(--muted)}.ar .cr dd{margin:0}
+.ar-back{margin:48px 0}
+@media (min-width:860px){
+  .ar-song{grid-template-columns:320px 1fr;gap:36px;align-items:start}
+  .ar-sec{padding-top:56px}
+}
