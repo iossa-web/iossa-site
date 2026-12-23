@@ -430,7 +430,7 @@ def build_index():
     <h1 class="wm"><img src="/assets/iossa-wordmark.svg" alt="IOSSA" width="2082" height="1896" fetchpriority="high"></h1>
     <picture class="cut">
       <source media="(max-width:859px)" srcset="/images/hero-m.webp" width="1100" height="954">
-      <img src="/images/hero-d.webp" width="2960" height="1388" alt="" fetchpriority="high" decoding="async">
+      <img src="/images/hero-d.webp" width="2400" height="1384" alt="" fetchpriority="high" decoding="async">
     </picture>
   </div>
   <div class="hero-txt wrap">
