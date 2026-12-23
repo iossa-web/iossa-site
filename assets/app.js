@@ -73,4 +73,24 @@
   setLang(root.lang, false);
   window.addEventListener('load', updateClamps);
   window.addEventListener('resize', updateClamps);
+
+  /* carosello discografia */
+  [].forEach.call(d.querySelectorAll('[data-dcar]'), function (car) {
+    var tr = car.querySelector('.dtrack'), sl = [].slice.call(tr.children), dots = [].slice.call(car.parentNode.querySelectorAll('.ddots i'));
+    function cur() {
+      var c = tr.scrollLeft + tr.clientWidth / 2, best = 0, bd = 1e9;
+      sl.forEach(function (s, i) { var dd = Math.abs(s.offsetLeft + s.offsetWidth / 2 - c); if (dd < bd) { bd = dd; best = i; } });
+      return best;
+    }
+    function upd() { var n = cur(); dots.forEach(function (x, i) { x.className = i === n ? 'on' : ''; }); }
+    function go(i) {
+      i = Math.max(0, Math.min(sl.length - 1, i)); var s = sl[i];
+      tr.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - tr.clientWidth / 2, behavior: 'smooth' });
+    }
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(upd); }, { passive: true });
+    var p = car.querySelector('.prev'), n = car.querySelector('.next');
+    if (p) p.addEventListener('click', function () { go(cur() - 1); });
+    if (n) n.addEventListener('click', function () { go(cur() + 1); });
+    upd();
+  });
 })();

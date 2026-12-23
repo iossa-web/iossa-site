@@ -345,6 +345,60 @@ def contact_btn(kind, label, url):
 
 
 # ---------------------------------------------------------------- PAGINA
+DSLIDES = [
+    dict(k="dean", href="/JesusTheGreatIAM/",
+         lab=dict(en="with Dean Mark Hilario Enoza", it="con Dean Mark Hilario Enoza", es="con Dean Mark Hilario Enoza"),
+         title="Dean Mark Hilario Enoza",
+         txt=dict(en="Christian music in English, between rock and gospel.", it="Musica cristiana in inglese, tra rock e gospel.", es="Música cristiana en inglés, entre rock y gospel."),
+         sub="Jesus The Great I AM · Trinity Trilogy"),
+    dict(k="tib", lab=dict(en="Cinematic pop", it="Pop cinematico", es="Pop cinematográfico"), title="Tiberio Gracco",
+         txt=dict(en="Cinematic indie pop in English.", it="Pop cinematico e indie in inglese.", es="Pop indie cinematográfico en inglés.")),
+    dict(k="jon", lab=dict(en="Live acoustic", it="Acustico dal vivo", es="Acústico en vivo"), title="Jonatan Narváez",
+         txt=dict(en="Four Catholic songs in Spanish, recorded live and acoustic.", it="Quattro canzoni cattoliche in spagnolo, registrate in acustico dal vivo.", es="Cuatro canciones católicas en español, grabadas en acústico en vivo.")),
+    dict(k="porta", img="/images/cantammo-group.webp",
+         lab=dict(en="Live album · Cantàmmo a Gesù!", it="Album live · Cantàmmo a Gesù!", es="Álbum en vivo · Cantàmmo a Gesù!"), title="Una porta di speranza",
+         txt=dict(en="Catholic music in Italian and Neapolitan, in concert.", it="Musica cattolica in italiano e napoletano, in concerto.", es="Música católica en italiano y napolitano, en concierto.")),
+    dict(k="film", lab=dict(en="Soundtrack", it="Colonna sonora", es="Banda sonora"), title="Oltre lo schermo",
+         txt=dict(en="Emanuele Palumbo's short film, with my soundtrack. And my songs in Neapolitan.", it="Il cortometraggio di Emanuele Palumbo, con la mia colonna sonora. E le mie canzoni in napoletano.", es="El cortometraje de Emanuele Palumbo, con mi banda sonora. Y mis canciones en napolitano.")),
+    dict(k="dance", lab=dict(en="Dance and EDM", it="Dance ed EDM", es="Dance y EDM"), title="Surrender",
+         txt=dict(en="My collaborations in dance music, in English. With Unplugged Live.", it="Le mie collaborazioni nella musica dance, in inglese. Con Unplugged Live.", es="Mis colaboraciones en música dance, en inglés. Con Unplugged Live.")),
+    dict(k="lwas", lab=dict(en="Pop in English", it="Pop in inglese", es="Pop en inglés"), title="Life Will Always Shine",
+         txt=dict(en="English pop songs that tell stories through my values.", it="Canzoni pop in inglese che raccontano storie attraverso i miei valori.", es="Canciones pop en inglés que cuentan historias a través de mis valores.")),
+]
+DISCOVER = dict(en="Discover", it="Scopri", es="Descubrir")
+
+
+def disc_slide(s):
+    bg = ""
+    if s["k"] == "dean":
+        paints = "".join(f'<i style="background-image:url(/TrinityTrilogy/img/{n}.webp)"></i>' for n in ("masterpiece", "already-loved", "outpour"))
+        panels = "".join(f'<i style="background-image:url(/JesusTheGreatIAM/img/dean-{n}.jpg);animation-delay:{i*4}s"></i>' for i, n in enumerate(("born", "body", "healed", "table")))
+        bg = f'<div class="ds-paints" aria-hidden="true">{paints}</div><div class="ds-frame" aria-hidden="true">{panels}</div>'
+    elif s.get("img"):
+        bg = f'<div class="ds-img" style="background-image:url({s["img"]})" aria-hidden="true"></div>'
+    txt = (f'<div class="ds-txt"><span class="ds-lab">{tr(s["lab"])}</span><strong class="ds-title">{html.escape(s["title"])}</strong>'
+           f'<span class="ds-p">{tr(s["txt"])}</span>'
+           + (f'<span class="ds-sub">{html.escape(s["sub"])}</span>' if s.get("sub") else "")
+           + (f'<span class="ds-cta">{tr(DISCOVER)} →</span>' if s.get("href") else "") + "</div>")
+    cls = f'ds ds-{s["k"]}'
+    if s.get("href"):
+        return f'<a class="{cls}" href="{s["href"]}">{bg}{txt}</a>'
+    return f'<div class="{cls}">{bg}{txt}</div>'
+
+
+def disc_section():
+    slides = "".join(disc_slide(s) for s in DSLIDES)
+    dots = "".join('<i></i>' for _ in DSLIDES)
+    return (
+        '<section id="discography" class="sec disc"><div class="wrap">' + h2(NAV[0][1])
+        + f'<div class="lead">{tr(T["disc_intro"], "div", lambda s: "<p>" + md(s) + "</p>")}</div></div>'
+        f'<div class="dcar" data-dcar><div class="dtrack">{slides}</div>'
+        '<button type="button" class="dnav prev" aria-label="Prev">←</button><button type="button" class="dnav next" aria-label="Next">→</button></div>'
+        f'<div class="ddots" aria-hidden="true">{dots}</div></section>'
+    )
+
+
+
 def build_index():
     nav_links = "".join(
         f'<li><a href="#{sid}">{tr(lab)}</a></li>' for sid, lab in NAV
@@ -388,15 +442,8 @@ def build_index():
 
     secs = []
 
-    # DISCOGRAFIA
-    secs.append(section(
-        "discography", h2(NAV[0][1]),
-        f'<div class="lead">{tr(T["disc_intro"], "div", lambda s: "<p>" + md(s) + "</p>")}</div>'
-        + f'<a class="btn" href="{L["spotify_artist"]}" target="_blank" rel="noopener">Spotify ↗</a>',
-        yt(vid=V["mshalem_ac"], caption="M’SHALEM (2023)", label="M’Shalem (2023)")
-        + yt(lst=V["lwas_list"], thumb=PLTHUMB["lwas_list"], caption="LIFE WILL ALWAYS SHINE (2019)", label="Life Will Always Shine (2019)")
-        + yt(vid=V["surrender"], caption="SURRENDER (2013)", label="Surrender (2013)"),
-    ))
+    # DISCOGRAFIA (carosello di progetti)
+    secs.append(disc_section())
 
     # ARTIST DEVELOPMENT
     secs.append(section(
