@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Segnapunti</title>
+<script>if(location.pathname==='/segnapunti')location.replace('/segnapunti/')</script>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Segnapunti per partite tra due o più giocatori. Si scelgono i punti per vincere e il numero di giocatori, poi si inseriscono i punti di ciascuno, che si sommano al totale. Ogni giocatore ha una fascia colorata a tutta larghezza. Score counter, scoreboard, score keeper.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Segnapunti">
+<meta name="theme-color" content="#1b1620">
+<link rel="manifest" href="/segnapunti/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/segnapunti/icon-180.png">
+<style>
+:root{color-scheme:light;--ink:#1b1620;--bg:#ffcf33}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;border:0;border-radius:12px;min-height:48px}
+button{font-weight:500;padding:0 18px;background:var(--ink);color:#fff;cursor:pointer}
+button:active{opacity:.75}button:disabled{opacity:.35}
+input{background:#fff;padding:0 12px;width:100%}
+input::placeholder{color:#6d6674}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#setup{min-height:100%;display:flex;flex-direction:column}
+.q{flex:1;padding:28px max(20px,calc(50vw - 260px));display:flex;flex-direction:column;justify-content:center;gap:16px}
+.q label,.q h2{font-size:28px;line-height:1.1;font-weight:700;margin:0}
+.q+.q{background:#ff8266}
+#target{font-size:56px;font-weight:700;height:92px;text-align:center}
+.step{display:grid;grid-template-columns:76px 1fr 76px;align-items:center;text-align:center}
+.step button{height:76px;font-size:34px;padding:0}
+.step output{font-size:72px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+#err{margin:0;font-weight:500}
+#start{width:100%;min-height:60px;font-size:19px}
+</style>
+<form id="setup" novalidate>
+  <div class="q"><label for="target">A quanti punti si vince?</label>
+    <input id="target" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-describedby="err">
+    <p id="err" role="alert" hidden>Inserisci un numero maggiore di zero.</p></div>
+  <div class="q"><h2>Quanti giocatori?</h2>
+    <div class="step"><button type="button" id="less" aria-label="Un giocatore in meno">−</button><output id="count" aria-live="polite">2</output><button type="button" id="more" aria-label="Un giocatore in più">+</button></div>
+    <button id="start">Inizia</button></div>
+</form>
+<style>
+#game{min-height:100%;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:1;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:8px max(16px,calc(50vw - 340px))}
+h1{font-size:18px;font-weight:700;margin:0;flex:1 0 100%}
+header button{flex:1;background:#3a3342;min-height:44px;padding:0 14px;font-size:16px}
+header :focus-visible{outline-color:#fff}
+#rows{flex:1;display:flex;flex-direction:column}
+.p{flex:1 0 auto;padding:12px max(16px,calc(50vw - 340px));display:grid;grid-template-columns:minmax(0,1fr) 184px;gap:0 12px;align-content:center;align-items:center;scroll-margin-top:96px}
+.p .n{grid-column:1/-1;background:none;padding:0;min-height:44px;font-size:18px;font-weight:500;border-radius:4px;text-overflow:ellipsis}
+.t{font-size:clamp(44px,15vw,76px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.p .n::placeholder{color:var(--ink)}
+.p.long .t{font-size:clamp(28px,9vw,60px)}
+.p form{display:grid;grid-template-columns:1fr 1.05fr;gap:8px}
+.p form input{font-size:20px;text-align:center;padding:0 4px}
+.p form button{padding:0;font-size:16px}
+.l{grid-column:1/-1;font-size:15px;min-height:21px;margin-top:4px}
+.win{flex-grow:3}.win .t{font-size:clamp(80px,28vw,150px)}.win.long .t{font-size:clamp(44px,15vw,90px)}
+.v{font-size:32px;font-weight:700;text-align:right}
+</style>
+<main id="game" hidden>
+  <header><h1 id="goal"></h1><button id="undo">Annulla ultimo</button><button id="new">Nuova partita</button></header>
+  <div id="rows"></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='segnapunti',MAX=12;
+const C=['#ffcf33','#ff8266','#74c5ff','#ffabd2','#6fdcbc','#c8b0ff','#ffa845','#e6e0d6'];
+// log: [indice giocatore, punti]; i totali si ricavano sempre da qui
+let s={on:false,target:'',n:2,names:[],log:[],draft:[]},arm=0;
+const total=i=>s.log.reduce((a,[p,v])=>p===i?a+v:a,0);
+const digits=v=>v.replace(/\D/g,'');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+const disarm=()=>{clearTimeout(arm);arm=0;$('new').textContent='Nuova partita'};
+
+function build(){
+  $('rows').replaceChildren(...Array.from({length:s.n},(_,i)=>{
+    const d=document.createElement('section');d.className='p';d.style.background=C[i%C.length];
+    d.innerHTML=`<input class="n" id="name${i}" maxlength="24" autocomplete="off" placeholder="Giocatore ${i+1}" aria-label="Nome del giocatore ${i+1}">
+      <div class="t" aria-live="polite"></div><div class="v" hidden>Vince!</div>
+      <form><input id="pts${i}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="Punti" aria-label="Punti da aggiungere, giocatore ${i+1}"><button>Aggiungi</button></form>
+      <div class="l"></div>`;
+    const name=d.querySelector('.n'),pts=d.querySelector('form input');
+    name.value=s.names[i]||'';pts.value=s.draft[i]||'';
+    name.oninput=()=>{s.names[i]=name.value;save()};
+    name.onkeydown=e=>{if(e.key==='Enter')name.blur()};
+    pts.oninput=()=>{pts.value=s.draft[i]=digits(pts.value);save()};
+    d.querySelector('form').onsubmit=e=>{
+      e.preventDefault();
+      const v=+digits(pts.value);
+      if(!v){pts.focus();return}
+      s.log.push([i,v]);s.draft[i]=pts.value='';pts.blur();disarm();save();draw();
+    };
+    return d;
+  }));
+}
+function draw(){
+  $('setup').hidden=s.on;$('game').hidden=!s.on;
+  if(!s.on){$('target').value=s.target;$('count').value=s.n;$('less').disabled=s.n<=2;$('more').disabled=s.n>=MAX;return}
+  $('goal').textContent='Si vince a '+s.target;
+  $('undo').disabled=!s.log.length;
+  const T=Array.from({length:s.n},(_,i)=>total(i)),w=T.findIndex(t=>t>=+s.target);
+  [...$('rows').children].forEach((d,i)=>{
+    const last=s.log.findLast(x=>x[0]===i);
+    d.querySelector('.t').textContent=T[i];
+    d.querySelector('.l').textContent=last?'Ultimi punti: +'+last[1]:'';
+    d.querySelector('form').hidden=w>=0;
+    d.querySelector('.v').hidden=w!==i;
+    d.classList.toggle('win',w===i);d.classList.toggle('long',T[i]>9999);
+  });
+  if(w>=0)$('rows').children[w].scrollIntoView({block:'nearest'});
+}
+$('target').oninput=e=>{e.target.value=s.target=digits(e.target.value);$('err').hidden=true;save()};
+$('less').onclick=()=>{s.n=Math.max(2,s.n-1);save();draw()};
+$('more').onclick=()=>{s.n=Math.min(MAX,s.n+1);save();draw()};
+$('setup').onsubmit=e=>{
+  e.preventDefault();
+  if(!+s.target){$('err').hidden=false;$('target').focus();return}
+  s.target=String(+s.target);s.on=true;s.log=[];s.draft=[];save();build();draw();scrollTo(0,0);
+};
+$('undo').onclick=()=>{s.log.pop();disarm();save();draw()};
+$('new').onclick=()=>{
+  const over=Array.from({length:s.n},(_,i)=>total(i)).some(t=>t>=+s.target);
+  if(s.log.length&&!over&&!arm){$('new').textContent='Confermi?';arm=setTimeout(disarm,3000);return}
+  disarm();s.on=false;s.log=[];s.draft=[];save();draw();scrollTo(0,0);
+};
+function boot(d){
+  let o=d&&d.log?d:null;
+  if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(o&&Array.isArray(o.log))s={...s,...o};
+  if(s.on)build();
+  draw();
+}
+const h=window.claude?.hot;
+h?.snapshot?.(()=>s);
+if(h?.ready)h.ready(boot);else boot(h?.data);
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/segnapunti/sw.js',{scope:'/segnapunti/'}).catch(()=>{})</script>
+</body></html>
