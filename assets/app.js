@@ -93,4 +93,12 @@
     if (n) n.addEventListener('click', function () { go(cur() + 1); });
     upd();
   });
+
+  /* barra in alto: trasparente in cima, sfumata dopo lo scroll */
+  (function () {
+    var top = d.querySelector('.top');
+    if (!top) return;
+    function f() { top.classList.toggle('sc', (window.scrollY || root.scrollTop) > 24); }
+    window.addEventListener('scroll', f, { passive: true }); f();
+  })();
 })();

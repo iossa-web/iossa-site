@@ -24,7 +24,8 @@ html[lang="es"] .l:not([lang="es"]){display:none!important}
 
 /* header */
 .top{position:fixed;inset:0 0 auto 0;height:var(--hdr);z-index:50;display:flex;align-items:center;justify-content:space-between;
-  padding:0 var(--gut);background:linear-gradient(#000c,#0000);backdrop-filter:blur(6px)}
+  padding:0 var(--gut);transition:background .25s}
+.top.sc{background:linear-gradient(#000c,#0000);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .brand{font:400 1.6rem/1 var(--f-disp);letter-spacing:.04em;text-decoration:none}
 .tools{display:flex;align-items:center;gap:14px}
 .langs{display:flex;gap:2px}
