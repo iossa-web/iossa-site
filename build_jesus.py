@@ -9,7 +9,7 @@ OUT = ROOT / "JesusTheGreatIAM" / "index.html"
 LANGS = ("en", "it", "es")
 BASE = "/JesusTheGreatIAM"
 LYR = json.loads((ROOT / "jesus_lyrics.json").read_text(encoding="utf-8"))
-STEMS = "https://stemsrecordings.com"
+STEMS = "https://stemsrecording.com"
 
 
 def tr(d, tag="span"):
@@ -148,7 +148,7 @@ TEAM = [
     (P("Voice and co-writing", "Voce e coautore", "Voz y coautor"), P("Iossa", "Iossa", "Iossa")),
     (P("Production", "Produzione", "Producción"), P("Dean Mark Hilario Enoza, Iossa, Stefano Formato", "Dean Mark Hilario Enoza, Iossa, Stefano Formato", "Dean Mark Hilario Enoza, Iossa, Stefano Formato")),
     (P("Recording, mix, mastering, guitars", "Registrazione, mix, mastering, chitarre", "Grabación, mezcla, masterización, guitarras"),
-     P('Stefano Formato · <a href="https://stemsrecordings.com" target="_blank" rel="noopener">STEMS Recording Studio</a>, Naples', 'Stefano Formato · <a href="https://stemsrecordings.com" target="_blank" rel="noopener">STEMS Recording Studio</a>, Napoli', 'Stefano Formato · <a href="https://stemsrecordings.com" target="_blank" rel="noopener">STEMS Recording Studio</a>, Nápoles')),
+     P('Stefano Formato · <a href="https://stemsrecording.com" target="_blank" rel="noopener">STEMS Recording Studio</a>, Naples · <a href="https://www.instagram.com/stems_recordingstudio" target="_blank" rel="noopener">Instagram</a>', 'Stefano Formato · <a href="https://stemsrecording.com" target="_blank" rel="noopener">STEMS Recording Studio</a>, Napoli · <a href="https://www.instagram.com/stems_recordingstudio" target="_blank" rel="noopener">Instagram</a>', 'Stefano Formato · <a href="https://stemsrecording.com" target="_blank" rel="noopener">STEMS Recording Studio</a>, Nápoles · <a href="https://www.instagram.com/stems_recordingstudio" target="_blank" rel="noopener">Instagram</a>')),
     (P("Piano and keyboards (some songs)", "Piano e tastiere (alcuni brani)", "Piano y teclados (algunas canciones)"), P("Roger Ryan", "Roger Ryan", "Roger Ryan")),
     (P("Drums", "Batteria", "Batería"), P("Simone Formato", "Simone Formato", "Simone Formato")),
     (P("Bass", "Basso", "Bajo"), P("Roberto Bozza", "Roberto Bozza", "Roberto Bozza")),
@@ -451,7 +451,6 @@ def build():
   <section class="sec"><h2>{tr(T["h_project"])}</h2><div class="txt">{intro}</div></section>
   <section class="sec"><h2>{tr(T["h_out"])}</h2><div class="trks">{tracks}<div class="fut"><p class="meta">{tr(T["next_t"])}</p><h3>{tr(T["next_n"])}</h3><p>{tr(T["next_d"])}</p></div></div></section>
   <section class="sec"><h2>{tr(T["h_team"])}</h2><dl class="team">{team}</dl></section>
-  <section class="sec"><h2>{tr(T["h_listen"])}</h2><div class="btns"><a class="btn" href="https://open.spotify.com/artist/1K9VuzbpQq3zxws6pjEp6V" target="_blank" rel="noopener">{tr(T["listen"])} ↗</a><a class="btn" href="{STEMS}" target="_blank" rel="noopener">{tr(T["stems"])} ↗</a></div></section>
 </div>
 </main>
 <div class="wrap foot">{tr(T["foot"])}</div>
