@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Genera JesusTheGreatIAM/index.html (pagina di lavoro EN/IT/ES, stesso meccanismo lingua del sito: <span class="l" lang="xx">)."""
 import html as _h
+import re
 import json
 from pathlib import Path
 
@@ -45,9 +46,9 @@ T = {
             "Cada canción tiene como portada una pintura de Dean, y cada pintura es un fragmento del rostro de Jesús. Cada canción está unida además a un título de Jesús y a una escena del Evangelio. Las doce pinturas juntas forman el retrato completo, que se revelará con la última canción.",
         ),
         P(
-            "The songs come out one at a time, in three EPs (The Way, The Truth, The Life) plus a final hymn. Four pieces are out so far, collected in the EP <i>Come to My Table</i>.",
-            "Le canzoni escono una alla volta, in tre EP (The Way, The Truth, The Life) più un inno finale. Finora sono usciti quattro tasselli, raccolti nell'EP <i>Come to My Table</i>.",
-            "Las canciones salen una a una, en tres EP (The Way, The Truth, The Life) más un himno final. Hasta ahora han salido cuatro piezas, reunidas en el EP <i>Come to My Table</i>.",
+            "The songs come out one at a time, in three EPs (The Way, The Truth, The Life) plus a final hymn. Four pieces are out so far, collected in the EP <i>Come to My Table</i>. The songs are being revealed from the last to the first, like a Christology from below. In the final track list the album runs from <i>My Lighthouse</i> to <i>Born To You</i>, with <i>Jesus The Great I AM</i> as the closing track.",
+            "Le canzoni escono una alla volta, in tre EP (The Way, The Truth, The Life) più un inno finale. Finora sono usciti quattro tasselli, raccolti nell'EP <i>Come to My Table</i>. Le canzoni vengono rivelate dall'ultima alla prima, come una cristologia dal basso. Nella tracklist finale l'album va da <i>My Lighthouse</i> a <i>Born To You</i>, con <i>Jesus The Great I AM</i> in coda a chiuderlo.",
+            "Las canciones salen una a una, en tres EP (The Way, The Truth, The Life) más un himno final. Hasta ahora han salido cuatro piezas, reunidas en el EP <i>Come to My Table</i>. Las canciones se van revelando de la última a la primera, como una cristología desde abajo. En la lista final, el álbum va de <i>My Lighthouse</i> a <i>Born To You</i>, con <i>Jesus The Great I AM</i> como tema de cierre.",
         ),
         P(
             "For Dean, the album is an answered prayer: that people everywhere would know how much Jesus loves them, and that He wants to meet them at every stage of life.",
@@ -94,6 +95,12 @@ T = {
     "stems": P("STEMS Recording Studio", "STEMS Recording Studio", "STEMS Recording Studio"),
     "video_t": P("Lyric video", "Lyric video", "Lyric video"),
     "buy": P("Original painting available for purchase", "Dipinto originale disponibile per l'acquisto", "Pintura original disponible para su compra"),
+    "ph2": P("Phase 2 · The Truth EP", "Fase 2 · The Truth EP", "Fase 2 · The Truth EP"),
+    "ph3": P("Phase 3 · The Way EP", "Fase 3 · The Way EP", "Fase 3 · The Way EP"),
+    "soon": P("Cover to be revealed", "Copertina da rivelare", "Portada por revelar"),
+    "play": P("Play", "Ascolta", "Escuchar"),
+    "close": P("Close player", "Chiudi il player", "Cerrar el reproductor"),
+    "trk_n": P("Track", "Brano", "Pista"),
     "more": P("Read more", "Leggi tutto", "Leer más"),
     "less": P("Read less", "Riduci", "Leer menos"),
     "back": P("← IOSSA", "← IOSSA", "← IOSSA"),
@@ -123,6 +130,8 @@ ROLES = {
     "daw": P("Software", "Software", "Software"),
     "art": P("Cover painting, illustration and layout", "Dipinto di copertina, illustrazione e grafica", "Pintura de portada, ilustración y diseño"),
     "len": P("Length", "Durata", "Duración"),
+    "main": P("Artists", "Artisti", "Artistas"),
+    "feat": P("Featured vocals", "Voce ospite", "Voz invitada"),
     "lang": P("Language of the lyrics", "Lingua del testo", "Idioma de la letra"),
 }
 DEAN, IOSSA, STEF = "Dean Mark Hilario Enoza", "Angelo Iossa", "Stefano Formato"
@@ -157,7 +166,7 @@ TEAM = [
 
 TRACKS = [
     dict(
-        img="dean-table", name="Come to My Table",
+        img="dean-table", n=9, name="Come to My Table",
         meta=P("EP · Aug 2026", "EP · ago 2026", "EP · ago 2026"),
         title=P("Jesus the Bread of Life", "Gesù, il Pane della Vita", "Jesús, el Pan de Vida"),
         scene=P("The Last Supper: the breaking of bread", "L'Ultima Cena: lo spezzare del pane", "La Última Cena: el partir del pan"),
@@ -178,7 +187,7 @@ TRACKS = [
         ),
     ),
     dict(
-        img="dean-body", name="As My Body Breaks",
+        img="dean-body", n=10, name="As My Body Breaks",
         meta=P("Single · Feb 2026", "Singolo · feb 2026", "Sencillo · feb 2026"),
         title=P("Jesus the Resurrection and the Life", "Gesù, la Risurrezione e la Vita", "Jesús, la Resurrección y la Vida"),
         scene=P("The Resurrection: light breaking out of the tomb", "La Risurrezione: la luce che esce dal sepolcro", "La Resurrección: la luz que sale del sepulcro"),
@@ -200,7 +209,7 @@ TRACKS = [
         ),
     ),
     dict(
-        img="dean-healed", name="Do You Want to Be Healed?",
+        img="dean-healed", n=11, name="Do You Want to Be Healed?",
         meta=P("Single · Jan 2026", "Singolo · gen 2026", "Sencillo · ene 2026"),
         title=P("Jesus the Healer", "Gesù, il Guaritore", "Jesús, el Sanador"),
         scene=P("The Pool of Bethesda", "La piscina di Betzaetà", "El estanque de Betesda"),
@@ -221,7 +230,7 @@ TRACKS = [
         ),
     ),
     dict(
-        img="dean-born", name="Born To You",
+        img="dean-born", n=12, name="Born To You",
         press=("Jesus is not merely a symbol of peace—He is Peace itself", "Your Music Hub", "https://yourmusichub.substack.com/p/born-to-you-where-sound-and-canvas"),
         art=("Jesus the Prince of Peace", P("acrylic on canvas", "acrilico su tela", "acrílico sobre lienzo")),
         meta=P("Single · Dec 2025", "Singolo · dic 2025", "Sencillo · dic 2025"),
@@ -249,6 +258,44 @@ REL = {
     11: ("dean-born", 0.3, "30%", "45%", "-3deg"),
 }
 
+
+BOOKS = {  # EN: (IT, ES)
+    "John": ("Gv", "Jn"), "1 John": ("1 Gv", "1 Jn"), "Psalm": ("Sal", "Sal"), "Isaiah": ("Is", "Is"), "Luke": ("Lc", "Lc"),
+    "Exodus": ("Es", "Éx"), "Hebrews": ("Eb", "Heb"), "Matthew": ("Mt", "Mt"), "Mark": ("Mc", "Mc"), "Genesis": ("Gn", "Gn"),
+    "Ephesians": ("Ef", "Ef"), "Revelation": ("Ap", "Ap"), "Hosea": ("Os", "Os"), "Jeremiah": ("Ger", "Jer"),
+    "Lamentations": ("Lam", "Lm"), "Romans": ("Rm", "Ro"), "2 Corinthians": ("2 Cor", "2 Co"), "James": ("Gc", "Stg"), "Micah": ("Mic", "Mi"),
+}
+
+
+def scrP(en):
+    refs = re.split(r", (?=(?:[1-3] )?[A-Z])", en)
+    out = {"en": [], "it": [], "es": []}
+    for r in refs:
+        m = re.match(r"((?:[1-3] )?[A-Za-z]+) (.+)$", r)
+        b, v = m.group(1), m.group(2)
+        out["en"].append(f"{b} {v}")
+        out["it"].append(f"{BOOKS[b][0]} {v.replace(':', ',')}")
+        out["es"].append(f"{BOOKS[b][1]} {v.replace(':', ',')}")
+    return P(*[" · ".join(out[k]) for k in ("en", "it", "es")])
+
+
+SCR = {
+    "My Lighthouse": "John 8:12, Psalm 27:1, Psalm 119:105, John 1:4-5",
+    "Red": "John 1:29, John 10:9, Exodus 12:13, Hebrews 10:19-22",
+    "Lost Then Found": "Luke 15:4-7, John 10:11-14, Psalm 23:1-3, Isaiah 53:6",
+    "I Choose You": "John 15:1-5, Ephesians 5:25-27, Revelation 19:6-9, Hosea 2:19-20",
+    "I See You": "Matthew 1:23, Psalm 139:1-12, Genesis 16:13, Isaiah 43:1-2",
+    "Learning Love": "John 14:6, Matthew 11:28-30, Luke 24:27, 1 John 4:10-11",
+    "Tomorrow Needs You": "Revelation 22:16, Lamentations 3:22-23, Psalm 34:18, Jeremiah 29:11",
+    "Trust In Me": "Jeremiah 1:5-8, John 6:68, Psalm 1:1-3, Isaiah 55:10-11",
+    "Come to My Table": "John 6:35, Psalm 34:8, Isaiah 55:1-3, Luke 22:19-20",
+    "As My Body Breaks": "John 11:25-26, 2 Corinthians 4:16-18, Romans 8:11, Psalm 73:26",
+    "Do You Want to Be Healed?": "John 5:1-9, Psalm 147:3, Mark 10:46-52, James 5:13-16",
+    "Born To You": "Isaiah 9:6, Luke 2:10-14, John 1:14, Micah 5:2",
+}
+
+for _t in TRACKS:
+    _t["scr"] = scrP(SCR[_t["name"]])
 
 BYIMG = {t["img"]: t for t in TRACKS}
 
@@ -323,8 +370,81 @@ def track(t):
     return (
         f'<article class="trk"><figure class="fig"><img class="th" src="{BASE}/img/{t["img"]}.jpg"{zoom_attrs(t)} loading="lazy" width="800" height="600">{cap}</figure>'
         f'<div class="tb"><p class="meta">{tr(t["meta"])}</p><h3>{t["name"]}</h3><p class="tx">{tr(t["text"])}</p>{pq}<dl>{dl}</dl>{q}'
-        f'<div class="dts">{lyrics}{pr}{cr}</div></div></article>'
+        f'<div class="dts">{lyrics}{pr}{cr}</div>{play_btn(t["n"], t["name"])}</div></article>'
     )
+
+
+def lcredits(song, lyr, mus, drums, bass, keys, length, prog=None, feat=None):
+    prog = prog or f"{IOSSA}, {STEF}"
+    rows = [("songwriters", song), ("lyrics", lyr), ("music", mus)]
+    rows += [("arr", f"{IOSSA}, {STEF}"), ("vocarr", IOSSA),
+             ("prod", f"{DEAN}, {IOSSA}, {STEF}"), ("exec", DEAN), ("vocprod", IOSSA), ("prog", prog),
+             ("lead", IOSSA)]
+    if feat:
+        rows.append(("feat", feat))
+    rows += [("bgv", IOSSA), ("drums", drums), ("bass", bass), ("gtr", STEF), ("keys", keys),
+             ("rec", STEF), ("vrec", f"{IOSSA}, {STEF}"), ("mix", STEF), ("master", STEF),
+             ("studio", "STUDIO"), ("daw", "Logic Pro, Pro Tools"), ("len", length), ("lang", "LANG")]
+    return rows
+
+
+SIM, ROB, ROG = "Simone Formato", "Roberto Bozza", "Roger Ryan"
+D = DEAN
+LOCKED = [
+    dict(n=1, ph=3, name="My Lighthouse", idx=0,
+         jesus=P("The Light of the World", "La Luce del mondo", "La Luz del mundo"),
+         part=P("Upper head, right side", "Parte alta del capo, lato destro", "Parte alta de la cabeza, lado derecho"),
+         cred=lcredits(f"{D}, Joel Teo, {IOSSA}", f"{D}, Joel Teo, {IOSSA}", f"{D}, {IOSSA}", SIM, ROB, IOSSA, "5:19")),
+    dict(n=2, ph=3, name="Red", idx=1,
+         jesus=P("The Lamb of God and the Door", "L'Agnello di Dio e la Porta", "El Cordero de Dios y la Puerta"),
+         part=P("Upper head, centre", "Parte alta del capo, al centro", "Parte alta de la cabeza, al centro"),
+         cred=lcredits(f"{D}, Gabriel Im, John DeCruz, Max Jordan Tan, {IOSSA}", f"{D}, Gabriel Im, John DeCruz, Max Jordan Tan, {IOSSA}", D, SIM, ROB, IOSSA, "3:31",
+                       prog=f"{SIM}, {IOSSA}, {STEF}")),
+    dict(n=3, ph=3, name="Lost Then Found", idx=2,
+         jesus=P("The Good Shepherd", "Il Buon Pastore", "El Buen Pastor"),
+         part=P("Upper head, left side", "Parte alta del capo, lato sinistro", "Parte alta de la cabeza, lado izquierdo"),
+         cred=lcredits(f"{D}, Gabriel Im, John DeCruz, {IOSSA}", f"{D}, Gabriel Im, John DeCruz, {IOSSA}", f"{D}, Gabriel Im, John DeCruz, {IOSSA}", SIM, ROB, IOSSA, "4:20")),
+    dict(n=4, ph=3, name="I Choose You", idx=3,
+         jesus=P("The Bridegroom and the True Vine", "Lo Sposo e la Vera Vite", "El Esposo y la Vid verdadera"),
+         part=P("Upper right ear and upper cheek", "Orecchio destro in alto e guancia alta", "Oreja derecha superior y mejilla superior"),
+         cred=[("main", f"{IOSSA}, Kim Iglesia, {D}")] + lcredits(f"{D}, Joelle Foong, Shardei Bueno, Ashley Ler…", f"{D}, Joelle Foong, Shardei Bueno, Ashley Ler…", D, SIM, ROB, IOSSA, "4:29", feat="Kim Iglesia")),
+    dict(n=5, ph=2, name="I See You", idx=4,
+         jesus=P("Emmanuel", "Emmanuele", "Emanuel"),
+         part=P("The eyes", "Gli occhi", "Los ojos"),
+         cred=lcredits(f"{D}, {IOSSA}", f"{D}, {IOSSA}", f"{D}, {IOSSA}", SIM, ROB, IOSSA, "3:32")),
+    dict(n=6, ph=2, name="Learning Love", idx=5,
+         jesus=P("The Teacher, the Way, the Truth and the Life", "Il Maestro, la Via, la Verità e la Vita", "El Maestro, el Camino, la Verdad y la Vida"),
+         part=P("Upper left ear and cheek", "Orecchio sinistro in alto e guancia", "Oreja izquierda superior y mejilla"),
+         cred=lcredits(f"{IOSSA}, {D}", f"{IOSSA}, {D}", IOSSA, SIM, ROB, IOSSA, "5:25")),
+    dict(n=7, ph=2, name="Tomorrow Needs You", idx=6,
+         jesus=P("The Morning Star", "La Stella del Mattino", "La Estrella de la Mañana"),
+         part=P("Lower right cheek and lower left ear", "Guancia destra in basso e orecchio sinistro in basso", "Mejilla derecha inferior y oreja izquierda inferior"),
+         cred=lcredits(f"{D}, Ashley Seah, {IOSSA}, Believer Baeha", f"{D}, Ashley Seah, {IOSSA}", f"{D}, Ashley Seah, {IOSSA}, Believer Baeha", SIM, ROB, IOSSA, "3:16",
+                       prog=f"{SIM}, {IOSSA}, {STEF}")),
+    dict(n=8, ph=2, name="Trust In Me", idx=7,
+         jesus=P("The Word of Life", "La Parola di Vita", "La Palabra de Vida"),
+         part=P("Nose and mouth", "Naso e bocca", "Nariz y boca"),
+         cred=lcredits(IOSSA, IOSSA, IOSSA, None, None, ROG, "5:55")),
+]
+
+
+def locked_card(t):
+    r, c = divmod(t["idx"], 3)
+    dl = (f'<div><dt>{tr(T["lbl_title"])}</dt><dd>{tr(t["jesus"])}</dd></div>'
+          f'<div><dt>{tr(T["lbl_part"])}</dt><dd>{tr(t["part"])}</dd></div>'
+          f'<div><dt>{tr(T["lbl_scr"])}</dt><dd>{tr(scrP(SCR[t["name"]]))}</dd></div>')
+    cr = f'<details class="dt"><summary>{tr(T["credits"])}</summary><dl class="cr">{credit_rows(t)}</dl></details>'
+    return (
+        f'<article class="trk lock"><figure class="fig"><div class="bl" style="background-position:{c * 50}% {r * 100 / 3:.3f}%" aria-hidden="true"></div>'
+        f'<span class="lk">{tr(T["soon"])}</span></figure>'
+        f'<div class="tb"><p class="meta">{tr(T["trk_n"])} {t["n"]}</p><h3>{t["name"]}</h3><dl>{dl}</dl>'
+        f'<div class="dts">{cr}</div>{play_btn(t["n"], t["name"])}</div></article>'
+    )
+
+
+def play_btn(n, name):
+    return (f'<button class="sc" type="button" data-n="{n}" data-name="{_h.escape(name, quote=True)}">'
+            f'<span aria-hidden="true">▶</span> {tr(T["play"])}</button>')
 
 
 CSS = """
@@ -435,6 +555,17 @@ img[data-full]{cursor:zoom-in}
 .trk dt{color:var(--muted);font:700 .66rem/1.5 var(--f-head);letter-spacing:.1em;text-transform:uppercase}
 .trk dd{margin:0}
 @media (min-width:900px){.trk{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr)}.trk .fig{align-self:start}.trk .th{aspect-ratio:4/3;height:auto}.trk .tb{padding:22px 24px}}
+.lock .fig{aspect-ratio:4/3;background:#111}
+.lock .bl{position:absolute;inset:-10%;background:url(/JesusTheGreatIAM/img/dean-ghost.jpg) 0 0/300% 400% #1a1a1a;filter:blur(14px) saturate(.8) brightness(.8);transform:scale(1.1)}
+.lock .lk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 .72rem/1.3 var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#000a;border:1px solid #fff4;border-radius:99px;padding:9px 14px;white-space:nowrap}
+.lock .th{display:none}
+@media (min-width:900px){.lock .fig{aspect-ratio:4/3;height:auto}}
+.sc{margin-top:14px;font:800 .72rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);background:#0008;border:1px solid #fff4;border-radius:99px;padding:11px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.sc:hover{border-color:var(--accent)}.sc span{color:var(--accent)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#000e;border-top:1px solid #fff3;padding:8px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;gap:10px;align-items:center}
+.dock[hidden]{display:none}
+.dock iframe{flex:1;min-width:0;height:120px;border:0}
+.dock button{flex:0 0 auto;background:none;border:1px solid #fff4;color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer}
 .fut{border:1px dashed #ffffff40;border-radius:12px;padding:18px;color:var(--muted)}
 .fut .meta{font:800 .66rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
 .fut h3{font:700 1.25rem/1.2 var(--f-head);margin:0 0 8px;color:var(--fg)}
@@ -465,6 +596,23 @@ var m=document.querySelector('.mos'),rep=document.querySelector('.rep');
 function play(){m.classList.remove('on');void m.offsetWidth;requestAnimationFrame(function(){m.classList.add('on')})}
 requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('on')})});
 rep.addEventListener('click',play);
+var SC_URL='https://soundcloud.com/iossaofficial/sets/jesus-the-great-i-am/s-YHu6zeIBlTz',dock=document.querySelector('.dock'),scw=null,scReady=false,scQueue=null,scMap=null;
+function norm(x){return (x||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function scGo(n,name){if(!scw)return;
+ function skipTo(){var i=(scMap&&scMap[norm(name)]!=null)?scMap[norm(name)]:n-1;scw.skip(i);scw.play();}
+ if(scMap){skipTo();}else{scw.getSounds(function(a){scMap={};a.forEach(function(o,k){scMap[norm(o.title)]=k;scMap[norm(o.title).replace(/^[0-9]+/,'')]=k;});skipTo();});}}
+function scOpen(n,name){
+ dock.hidden=false;
+ if(scw){scGo(n,name);return;}
+ scQueue=[n,name];
+ var f=document.createElement('iframe');f.allow='autoplay';f.title='SoundCloud';
+ f.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(SC_URL)+'&color=%23e0463a&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false';
+ dock.insertBefore(f,dock.firstChild);
+ var sc=document.createElement('script');sc.src='https://w.soundcloud.com/player/api.js';
+ sc.onload=function(){scw=SC.Widget(f);scw.bind(SC.Widget.Events.READY,function(){var q=scQueue;scQueue=null;if(q)scGo(q[0],q[1]);});};
+ document.head.appendChild(sc);}
+[].forEach.call(document.querySelectorAll('.sc'),function(b){b.addEventListener('click',function(){scOpen(+b.dataset.n,b.dataset.name)})});
+dock.querySelector('button').addEventListener('click',function(){if(scw)scw.pause();dock.hidden=true;});
 var lb=document.querySelector('.lb'),lbi=lb.querySelector('img'),lbc=lb.querySelector('.lbc'),cur=null,anim=null,E='cubic-bezier(.2,.8,.2,1)',RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function kf(S,T){var s=Math.max(S.width/T.width,S.height/T.height),ix=Math.max(0,(T.width-S.width/s)/2),iy=Math.max(0,(T.height-S.height/s)/2);
  var dx=(S.left+S.width/2)-(T.left+T.width/2),dy=(S.top+S.height/2)-(T.top+T.height/2);
@@ -504,6 +652,8 @@ def build():
     ps = [f"<p>{tr(p)}</p>" for p in T["intro"]]
     intro = "".join(ps[:2]) + f'<details class="rm"><summary><span class="mo">{tr(T["more"])}</span><span class="lo">{tr(T["less"])}</span></summary>' + "".join(ps[2:]) + "</details>"
     tracks = "".join(track(t) for t in TRACKS)
+    ph2 = "".join(locked_card(t) for t in LOCKED if t["ph"] == 2)
+    ph3 = "".join(locked_card(t) for t in LOCKED if t["ph"] == 3)
     team = "".join(f"<div><dt>{tr(k)}</dt><dd>{tr(v)}</dd></div>" for k, v in TEAM)
     desc = "Jesus – The Great I Am, an album-project by Dean Mark Hilario Enoza and Iossa: twelve paintings, thirteen songs, one face."
     page = f"""<!doctype html>
@@ -535,11 +685,14 @@ def build():
 </div></section>
 <div class="wrap">
   <section class="sec"><h2>{tr(T["h_project"])}</h2><div class="txt">{intro}</div></section>
-  <section class="sec"><h2>{tr(T["h_out"])}</h2><div class="trks">{tracks}<div class="fut"><p class="meta">{tr(T["next_t"])}</p><h3>{tr(T["next_n"])}</h3><p>{tr(T["next_d"])}</p></div></div></section>
+  <section class="sec"><h2>{tr(T["h_out"])}</h2><div class="trks">{tracks}</div></section>
+  <section class="sec"><h2>{tr(T["ph2"])}</h2><div class="trks">{ph2}</div></section>
+  <section class="sec"><h2>{tr(T["ph3"])}</h2><div class="trks">{ph3}</div></section>
   <section class="sec"><h2>{tr(T["h_team"])}</h2><dl class="team">{team}</dl></section>
 </div>
 </main>
 <div class="wrap foot">{tr(T["foot"])}</div>
+<div class="dock" hidden><button type="button" aria-label="Close">×</button></div>
 <div class="lb" hidden role="dialog" aria-modal="true"><button class="lbx" type="button" aria-label="Close">×</button><img alt=""><div class="lbc"></div></div>
 <script>{JS}</script>
 </body>
