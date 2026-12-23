@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Genera JesusTheGreatIAM/index.html (pagina di lavoro EN/IT/ES, stesso meccanismo lingua del sito: <span class="l" lang="xx">)."""
+import html as _h
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "JesusTheGreatIAM" / "index.html"
 LANGS = ("en", "it", "es")
 BASE = "/JesusTheGreatIAM"
+LYR = json.loads((ROOT / "jesus_lyrics.json").read_text(encoding="utf-8"))
+STEMS = "https://stemsrecordings.com"
 
 
 def tr(d, tag="span"):
@@ -31,9 +35,9 @@ T = {
             "<i>Jesus – The Great I Am</i> es un álbum de 13 canciones de Dean Mark Hilario Enoza e Iossa, una peregrinación espiritual hacia la verdad, la sanación y el propósito. 13 canciones, 13 nombres, 13 verdades. Cada canción revela uno de los nombres de Jesús, tomado de la Escritura, y muestra quién es Él: no solo Salvador, sino Pastor, Pan de Vida, Luz, Esposo y Rey.",
         ),
         P(
-            "The songs pair real human struggles with redemptive truth, and meet the listener wherever he or she is: in doubt, despair, sin or searching. The album is both evangelistic and devotional, for those meeting Jesus for the first time and for those who have walked with Him for years. The music moves between pop, intimate acoustic moments and rock, and is meant to be heard from the first song to the last as one unfolding story.",
-            "Le canzoni accostano lotte umane reali e verità che redime, e incontrano chi ascolta ovunque si trovi: nel dubbio, nella disperazione, nel peccato o nella ricerca. L'album è insieme evangelizzante e devozionale, per chi incontra Gesù per la prima volta e per chi lo segue da anni. La musica passa dal pop ai momenti acustici più intimi fino al rock, e va ascoltata dalla prima all'ultima canzone come un'unica storia.",
-            "Las canciones unen luchas humanas reales con una verdad que redime, y encuentran al oyente donde esté: en la duda, la desesperación, el pecado o la búsqueda. El álbum es a la vez evangelizador y devocional, para quien conoce a Jesús por primera vez y para quien lo sigue desde hace años. La música pasa del pop a los momentos acústicos más íntimos y al rock, y está pensada para escucharse de la primera a la última canción como una sola historia.",
+            "The songs pair real human struggles with redemptive truth, and meet the listener wherever he or she is: in doubt, despair, sin or searching. The album is both evangelistic and devotional, for those meeting Jesus for the first time and for those who have walked with Him for years. The music moves between pop, intimate acoustic moments and rock, and is meant to be heard from the first song to the last as one unfolding story. It is also a devotional: each song comes with Scripture to read and a prayer, so the album can be listened to, read and prayed.",
+            "Le canzoni accostano lotte umane reali e verità che redime, e incontrano chi ascolta ovunque si trovi: nel dubbio, nella disperazione, nel peccato o nella ricerca. L'album è insieme evangelizzante e devozionale, per chi incontra Gesù per la prima volta e per chi lo segue da anni. La musica passa dal pop ai momenti acustici più intimi fino al rock, e va ascoltata dalla prima all'ultima canzone come un'unica storia. È anche un devozionale: ogni canzone ha con sé brani della Scrittura da leggere e una preghiera, così l'album si può ascoltare, leggere e pregare.",
+            "Las canciones unen luchas humanas reales con una verdad que redime, y encuentran al oyente donde esté: en la duda, la desesperación, el pecado o la búsqueda. El álbum es a la vez evangelizador y devocional, para quien conoce a Jesús por primera vez y para quien lo sigue desde hace años. La música pasa del pop a los momentos acústicos más íntimos y al rock, y está pensada para escucharse de la primera a la última canción como una sola historia. Es también un devocional: cada canción viene con pasajes de la Escritura para leer y una oración, de modo que el álbum puede escucharse, leerse y orarse.",
         ),
         P(
             "Every song has a painting by Dean as its cover, and every painting is a piece of the face of Jesus. Each song is also tied to a title of Jesus and a scene from the Gospels. The twelve paintings together form the complete portrait, which will be revealed with the last song.",
@@ -79,8 +83,62 @@ T = {
         "Fonti: i documenti di concept e crediti dell'album, e Spotify. Pagina di lavoro, non indicizzata.",
         "Fuentes: los documentos de concepto y créditos del álbum, y Spotify. Página de trabajo, no indexada.",
     ),
+    "lyrics": P("Lyrics", "Testo", "Letra"),
+    "credits": P("Full credits", "Crediti completi", "Créditos completos"),
+    "prayer": P("Prayer", "Preghiera", "Oración"),
+    "lyr_draft": P(
+        "Draft text from the pre-production document. To be confirmed against the released version.",
+        "Testo provvisorio dal documento di pre-produzione. Da confermare con la versione pubblicata.",
+        "Texto provisional del documento de preproducción. Por confirmar con la versión publicada.",
+    ),
+    "stems": P("STEMS Recording Studio", "STEMS Recording Studio", "STEMS Recording Studio"),
+    "video_t": P("Lyric video", "Lyric video", "Lyric video"),
     "back": P("← IOSSA", "← IOSSA", "← IOSSA"),
 }
+
+ROLES = {
+    "songwriters": P("Songwriters", "Autori", "Autores"),
+    "lyrics": P("Words", "Parole", "Letra"),
+    "music": P("Music (melody)", "Musica (melodia)", "Música (melodía)"),
+    "arr": P("Arrangement", "Arrangiamento", "Arreglos"),
+    "vocarr": P("Vocal arrangement", "Arrangiamento vocale", "Arreglo vocal"),
+    "prod": P("Production", "Produzione", "Producción"),
+    "exec": P("Executive production", "Produzione esecutiva", "Producción ejecutiva"),
+    "vocprod": P("Vocal production", "Produzione vocale", "Producción vocal"),
+    "prog": P("Beats, programming, sound design", "Basi, programmazione, sound design", "Bases, programación, diseño sonoro"),
+    "lead": P("Lead vocals", "Voce solista", "Voz principal"),
+    "bgv": P("Backing vocals and choir", "Cori", "Coros"),
+    "drums": P("Drums", "Batteria", "Batería"),
+    "bass": P("Bass", "Basso", "Bajo"),
+    "gtr": P("Guitars", "Chitarre", "Guitarras"),
+    "keys": P("Piano and keyboards", "Piano e tastiere", "Piano y teclados"),
+    "rec": P("Recording", "Registrazione", "Grabación"),
+    "vrec": P("Vocal engineering", "Ingegneria vocale", "Ingeniería vocal"),
+    "mix": P("Mix", "Mix", "Mezcla"),
+    "master": P("Mastering", "Mastering", "Masterización"),
+    "studio": P("Studio", "Studio", "Estudio"),
+    "daw": P("Software", "Software", "Software"),
+    "art": P("Cover painting, illustration and layout", "Dipinto di copertina, illustrazione e grafica", "Pintura de portada, ilustración y diseño"),
+    "len": P("Length", "Durata", "Duración"),
+    "lang": P("Language of the lyrics", "Lingua del testo", "Idioma de la letra"),
+}
+DEAN, IOSSA, STEF = "Dean Mark Hilario Enoza", "Angelo Iossa", "Stefano Formato"
+
+
+def credits(song, lyr, mus, drums, bass, keys, length):
+    """righe di credito (ruolo, valore) dalla scheda crediti dell'album"""
+    return [
+        ("songwriters", song), ("lyrics", lyr), ("music", mus),
+        ("arr", f"{IOSSA}, {STEF}"), ("vocarr", IOSSA),
+        ("prod", f"{DEAN}, {IOSSA}, {STEF}"), ("exec", DEAN), ("vocprod", IOSSA),
+        ("prog", f"{IOSSA}, {STEF}"),
+        ("lead", IOSSA), ("bgv", IOSSA),
+        ("drums", drums), ("bass", bass), ("gtr", STEF), ("keys", keys),
+        ("rec", STEF), ("vrec", f"{IOSSA}, {STEF}"), ("mix", STEF), ("master", STEF),
+        ("studio", "STUDIO"), ("daw", "Logic Pro, Pro Tools"),
+        ("art", DEAN), ("len", length), ("lang", "LANG"),
+    ]
+
 
 TEAM = [
     (P("Concept, paintings, executive production", "Ideazione, dipinti, produzione esecutiva", "Concepto, pinturas, producción ejecutiva"),
@@ -88,7 +146,7 @@ TEAM = [
     (P("Voice and co-writing", "Voce e coautore", "Voz y coautor"), P("Iossa", "Iossa", "Iossa")),
     (P("Production", "Produzione", "Producción"), P("Dean Mark Hilario Enoza, Iossa, Stefano Formato", "Dean Mark Hilario Enoza, Iossa, Stefano Formato", "Dean Mark Hilario Enoza, Iossa, Stefano Formato")),
     (P("Recording, mix, mastering, guitars", "Registrazione, mix, mastering, chitarre", "Grabación, mezcla, masterización, guitarras"),
-     P("Stefano Formato · STEMS Recording Studio, Naples", "Stefano Formato · STEMS Recording Studio, Napoli", "Stefano Formato · STEMS Recording Studio, Nápoles")),
+     P('Stefano Formato · <a href="https://stemsrecordings.com" target="_blank" rel="noopener">STEMS Recording Studio</a>, Naples', 'Stefano Formato · <a href="https://stemsrecordings.com" target="_blank" rel="noopener">STEMS Recording Studio</a>, Napoli', 'Stefano Formato · <a href="https://stemsrecordings.com" target="_blank" rel="noopener">STEMS Recording Studio</a>, Nápoles')),
     (P("Piano and keyboards (some songs)", "Piano e tastiere (alcuni brani)", "Piano y teclados (algunas canciones)"), P("Roger Ryan", "Roger Ryan", "Roger Ryan")),
     (P("Drums", "Batteria", "Batería"), P("Simone Formato", "Simone Formato", "Simone Formato")),
     (P("Bass", "Basso", "Bajo"), P("Roberto Bozza", "Roberto Bozza", "Roberto Bozza")),
@@ -108,6 +166,13 @@ TRACKS = [
             "El clamor de quien ha probado todo lo que el mundo puede dar y sigue vacío, hasta que encuentra a Jesús, el Pan de Vida. Solo Cristo sacia el hambre más profunda del alma, y lo hace en su mesa, con plenitud, restauración y paz.",
         ),
         scr=P("John 6:35, 48 · Psalm 23:5 · Luke 22:19–20", "Gv 6,35.48 · Sal 23,5 · Lc 22,19-20", "Jn 6,35.48 · Sal 23,5 · Lc 22,19-20"),
+        lyr="table", draft=True,
+        cred=credits(f"{DEAN}, Iossa", f"{DEAN}, Iossa", f"{DEAN}, Iossa", "Simone Formato", "Roberto Bozza", "Roger Ryan", "3:49"),
+        prayer=P(
+            "Jesus, the Bread of Life, thank You for inviting me to Your table and filling the deepest hunger of my soul. Thank You for nourishing me with Your presence and truth. You are enough: Your love, grace, and Word satisfy me fully. Teach me to seek You daily, finding fullness only in You. In Jesus’ name we pray, Amen.",
+            "Gesù, Pane della Vita, grazie perché mi inviti alla tua tavola e sazi la fame più profonda della mia anima. Grazie perché mi nutri con la tua presenza e con la tua verità. Tu sei abbastanza: il tuo amore, la tua grazia e la tua Parola mi saziano pienamente. Insegnami a cercarti ogni giorno, trovando la pienezza solo in te. Nel nome di Gesù preghiamo. Amen.",
+            "Jesús, Pan de Vida, gracias por invitarme a tu mesa y saciar el hambre más profunda de mi alma. Gracias por alimentarme con tu presencia y tu verdad. Tú eres suficiente: tu amor, tu gracia y tu Palabra me sacian por completo. Enséñame a buscarte cada día y a encontrar la plenitud solo en ti. En el nombre de Jesús oramos. Amén.",
+        ),
     ),
     dict(
         img="dean-body", name="As My Body Breaks",
@@ -122,6 +187,13 @@ TRACKS = [
             "Un himno de fortaleza en el sufrimiento, anclado en el poder de la resurrección de Jesús. Mientras el cuerpo se debilita, la fe se profundiza y la vida eterna comienza: en Cristo la muerte no es el final, sino la puerta a la vida. Escrita junto a Jyel Tagbo.",
         ),
         scr=P("John 11:25–26 · Matthew 28:1–6", "Gv 11,25-26 · Mt 28,1-6", "Jn 11,25-26 · Mt 28,1-6"),
+        lyr="body", draft=False,
+        cred=credits(f"{DEAN}, Jyel Tagbo, {IOSSA}", f"{DEAN}, Jyel Tagbo", f"{DEAN}, {IOSSA}", "Simone Formato", "Roberto Bozza", IOSSA, "3:30"),
+        prayer=P(
+            "Jesus, Resurrection and Life, I exalt You for conquering death and offering eternal hope. Thank You for turning my suffering into a song and reminding me that even as my body breaks, my spirit rises in You. Teach me to live with the hope of resurrection and to comfort others with that same promise. In Your holy name we pray, Amen.",
+            "Gesù, Risurrezione e Vita, ti esalto perché hai vinto la morte e doni una speranza eterna. Grazie perché trasformi la mia sofferenza in un canto e mi ricordi che, anche mentre il mio corpo si spezza, il mio spirito risorge in te. Insegnami a vivere nella speranza della risurrezione e a consolare gli altri con la stessa promessa. Nel tuo santo nome preghiamo. Amen.",
+            "Jesús, Resurrección y Vida, te exalto porque venciste la muerte y ofreces esperanza eterna. Gracias por convertir mi sufrimiento en canción y recordarme que, aun cuando mi cuerpo se quiebra, mi espíritu se levanta en ti. Enséñame a vivir con la esperanza de la resurrección y a consolar a otros con esa misma promesa. En tu santo nombre oramos. Amén.",
+        ),
     ),
     dict(
         img="dean-healed", name="Do You Want to Be Healed?",
@@ -136,6 +208,13 @@ TRACKS = [
             "Una invitación tierna y personal de Jesús a quienes están heridos en el cuerpo o en el corazón. Revela su compasión y su poder para sanar, y pide confiar en quién es Él: el Sanador que restaura los corazones rotos y hace nuevas todas las cosas.",
         ),
         scr=P("John 5:1–9 · Mark 2:17 · Isaiah 53:5", "Gv 5,1-9 · Mc 2,17 · Is 53,5", "Jn 5,1-9 · Mc 2,17 · Is 53,5"),
+        lyr="healed", draft=False,
+        cred=credits(IOSSA, IOSSA, IOSSA, None, None, "Roger Ryan", "5:32"),
+        prayer=P(
+            "Jesus, our Healer, I honor You for seeing my brokenness and meeting me with compassion. Thank You for restoring my soul and lifting me from pain. I invite You into every broken place: make me whole again, Lord. In You, I find my healing and my peace. In You, nothing is impossible. Teach me to trust and believe that I can be healed. In Jesus’ name we pray, Amen.",
+            "Gesù, nostro Guaritore, ti onoro perché vedi la mia fragilità e mi incontri con compassione. Grazie perché restauri la mia anima e mi sollevi dal dolore. Ti invito in ogni luogo spezzato del mio cuore: rendimi di nuovo intero, Signore. In te trovo guarigione e pace. In te nulla è impossibile. Insegnami a fidarmi e a credere che posso essere guarito. Nel nome di Gesù preghiamo. Amen.",
+            "Jesús, nuestro Sanador, te honro porque ves mi quebranto y me recibes con compasión. Gracias por restaurar mi alma y levantarme del dolor. Te invito a cada lugar roto de mi vida: hazme íntegro de nuevo, Señor. En ti encuentro sanación y paz. En ti nada es imposible. Enséñame a confiar y a creer que puedo ser sanado. En el nombre de Jesús oramos. Amén.",
+        ),
     ),
     dict(
         img="dean-born", name="Born To You",
@@ -150,6 +229,9 @@ TRACKS = [
             "El nacimiento del Príncipe de la Paz: una paz que llega en silencio, no por la fuerza.",
         ),
         scr=P("Isaiah 9:6 · Luke 2:8–14 · John 1:14", "Is 9,6 · Lc 2,8-14 · Gv 1,14", "Is 9,6 · Lc 2,8-14 · Jn 1,14"),
+        lyr="born", draft=False,
+        cred=credits(IOSSA, IOSSA, IOSSA, None, None, "Roger Ryan", "4:45"),
+        prayer=None,
     ),
 ]
 
@@ -174,15 +256,41 @@ def mosaic():
     return h + "</div>"
 
 
+def credit_rows(t):
+    rows = ""
+    for k, v in t["cred"]:
+        if v is None:
+            continue
+        if v == "STUDIO":
+            val = f'<a href="{STEMS}" target="_blank" rel="noopener">Stems Recording Studio, Napoli</a>'
+        elif v == "LANG":
+            val = tr(P("English", "Inglese", "Inglés"))
+        else:
+            val = _h.escape(v)
+        rows += f"<div><dt>{tr(ROLES[k])}</dt><dd>{val}</dd></div>"
+    return rows
+
+
 def track(t):
     rows = [("lbl_title", t["title"]), ("lbl_scene", t["scene"]), ("lbl_part", t["part"])]
     if t["stage"]:
         rows.append(("lbl_stage", t["stage"]))
     rows.append(("lbl_scr", t["scr"]))
     dl = "".join(f"<div><dt>{tr(T[k])}</dt><dd>{tr(v)}</dd></div>" for k, v in rows)
+    note = f'<p class="lnote">{tr(T["lyr_draft"])}</p>' if t.get("draft") else ""
+    lyrics = (
+        f'<details class="dt"><summary>{tr(T["lyrics"])}</summary>{note}'
+        f'<pre class="lyr" lang="en">{_h.escape(LYR[t["lyr"]])}</pre></details>'
+    )
+    pr = (
+        f'<details class="dt"><summary>{tr(T["prayer"])}</summary><p class="pray">{tr(t["prayer"])}</p></details>'
+        if t.get("prayer") else ""
+    )
+    cr = f'<details class="dt"><summary>{tr(T["credits"])}</summary><dl class="cr">{credit_rows(t)}</dl></details>'
     return (
         f'<article class="trk"><img class="th" src="{BASE}/img/{t["img"]}.jpg" alt="" loading="lazy" width="800" height="600">'
-        f'<div class="tb"><p class="meta">{tr(t["meta"])}</p><h3>{t["name"]}</h3><p class="tx">{tr(t["text"])}</p><dl>{dl}</dl></div></article>'
+        f'<div class="tb"><p class="meta">{tr(t["meta"])}</p><h3>{t["name"]}</h3><p class="tx">{tr(t["text"])}</p><dl>{dl}</dl>'
+        f'<div class="dts">{lyrics}{pr}{cr}</div></div></article>'
     )
 
 
@@ -232,8 +340,20 @@ h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin
 .sec{padding-top:38px}
 .sec h2{font:800 .76rem/1 var(--f-head);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
 .txt{max-width:44rem}.txt p{margin:0 0 1em}
-.trks{display:grid;gap:18px;grid-template-columns:1fr}
-@media (min-width:900px){.trks{grid-template-columns:1fr 1fr}}
+.trks{display:grid;gap:22px;grid-template-columns:1fr}
+.dts{margin-top:16px;display:grid;gap:8px}
+.dt{border-top:1px solid var(--line);padding-top:8px}
+.dt summary{cursor:pointer;font:800 .7rem/1.4 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);padding:6px 0;list-style:none;display:flex;align-items:center;gap:8px}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid #fff4;border-radius:50%;font-size:.9rem;line-height:1;color:var(--accent)}
+.dt[open] summary::before{content:"–"}
+.lyr{margin:8px 0 4px;white-space:pre-wrap;font:400 1rem/1.7 var(--f-body);color:#e8e3de;max-width:34rem}
+.lnote{margin:6px 0 0;font-size:.84rem;color:var(--muted);border:1px dashed #ffffff40;border-radius:8px;padding:8px 10px;max-width:34rem}
+.pray{margin:8px 0 4px;font-style:italic;color:#e8e3de;font-size:1rem;line-height:1.65;max-width:34rem}
+.cr{margin:8px 0 0;display:grid;gap:6px}
+.trk .cr div{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:10px;font-size:.86rem;line-height:1.4}
+.trk .cr dt{color:var(--muted);font:400 .86rem/1.4 var(--f-body);letter-spacing:0;text-transform:none}.trk .cr dd{margin:0}
+@media (max-width:560px){.trk .cr div{grid-template-columns:1fr;gap:0}}
 .trk{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .trk .th{width:100%;aspect-ratio:4/3;object-fit:cover}
 .trk .tb{padding:16px 18px 18px;min-width:0}
@@ -244,6 +364,7 @@ h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin
 .trk dl div{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:10px;font-size:.88rem;line-height:1.4}
 .trk dt{color:var(--muted);font:700 .66rem/1.5 var(--f-head);letter-spacing:.1em;text-transform:uppercase}
 .trk dd{margin:0}
+@media (min-width:900px){.trk{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr)}.trk .th{aspect-ratio:auto;height:100%;max-height:460px;align-self:start}.trk .tb{padding:22px 24px}}
 .fut{border:1px dashed #ffffff40;border-radius:12px;padding:18px;color:var(--muted)}
 .fut .meta{font:800 .66rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
 .fut h3{font:700 1.25rem/1.2 var(--f-head);margin:0 0 8px;color:var(--fg)}
@@ -252,6 +373,7 @@ h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin
 .team div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:12px;font-size:.95rem;border-bottom:1px solid var(--line);padding-bottom:10px}
 .team dt{color:var(--muted)}.team dd{margin:0}
 @media (max-width:560px){.team div{grid-template-columns:1fr;gap:2px}}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-block;font:800 .76rem/1.2 var(--f-head);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid #fff4;border-radius:99px;padding:14px 18px}
 .btn:hover{background:var(--accent);border-color:var(--accent)}
 .foot{padding:40px 0 60px;color:var(--muted);font-size:.85rem}
@@ -313,7 +435,7 @@ def build():
   <section class="sec"><h2>{tr(T["h_project"])}</h2><div class="txt">{intro}</div></section>
   <section class="sec"><h2>{tr(T["h_out"])}</h2><div class="trks">{tracks}<div class="fut"><p class="meta">{tr(T["next_t"])}</p><h3>{tr(T["next_n"])}</h3><p>{tr(T["next_d"])}</p></div></div></section>
   <section class="sec"><h2>{tr(T["h_team"])}</h2><dl class="team">{team}</dl></section>
-  <section class="sec"><h2>{tr(T["h_listen"])}</h2><a class="btn" href="https://open.spotify.com/artist/1K9VuzbpQq3zxws6pjEp6V" target="_blank" rel="noopener">{tr(T["listen"])} ↗</a></section>
+  <section class="sec"><h2>{tr(T["h_listen"])}</h2><div class="btns"><a class="btn" href="https://open.spotify.com/artist/1K9VuzbpQq3zxws6pjEp6V" target="_blank" rel="noopener">{tr(T["listen"])} ↗</a><a class="btn" href="{STEMS}" target="_blank" rel="noopener">{tr(T["stems"])} ↗</a></div></section>
 </div>
 </main>
 <div class="wrap foot">{tr(T["foot"])}</div>
