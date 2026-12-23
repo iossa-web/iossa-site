@@ -17,7 +17,7 @@ def same(s): return P(s, s, s)
 
 UI = dict(
     title=P("Catholic Music in Argentina", "Musica Cattolica in Argentina", "Música Católica en Argentina"),
-    sub=P("with Jonatan Narváez", "con Jonatan Narváez", "con Jonatan Narváez"),
+    sub=P("For Evangelization", "Per l'Evangelizzazione", "Para la Evangelización"),
     intro=[
         P("Since 2023 Argentina has been my home, the land that welcomed me. Here I want to carry on my ministry of evangelization through Catholic music, composed for prayer or for the liturgy.",
           "Dal 2023 l'Argentina è la mia casa, la terra che mi ha accolto. Qui voglio portare avanti il mio ministero di evangelizzazione attraverso la musica cattolica, composta per la preghiera o per la liturgia.",
