@@ -305,3 +305,6 @@ iframe.ar-if{position:static;display:block;border:0;width:100%;max-width:480px;a
 .ar-yt.ar-sh{aspect-ratio:9/16;max-width:none;margin:0;scroll-snap-align:start}
 iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 @media (min-width:860px){.ar-shorts{grid-auto-columns:calc((100% - 40px)/5);max-width:760px}}
+
+.ds-film .ds-img{filter:none}
+@media (min-width:860px){.ds-film .ds-img{background-image:url(/images/film-wide.webp)!important}}
