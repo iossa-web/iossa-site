@@ -888,7 +888,9 @@ h1{font:650 clamp(2.3rem,8vw,4.4rem)/1.06 var(--f-disp);letter-spacing:-.005em;t
  .trk.tri{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:48px;align-items:center}
  .tri .fig{margin:0}
  .trk.tri:nth-child(even) .fig{order:2}
- .sec.proj{max-width:50rem;margin-left:auto;margin-right:auto}
+ .sec.proj{max-width:none;text-align:center}
+ .sec.proj .txt{max-width:66rem;margin-left:auto;margin-right:auto}
+ .sec.proj .more,.sec.proj .rm{margin-left:auto;margin-right:auto}
  .hero .wrap>.hero-tx.tri-hero{margin-left:auto;margin-right:auto;text-align:center}
  .tri-intro h2{text-align:center}
  .tri-intro .txt{margin-left:auto;margin-right:auto;text-align:center;max-width:46rem}
