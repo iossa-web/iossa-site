@@ -490,6 +490,19 @@ def locked_card(t):
           f'<div><dt>{tr(T["lbl_part"])}</dt><dd>{tr(t["part"])}</dd></div>'
           f'<div><dt>{tr(T["lbl_scr"])}</dt><dd>{tr(scrP(SCR[t["name"]]))}</dd></div>')
     cr = f'<details class="dt"><summary>{tr(T["credits"])}</summary><dl class="cr">{credit_rows(t)}</dl></details>'
+    c_ = CONTENT.get(str(t["n"]), {})
+    ex = ""
+    if c_.get("dev"):
+        li = "".join(f"<li>{tr(b)}</li>" for b in c_["dev"]["bullets"])
+        ex += (f'<details class="dt"><summary>{tr(T["about"])}</summary><p class="pray">{tr(c_["dev"]["story"])}</p>'
+               f'<ul class="med">{li}</ul></details>')
+    if c_.get("lyrics"):
+        note = f'<p class="lnote">{tr(T["lyr_draft"])}</p>' if c_.get("lyrics_draft") else ""
+        ex += (f'<details class="dt"><summary>{tr(T["lyrics"])}</summary>{note}'
+               f'<div class="lc"><pre class="lyr" lang="en">{_h.escape(c_["lyrics"])}</pre></div></details>')
+    if c_.get("prayer"):
+        ex += f'<details class="dt"><summary>{tr(T["prayer"])}</summary><p class="pray">{tr(c_["prayer"])}</p></details>'
+    cr = ex + cr
     return (
         f'<article class="trk lock"><figure class="fig"><div class="bl{' all' if t["idx"] is None else ''}" style="background-position:{c * 50}% {r * 100 / 3:.3f}%" aria-hidden="true"></div>'
         f'<span class="lk">{tr(T["soon"])}</span></figure>'
