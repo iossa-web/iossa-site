@@ -366,8 +366,6 @@ DSLIDES = [
          title="PROPHETIC ART\nAND TESTIMONY",
          txt=dict(en="Rock-Gospel infused Christian Music listening experience powered by original paintings", it="Esperienza d'ascolto di musica cristiana intrisa di Rock-Gospel, alimentata da dipinti originali", es="Experiencia de escucha de música cristiana con influencias de Rock-Gospel, impulsada por pinturas originales"),
          sub='<a href="/JesusTheGreatIAM/">Jesus The Great I AM</a> · <a href="/TrinityTrilogy/">Trinity Trilogy</a>'),
-    dict(k="tib", lab=dict(en="Cinematic pop", it="Pop cinematico", es="Pop cinematográfico"), title="Tiberio Gracco",
-         txt=dict(en="Cinematic indie pop in English.", it="Pop cinematico e indie in inglese.", es="Pop indie cinematográfico en inglés.")),
     dict(k="jon", lab=dict(en="with Jonatan Narváez", it="con Jonatan Narváez", es="con Jonatan Narváez"),
          title=dict(en="Catholic Music in Argentina", it="Musica Cattolica in Argentina", es="Música Católica en Argentina"),
          txt=dict(en="Enjoy the session recorded live in Rosario with the Argentine producer", it="Goditi la sessione registrata dal vivo a Rosario con il produttore argentino", es="Disfruta la sesión grabada en vivo en Rosario con el productor argentino")),
@@ -380,6 +378,8 @@ DSLIDES = [
          txt=dict(en="My collaborations in dance music, in English. With Unplugged Live.", it="Le mie collaborazioni nella musica dance, in inglese. Con Unplugged Live.", es="Mis colaboraciones en música dance, en inglés. Con Unplugged Live.")),
     dict(k="lwas", lab=dict(en="Pop in English", it="Pop in inglese", es="Pop en inglés"), title="Life Will Always Shine",
          txt=dict(en="English pop songs that tell stories through my values.", it="Canzoni pop in inglese che raccontano storie attraverso i miei valori.", es="Canciones pop en inglés que cuentan historias a través de mis valores.")),
+    dict(k="tib", lab=dict(en="Cinematic pop", it="Pop cinematico", es="Pop cinematográfico"), title="Tiberio Gracco",
+         txt=dict(en="Cinematic indie pop in English.", it="Pop cinematico e indie in inglese.", es="Pop indie cinematográfico en inglés.")),
 ]
 DISCOVER = dict(en="Discover", it="Scopri", es="Descubrir")
 
