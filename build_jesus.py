@@ -221,6 +221,7 @@ TRACKS = [
     ),
     dict(
         img="dean-born", name="Born To You",
+        press=("Jesus is not merely a symbol of peace—He is Peace itself", "Your Music Hub", "https://yourmusichub.substack.com/p/born-to-you-where-sound-and-canvas"),
         art=("Jesus the Prince of Peace", P("acrylic on canvas", "acrilico su tela", "acrílico sobre lienzo")),
         meta=P("Single · Dec 2025", "Singolo · dic 2025", "Sencillo · dic 2025"),
         title=P("Jesus the Prince of Peace", "Gesù, il Principe della Pace", "Jesús, el Príncipe de la Paz"),
@@ -291,6 +292,10 @@ def track(t):
         if t.get("prayer") else ""
     )
     cr = f'<details class="dt"><summary>{tr(T["credits"])}</summary><dl class="cr">{credit_rows(t)}</dl></details>'
+    pq = ""
+    if t.get("press"):
+        q, src, u = t["press"]
+        pq = f'<blockquote class="pq" lang="en"><p>“{_h.escape(q)}”</p><a href="{u}" target="_blank" rel="noopener">{_h.escape(src)} ↗</a></blockquote>'
     cap = ""
     if t.get("art"):
         cap = f'<figcaption><b>{_h.escape(t["art"][0])}</b><span>{tr(t["art"][1])}</span></figcaption>'
@@ -299,7 +304,7 @@ def track(t):
         q = f'<blockquote class="pq" lang="en"><p>“{_h.escape(t["quote"][0])}”</p><cite><a href="{t["quote"][2]}" target="_blank" rel="noopener">{_h.escape(t["quote"][1])} ↗</a></cite></blockquote>'
     return (
         f'<article class="trk"><figure class="fig"{" tabindex=0" if cap else ""}><img class="th" src="{BASE}/img/{t["img"]}.jpg" alt="" loading="lazy" width="800" height="600">{cap}</figure>'
-        f'<div class="tb"><p class="meta">{tr(t["meta"])}</p><h3>{t["name"]}</h3><p class="tx">{tr(t["text"])}</p><dl>{dl}</dl>{q}'
+        f'<div class="tb"><p class="meta">{tr(t["meta"])}</p><h3>{t["name"]}</h3><p class="tx">{tr(t["text"])}</p>{pq}<dl>{dl}</dl>{q}'
         f'<div class="dts">{lyrics}{pr}{cr}</div></div></article>'
     )
 
@@ -375,6 +380,7 @@ h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin
 .trk .cr dt{color:var(--muted);font:400 .86rem/1.4 var(--f-body);letter-spacing:0;text-transform:none}.trk .cr dd{margin:0}
 @media (max-width:560px){.trk .cr div{grid-template-columns:1fr;gap:0}}
 .trk{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pq{margin:0 0 14px;padding:2px 0 2px 14px;border-left:2px solid var(--accent)}.pq p{margin:0 0 4px;font-style:italic;color:#e8e3de}.pq a{font-size:.78rem;color:var(--muted)}
 .fig{margin:0;position:relative;overflow:hidden;min-width:0}
 .fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,#000c);display:grid;gap:2px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none}
 .fig figcaption b{font:800 .95rem/1.25 var(--f-head);letter-spacing:.02em}
