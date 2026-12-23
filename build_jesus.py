@@ -249,13 +249,30 @@ REL = {
 }
 
 
+BYIMG = {t["img"]: t for t in TRACKS}
+
+
+def cap_html(t):
+    h = f"<b>{_h.escape(t['name'])}</b>"
+    if t.get("art"):
+        h += f"<i>{_h.escape(t['art'][0])}</i><span>{tr(t['art'][1])}</span>"
+    return h
+
+
+def zoom_attrs(t):
+    return (
+        f' data-full="{BASE}/img/{t["img"]}-full.jpg" data-cap="{_h.escape(cap_html(t), quote=True)}"'
+        f' role="button" tabindex="0" alt="{_h.escape(t["name"], quote=True)}"'
+    )
+
+
 def mosaic():
-    h = f'<div class="mos" role="img" aria-labelledby="mosl"><span id="mosl" class="sr">{tr(T["mos_label"])}</span>'
+    h = f'<div class="mos" role="group" aria-labelledby="mosl"><span id="mosl" class="sr">{tr(T["mos_label"])}</span>'
     for i in range(12):
         r, c = divmod(i, 3)
         x = REL.get(i)
         img = (
-            f'<img src="{BASE}/img/{x[0]}.jpg" alt="" style="--d:{x[1]}s;--fx:{x[2]};--fy:{x[3]};--rot:{x[4]}">' if x else ""
+            f'<img src="{BASE}/img/{x[0]}.jpg"{zoom_attrs(BYIMG[x[0]])} style="--d:{x[1]}s;--fx:{x[2]};--fy:{x[3]};--rot:{x[4]}">' if x else ""
         )
         h += f'<i class="t" style="background-position:{c * 50}% {r * 100 / 3:.3f}%">{img}</i>'
     return h + "</div>"
@@ -303,7 +320,7 @@ def track(t):
     if t.get("quote"):
         q = f'<blockquote class="pq" lang="en"><p>“{_h.escape(t["quote"][0])}”</p><cite><a href="{t["quote"][2]}" target="_blank" rel="noopener">{_h.escape(t["quote"][1])} ↗</a></cite></blockquote>'
     return (
-        f'<article class="trk"><figure class="fig"{" tabindex=0" if cap else ""}><img class="th" src="{BASE}/img/{t["img"]}.jpg" alt="" loading="lazy" width="800" height="600">{cap}</figure>'
+        f'<article class="trk"><figure class="fig"><img class="th" src="{BASE}/img/{t["img"]}.jpg"{zoom_attrs(t)} loading="lazy" width="800" height="600">{cap}</figure>'
         f'<div class="tb"><p class="meta">{tr(t["meta"])}</p><h3>{t["name"]}</h3><p class="tx">{tr(t["text"])}</p>{pq}<dl>{dl}</dl>{q}'
         f'<div class="dts">{lyrics}{pr}{cr}</div></div></article>'
     )
@@ -337,7 +354,8 @@ h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#0a0a0a 2%,#0000 60%)}
 .hero .wrap{padding-top:34px;padding-bottom:34px}
 .hero-row{display:flex;flex-direction:column;gap:22px}
-.mosbox{order:-1;width:min(78vw,360px)}
+.mosbox{order:-1;width:min(78vw,360px);margin-inline:auto}
+.mosbox .mcap{justify-content:center}
 .hero .ln{font-size:1.1rem;color:#e8e3de;margin:10px 0 0;max-width:40rem}
 .mcap{display:flex;align-items:center;gap:12px;margin-top:12px;font:700 .72rem/1 var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .rep{font:800 .7rem/1 var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--fg);background:#0008;border:1px solid #fff4;border-radius:99px;padding:9px 12px;cursor:pointer}
@@ -345,7 +363,8 @@ h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin
 @media (min-width:860px){
   .hero .wrap{padding-top:70px;padding-bottom:44px}
   .hero-row{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:48px}
-  .mosbox{order:0;width:min(38vw,420px);flex:0 0 auto}
+  .mosbox{order:0;width:min(38vw,420px);flex:0 0 auto;margin-inline:0}
+  .mosbox .mcap{justify-content:flex-start}
   .hero-tx{max-width:34rem}
 }
 .mos{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);background:#0c0c0c;box-shadow:0 14px 40px #000a}
@@ -387,7 +406,15 @@ h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin
 .fig figcaption span{font-size:.8rem;color:var(--muted)}
 .fig:hover figcaption,.fig:focus figcaption,.fig:focus-within figcaption{opacity:1;transform:none}
 @media (hover:none){.fig figcaption{opacity:1;transform:none}}
-.trk .th{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.trk .th{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+img[data-full]{cursor:zoom-in}
+.mos.on .t img{cursor:zoom-in}.mos:not(.on) .t img{pointer-events:none}
+.lb{position:fixed;inset:0;z-index:100;background:#000f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:calc(100dvh - 130px);object-fit:contain;box-shadow:0 10px 50px #000}
+.lbc{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;align-items:baseline;text-align:center}
+.lbc b{font:800 1rem/1.3 var(--f-head)}.lbc i{font-style:normal;color:var(--fg)}.lbc span{color:var(--muted);font-size:.88rem}
+.lbx{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:1px solid #fff5;background:#0009;color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
 .trk .tb{padding:16px 18px 18px;min-width:0}
 .trk .meta{font:800 .66rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
 .trk h3{font:700 1.25rem/1.2 var(--f-head);margin:0 0 10px;overflow-wrap:anywhere}
@@ -427,6 +454,11 @@ var m=document.querySelector('.mos'),rep=document.querySelector('.rep');
 function play(){m.classList.remove('on');void m.offsetWidth;requestAnimationFrame(function(){m.classList.add('on')})}
 requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('on')})});
 rep.addEventListener('click',play);
+var lb=document.querySelector('.lb'),lbi=lb.querySelector('img'),lbc=lb.querySelector('.lbc');
+function openLb(el){lbi.src=el.dataset.full;lbi.alt=el.alt||'';lbc.innerHTML=el.dataset.cap||'';lb.hidden=false;document.body.style.overflow='hidden';lb._from=el;}
+function closeLb(){lb.hidden=true;lbi.removeAttribute('src');document.body.style.overflow='';if(lb._from)lb._from.focus({preventScroll:true});}
+[].forEach.call(document.querySelectorAll('img[data-full]'),function(el){el.addEventListener('click',function(){openLb(el)});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(el)}})});
+lb.addEventListener('click',closeLb);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)closeLb()});
 [].forEach.call(document.querySelectorAll('.dt'),function(d){var c=d.querySelector('.lc');if(!c)return;
  var b=document.createElement('button');b.type='button';b.className='lmore';b.hidden=true;
  b.innerHTML='<span class="l" lang="en">Read more</span><span class="l" lang="it">Leggi tutto</span><span class="l" lang="es">Leer más</span>';
@@ -478,6 +510,7 @@ def build():
 </div>
 </main>
 <div class="wrap foot">{tr(T["foot"])}</div>
+<div class="lb" hidden role="dialog" aria-modal="true"><button class="lbx" type="button" aria-label="Close">×</button><img alt=""><div class="lbc"></div></div>
 <script>{JS}</script>
 </body>
 </html>
