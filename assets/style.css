@@ -52,13 +52,13 @@ body.menu-open{overflow:hidden}
 
 /* ---------- HERO a livelli: nero → IOSSA → soggetto (con trasparenza) ---------- */
 .hero{--u:min(1vw,calc((100svh - var(--hdr) - 210px) / 134.7));position:relative;background:#000;overflow:hidden;isolation:isolate;padding-top:calc(var(--hdr) + 48 * var(--u))}
-.stage{position:relative;width:calc(100 * var(--u));margin-left:auto;aspect-ratio:1100/954}
+.stage{position:relative;width:calc(100 * var(--u));margin-left:auto;margin-right:auto;aspect-ratio:1100/954}
 .wm{position:absolute;z-index:1;margin:0;left:50%;transform:translateX(-50%);top:calc(-46 * var(--u));height:calc(64 * var(--u))}
 .wm img{height:100%;width:auto;max-width:none}
 .cut{position:absolute;z-index:2;inset:0;display:block}
 .cut img{width:100%;height:100%;object-fit:cover;object-position:right bottom;
-  -webkit-mask-image:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 9%);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 9%);mask-composite:intersect}
+  -webkit-mask-image:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 .hero-txt{position:relative;z-index:3;padding-top:4px;padding-bottom:28px}
 .hero blockquote{margin:0 0 24px;max-width:30rem;font:italic 500 1rem/1.55 var(--f-head);letter-spacing:.01em;color:#fffd}
 .hero blockquote p{margin:0 0 .3em}
