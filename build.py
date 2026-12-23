@@ -369,9 +369,9 @@ DSLIDES = [
     dict(k="jon", href="/MusicaCatolicaArgentina/", lab=dict(en="For Evangelization", it="Per l'Evangelizzazione", es="Para la Evangelización"),
          title=dict(en="Catholic Music in Argentina", it="Musica Cattolica in Argentina", es="Música Católica en Argentina"),
          txt=dict(en="Enjoy the session recorded live in Rosario with Jonatan Narváez, and much more.", it="Goditi la sessione registrata dal vivo a Rosario con Jonatan Narváez e tanto altro.", es="Disfruta la sesión grabada en vivo en Rosario con Jonatan Narváez y mucho más.")),
-    dict(k="porta", img="/images/cantammo-group.webp",
-         lab=dict(en="Live album · Cantàmmo a Gesù!", it="Album live · Cantàmmo a Gesù!", es="Álbum en vivo · Cantàmmo a Gesù!"), title="Una porta di speranza",
-         txt=dict(en="Catholic music in Italian and Neapolitan, in concert.", it="Musica cattolica in italiano e napoletano, in concerto.", es="Música católica en italiano y napolitano, en concierto.")),
+    dict(k="porta",
+         lab=dict(en="For Evangelization", it="Per l'Evangelizzazione", es="Para la Evangelización"), title="Una porta di speranza",
+         txt=dict(en="All the inspirations born from the Cantàmmo a Gesù! project!", it="Tutte le ispirazioni nate dal progetto Cantàmmo a Gesù!", es="¡Todas las inspiraciones nacidas del proyecto Cantàmmo a Gesù!")),
     dict(k="film", lab=dict(en="Soundtrack", it="Colonna sonora", es="Banda sonora"), title="Oltre lo schermo",
          txt=dict(en="Emanuele Palumbo's short film, with my soundtrack. And my songs in Neapolitan.", it="Il cortometraggio di Emanuele Palumbo, con la mia colonna sonora. E le mie canzoni in napoletano.", es="El cortometraje de Emanuele Palumbo, con mi banda sonora. Y mis canciones en napolitano.")),
     dict(k="dance", lab=dict(en="Dance and EDM", it="Dance ed EDM", es="Dance y EDM"), title="Surrender",
@@ -391,10 +391,11 @@ def disc_slide(s):
         panels = "".join(f'<i style="background-image:url(/JesusTheGreatIAM/img/dean-{n}.jpg);animation-delay:{i*4}s"></i>' for i, n in enumerate(("born", "body", "healed", "table")))
         bg = f'<div class="ds-paints" aria-hidden="true">{paints}</div><div class="ds-frame" aria-hidden="true">{panels}</div>'
     elif s["k"] == "jon":
-        covers = "".join(f'<i style="background-image:url(/images/jon/{n}.webp)"></i>' for n in ("dime", "mshalem", "voce-maria", "pescador"))
         bg = ('<video class="ds-vid" muted loop playsinline preload="none" poster="/assets/video/jon-poster.jpg" aria-hidden="true">'
-              '<source src="/assets/video/jon-loop.webm" type="video/webm"><source src="/assets/video/jon-loop.mp4" type="video/mp4"></video>'
-              f'<div class="ds-covers" aria-hidden="true">{covers}</div>')
+              '<source src="/assets/video/jon-loop.webm" type="video/webm"><source src="/assets/video/jon-loop.mp4" type="video/mp4"></video>')
+    elif s["k"] == "porta":
+        bg = ('<video class="ds-vid" muted loop playsinline preload="none" poster="/assets/video/porta-poster.jpg" aria-hidden="true">'
+              '<source src="/assets/video/porta-loop.webm" type="video/webm"><source src="/assets/video/porta-loop.mp4" type="video/mp4"></video>')
     elif s.get("img"):
         bg = f'<div class="ds-img" style="background-image:url({s["img"]})" aria-hidden="true"></div>'
     title_html = tr(s["title"], "span") if isinstance(s["title"], dict) else html.escape(s["title"]).replace(chr(10), "<br>")
