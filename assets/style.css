@@ -280,3 +280,14 @@ body.menu-open{overflow:hidden}
   .ar-song{grid-template-columns:320px 1fr;gap:36px;align-items:start}
   .ar-sec{padding-top:56px}
 }
+
+.ar-yt{position:relative;display:block;width:100%;max-width:480px;aspect-ratio:16/9;margin:0 0 14px;padding:0;border:0;background:#000;border-radius:6px;overflow:hidden;cursor:pointer}
+.ar-yt img{width:100%;height:100%;object-fit:cover}
+.ar-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ar-yt .ar-play{right:auto;bottom:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;font-size:1.1rem}
+.ar-yt.pv .ar-play{display:none}
+iframe.ar-if{position:static;display:block;border:0;width:100%;max-width:480px;aspect-ratio:16/9;height:auto;margin:0 0 14px;border-radius:6px}
+.ar .lc{margin:-6px 0 14px;color:var(--muted);font-size:.8rem}
+.ar-mcn{display:block;width:118px;margin:22px 0 0;transition:opacity .2s}
+.ar-mcn:hover,.ar-mcn:focus-visible{opacity:.8}
+.ar-mcn img{width:100%;height:auto}
