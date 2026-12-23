@@ -93,6 +93,8 @@ T = {
     ),
     "stems": P("STEMS Recording Studio", "STEMS Recording Studio", "STEMS Recording Studio"),
     "video_t": P("Lyric video", "Lyric video", "Lyric video"),
+    "more": P("Read more", "Leggi tutto", "Leer más"),
+    "less": P("Read less", "Riduci", "Leer menos"),
     "back": P("← IOSSA", "← IOSSA", "← IOSSA"),
 }
 
@@ -280,7 +282,7 @@ def track(t):
     note = f'<p class="lnote">{tr(T["lyr_draft"])}</p>' if t.get("draft") else ""
     lyrics = (
         f'<details class="dt"><summary>{tr(T["lyrics"])}</summary>{note}'
-        f'<pre class="lyr" lang="en">{_h.escape(LYR[t["lyr"]])}</pre></details>'
+        f'<div class="lc"><pre class="lyr" lang="en">{_h.escape(LYR[t["lyr"]])}</pre></div></details>'
     )
     pr = (
         f'<details class="dt"><summary>{tr(T["prayer"])}</summary><p class="pray">{tr(t["prayer"])}</p></details>'
@@ -347,6 +349,12 @@ h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin
 .dt summary::-webkit-details-marker{display:none}
 .dt summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid #fff4;border-radius:50%;font-size:.9rem;line-height:1;color:var(--accent)}
 .dt[open] summary::before{content:"–"}
+.rm summary{cursor:pointer;list-style:none;color:var(--accent);font:800 .72rem/1.4 var(--f-head);letter-spacing:.12em;text-transform:uppercase;margin:0 0 1em}
+.rm summary::-webkit-details-marker{display:none}.rm .lo,.rm[open] .mo{display:none}.rm[open] .lo{display:inline}
+.rm[open] summary{margin-top:1em}.rm[open] summary{order:2}
+.lc.cl{max-height:15em;overflow:hidden;position:relative}
+.lc.cl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5em;background:linear-gradient(transparent,var(--card))}
+.lmore{background:none;border:0;color:var(--accent);font:800 .72rem/1.4 var(--f-head);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:6px 0}
 .lyr{margin:8px 0 4px;white-space:pre-wrap;font:400 1rem/1.7 var(--f-body);color:#e8e3de;max-width:34rem}
 .lnote{margin:6px 0 0;font-size:.84rem;color:var(--muted);border:1px dashed #ffffff40;border-radius:8px;padding:8px 10px;max-width:34rem}
 .pray{margin:8px 0 4px;font-style:italic;color:#e8e3de;font-size:1rem;line-height:1.65;max-width:34rem}
@@ -395,12 +403,20 @@ var m=document.querySelector('.mos'),rep=document.querySelector('.rep');
 function play(){m.classList.remove('on');void m.offsetWidth;requestAnimationFrame(function(){m.classList.add('on')})}
 requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('on')})});
 rep.addEventListener('click',play);
+[].forEach.call(document.querySelectorAll('.dt'),function(d){var c=d.querySelector('.lc');if(!c)return;
+ var b=document.createElement('button');b.type='button';b.className='lmore';b.hidden=true;
+ b.innerHTML='<span class="l" lang="en">Read more</span><span class="l" lang="it">Leggi tutto</span><span class="l" lang="es">Leer más</span>';
+ var open=false;b.addEventListener('click',function(){open=!open;c.classList.toggle('cl',!open);b.innerHTML=open?'<span class="l" lang="en">Read less</span><span class="l" lang="it">Riduci</span><span class="l" lang="es">Leer menos</span>':'<span class="l" lang="en">Read more</span><span class="l" lang="it">Leggi tutto</span><span class="l" lang="es">Leer más</span>'});
+ c.parentNode.insertBefore(b,c.nextSibling);
+ function chk(){if(!d.open||open)return;c.classList.add('cl');b.hidden=c.scrollHeight<=c.clientHeight+4;if(b.hidden)c.classList.remove('cl')}
+ d.addEventListener('toggle',chk);});
 })();"""
 
 
 def build():
     lang_btns = "".join(f'<button type="button" data-lang="{l}" aria-pressed="false">{l.upper()}</button>' for l in LANGS)
-    intro = "".join(f"<p>{tr(p)}</p>" for p in T["intro"])
+    ps = [f"<p>{tr(p)}</p>" for p in T["intro"]]
+    intro = "".join(ps[:2]) + f'<details class="rm"><summary><span class="mo">{tr(T["more"])}</span><span class="lo">{tr(T["less"])}</span></summary>' + "".join(ps[2:]) + "</details>"
     tracks = "".join(track(t) for t in TRACKS)
     team = "".join(f"<div><dt>{tr(k)}</dt><dd>{tr(v)}</dd></div>" for k, v in TEAM)
     desc = "Jesus – The Great I Am, an album-project by Dean Mark Hilario Enoza and Iossa: twelve paintings, thirteen songs, one face."
