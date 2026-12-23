@@ -55,6 +55,8 @@ UI = dict(
     menu=dict(en="Menu", it="Menu", es="Menú"),
     close=dict(en="Close", it="Chiudi", es="Cerrar"),
     visit=dict(en="Visit the website", it="Visita il sito", es="Visitar el sitio"),
+    portfolio=dict(en="Portfolio", it="Portfolio", es="Portafolio"),
+    services=dict(en="Services", it="Servizi", es="Servicios"),
     new=dict(en="NEW PROJECT", it="NEW PROJECT", es="NUEVO PROYECTO"),
     sb_btn=dict(en="Angelo Iossa on SoundBetter", it="Angelo Iossa su SoundBetter", es="Angelo Iossa en SoundBetter"),
 )
@@ -410,7 +412,7 @@ def build_index():
 
     header = f"""
 <header class="top">
-  <a class="brand" href="#top" aria-label="IOSSA">IOSSA</a>
+  <a class="brand" href="#top" aria-label="IOSSA"><img src="/assets/iossa-wordmark.svg" alt="IOSSA" width="2082" height="1896"></a>
   <div class="tools">
     <div class="langs" role="group" aria-label="Language">{lang_btns}</div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
@@ -428,14 +430,15 @@ def build_index():
     <h1 class="wm"><img src="/assets/iossa-wordmark.svg" alt="IOSSA" width="2082" height="1896" fetchpriority="high"></h1>
     <picture class="cut">
       <source media="(max-width:859px)" srcset="/images/hero-m.webp" width="1100" height="954">
-      <img src="/images/hero-d.webp" width="2400" height="1388" alt="" fetchpriority="high" decoding="async">
+      <img src="/images/hero-d.webp" width="2960" height="1388" alt="" fetchpriority="high" decoding="async">
     </picture>
   </div>
   <div class="hero-txt wrap">
     <blockquote><p>{tr(QUOTE)}</p><cite>Col 3, 23</cite></blockquote>
-    <a class="badge" href="#madre-del-canto-nuovo">
-      <strong>{tr(UI['new'])}</strong><span>Madre del Canto Nuovo</span>
-    </a>
+    <div class="hero-cta">
+      <a class="btn" href="#discography">{tr(UI['portfolio'])}</a>
+      <a class="btn ghost" href="#artist-development">{tr(UI['services'])}</a>
+    </div>
   </div>
 </section>
 """
