@@ -70,7 +70,7 @@ body.menu-open{overflow:hidden}
   .hero{--hh:max(100svh,560px);height:var(--hh);padding-top:0}
   .stage{position:absolute;right:0;bottom:0;width:max(100%,calc(var(--hh) * 1.7291));aspect-ratio:3000/1735}
   .cut img{-webkit-mask-image:none;mask-image:none}
-  .wm{left:calc(4vw + max(0px, var(--hh) * 1.7291 - 100vw));top:13%;height:70%;transform:none}
+  .wm{left:calc(4vw + max(0px, var(--hh) * 1.7291 - 100vw));top:calc(max(100vw, var(--hh) * 1.7291) * .57833 - var(--hh) * .87);height:calc(var(--hh) * .7);transform:none}
   .hero-txt{position:absolute;z-index:3;right:0;left:0;top:calc(var(--hdr) + 14vh);padding-bottom:0;text-align:right;
     display:flex;flex-direction:column;align-items:flex-end}
   .hero blockquote{max-width:20rem;font-size:1.15rem}
