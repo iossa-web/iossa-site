@@ -525,6 +525,9 @@ def play_btn(n, name, out=False):
     return ""
 
 
+TLYR = json.load(open(ROOT / "trilogy_lyrics.json", encoding="utf-8"))
+
+
 def _refs(en, it, es):
     return P(en, it, es)
 
@@ -544,7 +547,7 @@ TRI = [
               "Jeremías 29,11 · Salmo 139,14 · Efesios 2,10 · Mateo 19,14; 18,3; 11,25 · Lucas 10,21"),
         cred=[
             (P("Composed and written by", "Composta e scritta da", "Compuesta y escrita por"), "Dean Mark Hilario Enoza"),
-            (P("Performed and adapted in Italian and Spanish by", "Interpretata e adattata in italiano e spagnolo da", "Interpretada y adaptada al italiano y al español por"), "Iossa"),
+            (P("Performed by", "Adattata in italiano e interpretata da", "Adaptada al español e interpretada por"), "Iossa"),
             (P("Arranged by", "Arrangiata da", "Arreglada por"), "Spinal Chords"),
             (P("Produced by", "Prodotta da", "Producida por"), "Dean Mark Hilario Enoza, Iossa"),
             (P("Bass", "Basso", "Bajo"), "Livio Cenni"),
@@ -566,7 +569,7 @@ TRI = [
         scr=P("Ephesians 2:8-9", "Efesini 2,8-9", "Efesios 2,8-9"),
         cred=[
             (P("Composed and written by", "Composta e scritta da", "Compuesta y escrita por"), "Dean Mark Hilario Enoza"),
-            (P("Performed and adapted in Italian and Spanish by", "Interpretata e adattata in italiano e spagnolo da", "Interpretada y adaptada al italiano y al español por"), "Iossa"),
+            (P("Performed and adapted in Spanish and Italian by", "Interpretata e adattata in italiano da", "Interpretada y adaptada al español por"), "Iossa"),
             (P("Produced by", "Prodotta da", "Producida por"), "Dean Mark Hilario Enoza, Iossa"),
             (P("Arranged by", "Arrangiata da", "Arreglada por"), "Shardei Bueno"),
             (P("Guitars, mix and master", "Chitarre, mix e master", "Guitarras, mezcla y masterización"), "Stefano Formato"),
@@ -587,7 +590,7 @@ TRI = [
         scr=P("Isaiah 44:3", "Isaia 44,3", "Isaías 44,3"),
         cred=[
             (P("Composed and written by", "Composta e scritta da", "Compuesta y escrita por"), "Dean Mark Hilario Enoza, Iossa"),
-            (P("Performed and adapted in Italian and Spanish by", "Interpretata e adattata in italiano e spagnolo da", "Interpretada y adaptada al italiano y al español por"), "Iossa"),
+            (P("Performed and adapted in Spanish and Italian by", "Interpretata e adattata in spagnolo e italiano da", "Interpretada y adaptada al español y al italiano por"), "Iossa"),
             (P("Produced by", "Prodotta da", "Producida por"), "Dean Mark Hilario Enoza, Iossa"),
             (P("Drums", "Batteria", "Batería"), "Simone Formato"),
             (P("Guitars, mix and master", "Chitarre, mix e master", "Guitarras, mezcla y masterización"), "Stefano Formato"),
@@ -636,13 +639,23 @@ def trilogy():
         if t.get("art"):
             art = f'<p class="meta2"><b>{_h.escape(t["art"][0])}</b> · {tr(t["art"][1])}</p>'
         cr = "".join(f"<div><dt>{tr(k)}</dt><dd>{_h.escape(v)}</dd></div>" for k, v in t["cred"])
+        ttl = P(t["en"], t["it"], t["es"])
+        ly = TLYR.get(t["img"], {})
+        lyb = ""
+        if ly:
+            sub = P("Original text (English)", "Testo originale (inglese)", "Texto original (inglés)")
+            inner = ""
+            for lg in LANGS:
+                if lg in ly:
+                    inner += f'<div class="l" lang="{lg}"><pre class="lyr" lang="{lg}">{_h.escape(ly[lg])}</pre></div>'
+                else:
+                    inner += f'<div class="l" lang="{lg}"><p class="lsub">{sub[lg]}</p><pre class="lyr" lang="en">{_h.escape(ly["en"])}</pre></div>'
+            lyb = f'<details class="dt"><summary>{tr(T["lyrics"])}</summary><div class="lc">{inner}</div></details>'
         cards += (
             f'<article class="trk tri"><div class="fig"><img class="th" src="img/{t["img"]}.jpg" width="1400" height="1400" alt="" loading="lazy"></div>'
-            f'<div class="tb"><p class="meta">{tr(t["role"])}</p><h3>{_h.escape(t["en"])}</h3>'
-            f'<dl><div><dt>EN</dt><dd>{_h.escape(t["en"])}</dd></div><div><dt>IT</dt><dd>{_h.escape(t["it"])}</dd></div>'
-            f'<div><dt>ES</dt><dd>{_h.escape(t["es"])}</dd></div></dl>{art}'
+            f'<div class="tb"><p class="meta">{tr(t["role"])}</p><h3>{tr(ttl)}</h3>{art}'
             f'<p class="tx tri-tx">{tr(t["about"])}</p><p class="meta2">{tr(t["scr"])}</p>'
-            f'<div class="vidl">{vids}</div>'
+            f'<div class="vidl">{vids}</div>{lyb}'
             f'<details class="dt"><summary>{tr(TRI_T["credits"])}</summary><dl class="cr">{cr}</dl></details></div></article>'
         )
     st = '<div class="st"><span class="stl">' + tr(T["streams"]) + "</span>"
