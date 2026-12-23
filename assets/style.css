@@ -217,3 +217,15 @@ body.menu-open{overflow:hidden}
   .dnav{display:flex;position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:48px;height:48px;border-radius:50%;background:#0a0504cc;border:1px solid #d9a98a;color:#d9a98a;font-size:1.2rem;align-items:center;justify-content:center;cursor:pointer}
   .dnav.prev{left:max(12px,calc(50% - 500px))}.dnav.next{right:max(12px,calc(50% - 500px))}
 }
+
+/* pop-up piattaforme */
+.stream{border:0;padding:0;background:transparent;color:var(--fg);max-width:min(92vw,520px);width:100%}
+.stream::backdrop{background:#000c;backdrop-filter:blur(4px)}
+.st-in{position:relative;background:#120a09;border:1px solid var(--line);border-radius:18px;padding:30px 22px 24px}
+.st-in h2{margin:0 0 20px;padding-right:36px;font:800 1rem/1.3 var(--f-head);letter-spacing:.08em;text-transform:uppercase}
+.st-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.st-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid var(--line);border-radius:14px;text-decoration:none;
+  font:700 .8rem/1.2 var(--f-head);text-align:center;transition:border-color .2s,background .2s}
+.st-grid svg{width:34px;height:34px;fill:var(--c)}
+.st-grid a:hover,.st-grid a:focus-visible{border-color:var(--c);background:#ffffff0d}
+.st-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--fg);font:400 1.8rem/1 var(--f-body);cursor:pointer}

@@ -101,4 +101,13 @@
     function f() { top.classList.toggle('sc', (window.scrollY || root.scrollTop) > 24); }
     window.addEventListener('scroll', f, { passive: true }); f();
   })();
+
+  var dlg = d.getElementById('streaming');
+  if (dlg && dlg.showModal) {
+    d.addEventListener('click', function (e) {
+      var l = e.target.closest('a[href="#streaming"]');
+      if (l) { e.preventDefault(); dlg.showModal(); return; }
+      if (e.target === dlg || e.target.closest('.st-x')) dlg.close();
+    });
+  }
 })();

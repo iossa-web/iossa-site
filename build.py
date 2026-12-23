@@ -5,6 +5,7 @@ Uso: python3 build.py   ->  scrive index.html + redirect /eng /ita /esp
 Tutti i testi e i link sono in questo file.
 """
 import html
+import json
 import pathlib
 import re
 
@@ -48,6 +49,16 @@ V = dict(
 # ID di un video qualsiasi della playlist, usato solo per l'immagine di anteprima
 PLTHUMB = dict(lwas_list="", rallegrati_list="pd_WPPrkkUs", bibbia_list="")
 
+# piattaforme di streaming (solo link verificati; aggiungerne altri = una riga)
+PLATFORMS = [
+    ("Apple Music", "applemusic", "https://music.apple.com/artist/517491723"),
+    ("Spotify", "spotify", L["spotify_artist"]),
+    ("YouTube", "youtube", L["yt_channel"]),
+    ("SoundCloud", "soundcloud", L["soundcloud"]),
+    ("Beatport", "beatport", "https://www.beatport.com/artist/iossa/260758"),
+]
+ICONS = json.load(open(ROOT / "assets" / "platform-icons.json"))
+
 # ---------------------------------------------------------------- TESTI
 UI = dict(
     more=dict(en="Read more", it="Leggi tutto", es="Leer más"),
@@ -55,6 +66,7 @@ UI = dict(
     menu=dict(en="Menu", it="Menu", es="Menú"),
     close=dict(en="Close", it="Chiudi", es="Cerrar"),
     visit=dict(en="Visit the website", it="Visita il sito", es="Visitar el sitio"),
+    listen=dict(en="Listen on your platform", it="Ascolta sulla tua piattaforma", es="Escucha en tu plataforma"),
     portfolio=dict(en="Portfolio", it="Portfolio", es="Portafolio"),
     services=dict(en="Services", it="Servizi", es="Servicios"),
     new=dict(en="NEW PROJECT", it="NEW PROJECT", es="NUEVO PROYECTO"),
@@ -90,9 +102,9 @@ QUOTE = dict(
 T = {}
 
 T["disc_intro"] = dict(
-    en="I wrote and performed [hundreds of songs](https://music.apple.com/us/artist/iossa/517491723), between solo projects and collaborations, formerly in Electronic Dance Music, currently in Contemporary Christian Music. Here is some of my favourites works:",
-    it="Ho scritto e interpretato [centinaia di canzoni](https://music.apple.com/it/artist/iossa/517491723), tra progetti solisti e collaborazioni, precedentemente nel campo della Musica Dance Elettronica e attualmente nel panorama della Musica Cristiana Contemporanea. Ecco alcuni dei miei lavori preferiti:",
-    es="He escrito y cantado [cientos de temas](https://music.apple.com/ar/artist/iossa/517491723), en proyectos como solista y colaboraciones, antes en Música Electrónica y actualmente en Música Cristiana Contemporánea. Acá te dejo algunas de mis obras favoritas:",
+    en="I wrote and performed [hundreds of songs](#streaming), between solo projects and collaborations, formerly in Electronic Dance Music, currently in Contemporary Christian Music. Here is some of my favourites works:",
+    it="Ho scritto e interpretato [centinaia di canzoni](#streaming), tra progetti solisti e collaborazioni, precedentemente nel campo della Musica Dance Elettronica e attualmente nel panorama della Musica Cristiana Contemporanea. Ecco alcuni dei miei lavori preferiti:",
+    es="He escrito y cantado [cientos de temas](#streaming), en proyectos como solista y colaboraciones, antes en Música Electrónica y actualmente en Música Cristiana Contemporánea. Acá te dejo algunas de mis obras favoritas:",
 )
 
 T["artist_title"] = dict(
@@ -595,7 +607,17 @@ d.lang=l;d.className='js';}})();
             META_DESC["en"], META_DESC["it"], META_DESC["es"],
         )
     )
-    body = header + "<main>" + hero + "".join(secs) + contact + "</main>" + footer + ui_json
+    items = "".join(
+        f'<li><a href="{u}" target="_blank" rel="noopener" style="--c:#{ICONS[s][0]}">'
+        f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[s][1]}"/></svg><span>{n}</span></a></li>'
+        for n, s, u in PLATFORMS
+    )
+    stream = (
+        '<dialog id="streaming" class="stream" aria-labelledby="st-t"><div class="st-in">'
+        f'<h2 id="st-t">{tr(UI["listen"])}</h2><ul class="st-grid">{items}</ul>'
+        f'<button type="button" class="st-x" aria-label="{UI["close"]["en"]}">×</button></div></dialog>'
+    )
+    body = header + "<main>" + hero + "".join(secs) + contact + "</main>" + footer + stream + ui_json
     (ROOT / "index.html").write_text(head + body + tail, encoding="utf-8")
 
 PRIV_UPDATED = {"en": "Last updated: 21 December 2026", "it": "Ultimo aggiornamento: 21 dicembre 2026", "es": "Última actualización: 21 de diciembre de 2026"}
