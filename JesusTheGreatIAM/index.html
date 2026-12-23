@@ -1,194 +1,121 @@
-<!DOCTYPE html>
-<html lang="it">
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Jesus The Great I AM</title>
-<meta name="description" content="Jesus The Great I AM, album-progetto di Dean Mark Hilario Enoza e Iossa: dodici canzoni, dodici dipinti, un solo volto.">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>Jesus The Great I AM · Dean Mark Hilario Enoza &amp; Iossa</title>
+<meta name="description" content="Jesus – The Great I Am, an album-project by Dean Mark Hilario Enoza and Iossa: twelve paintings, thirteen songs, one face.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;700&family=Montserrat:wght@600;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;600&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,ok={en:1,it:1,es:1},l='en';
+try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('lang'),
+n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').slice(0,2).toLowerCase();
+l=ok[q]?q:ok[s]?s:ok[n]?n:'en';}catch(e){}
+d.lang=l;d.className='js';})();</script>
 <style>
-/* Layout: header sottile, sezione Discografia = carosello di progetti (testo sopra le immagini) e pagina progetto con binario di contenuti. */
-:root{
-  --bg:#0a0a0a;--fg:#f4f1ee;--muted:#b8b2ac;--accent:#e0463a;--line:#2a2a2a;--card:#161514;
+:root{--bg:#0a0a0a;--fg:#f4f1ee;--muted:#b8b2ac;--accent:#e0463a;--line:#2a2a2a;--card:#161514;
   --f-disp:"Anton","Impact",sans-serif;--f-head:"Montserrat",system-ui,sans-serif;--f-body:"Hanken Grotesk",system-ui,sans-serif;
-  --gut:max(16px,env(safe-area-inset-left,0px));--gutr:max(16px,env(safe-area-inset-right,0px));
-  color-scheme:dark;
-}
+  --gut:max(16px,env(safe-area-inset-left,0px));--gutr:max(16px,env(safe-area-inset-right,0px));color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.6 var(--f-body);overflow-x:hidden}
-a{color:inherit}
-img{max-width:100%;display:block}
-[hidden]{display:none!important}
+a{color:inherit}img{max-width:100%;display:block}[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html[lang="en"] .l:not([lang="en"]),html[lang="it"] .l:not([lang="it"]),html[lang="es"] .l:not([lang="es"]){display:none!important}
 .wrap{max-width:1180px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(#000d,#0000);backdrop-filter:blur(6px)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px}
 .brand{font:400 1.6rem/1 var(--f-disp);letter-spacing:.04em;text-decoration:none}
-.bozza{font:800 .68rem/1 var(--f-head);letter-spacing:.12em;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:99px}
-
-.head{padding-top:28px;padding-bottom:18px}
-.eyebrow{font:800 .72rem/1 var(--f-head);letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
-h1{font:400 clamp(2.4rem,7vw,4.4rem)/1 var(--f-disp);letter-spacing:.02em;margin:0;text-transform:uppercase;text-wrap:balance}
-
-/* carosello */
-.car{position:relative}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px var(--gutr) 4px var(--gut);position:relative;-webkit-overflow-scrolling:touch}
-.rail::-webkit-scrollbar{display:none}
-.slide{flex:0 0 86%;min-width:0;scroll-snap-align:start;position:relative;display:block;text-decoration:none;border-radius:14px;overflow:hidden;aspect-ratio:4/5;isolation:isolate;background:#111;transition:transform .25s}
-@media (hover:hover){.slide:hover{transform:translateY(-3px)}.slide:hover .go{background:var(--accent);border-color:var(--accent)}}
-.slide .bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(145deg,var(--g1,#222),var(--g2,#000))}
-.slide .bg img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,center)}
-.slide .bg.pat::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff0d 0 2px,#0000 2px 26px)}
-.slide .bg .big{position:absolute;right:-2%;top:6%;font:400 clamp(7rem,30vw,15rem)/.8 var(--f-disp);color:#ffffff14;letter-spacing:.02em;user-select:none}
-.slide::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#000e 0%,#000a 38%,#0000 72%)}
-.slide .tx{position:absolute;left:0;right:0;bottom:0;padding:22px 22px 24px}
-.k{font:800 .7rem/1.2 var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.85;margin:0 0 8px}
-.badge{display:inline-block;background:var(--accent);color:#fff;font:800 .66rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:4px;margin-bottom:10px}
-.slide h2{font:400 clamp(2rem,8vw,3.4rem)/.98 var(--f-disp);letter-spacing:.02em;text-transform:uppercase;margin:0 0 8px;text-wrap:balance}
-.slide .ln{margin:0;color:#e8e3de;font-size:1rem;line-height:1.45;max-width:34rem}
-.go{position:absolute;right:18px;top:18px;width:42px;height:42px;border-radius:50%;border:1px solid #fff6;background:#0007;display:grid;place-items:center;font-size:1.1rem;transition:.2s}
-@media (min-width:760px){
-  .slide{flex-basis:64%;aspect-ratio:16/8.4}
-  .slide .tx{padding:30px 34px 32px}
+.tools{display:flex;align-items:center;gap:10px}
+.bozza{font:800 .64rem/1.2 var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:99px}
+.langs{display:flex;gap:2px}
+.langs button{font:800 .72rem/1 var(--f-head);letter-spacing:.08em;color:var(--muted);background:none;border:0;padding:10px 7px;cursor:pointer}
+html[lang="en"] .langs [data-lang="en"],html[lang="it"] .langs [data-lang="it"],html[lang="es"] .langs [data-lang="es"]{color:var(--fg);box-shadow:inset 0 -2px var(--accent)}
+@media (max-width:520px){.bozza{display:none}}
+.eyebrow{font:800 .72rem/1.3 var(--f-head);letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
+h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin:0;text-transform:uppercase;text-wrap:balance}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,#0f3b46,#050d10 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#0a0a0a 2%,#0000 60%)}
+.hero .wrap{padding-top:34px;padding-bottom:34px}
+.hero-row{display:flex;flex-direction:column;gap:22px}
+.mosbox{order:-1;width:min(78vw,360px)}
+.hero .ln{font-size:1.1rem;color:#e8e3de;margin:10px 0 0;max-width:40rem}
+.mcap{display:flex;align-items:center;gap:12px;margin-top:12px;font:700 .72rem/1 var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rep{font:800 .7rem/1 var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--fg);background:#0008;border:1px solid #fff4;border-radius:99px;padding:9px 12px;cursor:pointer}
+.rep:hover{border-color:var(--accent)}
+@media (min-width:860px){
+  .hero .wrap{padding-top:70px;padding-bottom:44px}
+  .hero-row{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:48px}
+  .mosbox{order:0;width:min(38vw,420px);flex:0 0 auto}
+  .hero-tx{max-width:34rem}
 }
-@media (min-width:1100px){.slide{flex-basis:calc(1180px*.64)}}
-
-.ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:6px}
-.dots{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-.dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:#fff4;transition:.25s}
-.dots button[aria-current="true"]::before{width:26px;background:var(--accent)}
-.arrows{display:flex;gap:8px}
-.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#111;color:var(--fg);font-size:1.1rem;cursor:pointer}
-.arrows button:hover{border-color:var(--accent)}
-.pp{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#111;color:var(--fg);cursor:pointer;font-size:.9rem}
-.stato{font:700 .7rem/1 var(--f-head);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
-
-.nota{margin:22px auto 0;max-width:1180px;padding:0 var(--gutr) 0 var(--gut)}
-.nota p{margin:0;border:1px dashed #ffffff33;border-radius:10px;padding:14px 16px;color:var(--muted);font-size:.95rem}
-.nota b{color:var(--fg)}
-
-/* pagina progetto */
-.pj-hero{position:relative;isolation:isolate;min-height:62vh;display:flex;align-items:flex-end;overflow:hidden}
-.pj-hero .bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(145deg,var(--g1,#222),var(--g2,#000))}
-.pj-hero .bg img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,center)}
-.pj-hero .bg.pat::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff0d 0 2px,#0000 2px 26px)}
-.pj-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#0a0a0a 2%,#000a 40%,#0003 75%)}
-.pj-hero .wrap{padding-top:90px;padding-bottom:30px;width:100%}
-.back{display:inline-flex;align-items:center;gap:8px;font:800 .74rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:#0008;border:1px solid #fff3;border-radius:99px;padding:11px 15px;margin-bottom:18px;backdrop-filter:blur(4px)}
-.back:hover{border-color:var(--accent)}
-.pj-hero h1{font-size:clamp(2.6rem,9vw,5.4rem)}
-.pj-hero .ln{font-size:1.1rem;color:#e8e3de;margin:10px 0 0;max-width:40rem}
-.sec{padding-top:34px}
-.sec h3{font:800 .76rem/1 var(--f-head);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
-.txt{max-width:44rem}
-.txt p{margin:0 0 1em}
-.vuoto{border:1px dashed #ffffff40;border-radius:10px;padding:16px 18px;color:var(--muted);max-width:44rem}
-.src{font-size:.82rem;color:var(--muted);margin-top:8px}
-.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px var(--gutr) 12px var(--gut);margin:0 calc(var(--gutr)*-1) 0 calc(var(--gut)*-1);scrollbar-width:thin;scrollbar-color:#444 transparent}
-.cd{flex:0 0 min(78%,250px);min-width:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:150px}
-a.cd:hover{border-color:var(--accent)}
-.cd .t{font:800 .66rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.cd .n{font:700 1.02rem/1.25 var(--f-head);overflow-wrap:anywhere}
-.cd .d{color:var(--muted);font-size:.88rem;line-height:1.4;margin-top:auto}
-.cd.off{opacity:.6}
-.cd.off .d::after{content:" · link da aggiungere"}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-block;font:800 .76rem/1 var(--f-head);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid #fff4;border-radius:99px;padding:14px 18px}
-.btn:hover{background:var(--accent);border-color:var(--accent)}
-.foot{padding:40px 0 60px;color:var(--muted);font-size:.85rem}
-
-/* mosaico del volto: 3 colonne x 4 righe di tasselli 4:3, i dipinti arrivano uno alla volta sopra il volto velato */
 .mos{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);background:#0c0c0c;box-shadow:0 14px 40px #000a}
 .mos .t{position:relative;display:block;background:url(/JesusTheGreatIAM/img/dean-ghost.jpg) 0 0/300% 400% #1a1a1a;box-shadow:inset 0 0 0 1px #0009}
 .mos .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--rot)) scale(1.18);box-shadow:0 8px 22px #000b;transition:opacity .45s ease var(--d),transform .8s cubic-bezier(.2,.85,.25,1) var(--d)}
-.mos.on .t img{opacity:1;transform:none}
-.slide .mosw{position:absolute;z-index:1;top:16px;left:50%;width:56%;transform:translateX(-50%)}
-.slide.hasmos .tx{z-index:2}
-.slide.hasmos .go{z-index:3}
-@media (min-width:760px){
-  .slide .mosw{top:20px;bottom:20px;right:34px;left:auto;width:auto;height:calc(100% - 40px);aspect-ratio:1;transform:none}
-  .slide.hasmos .tx{right:calc((100% - 40px)*.84 + 34px);padding-right:0}
-  .slide.hasmos h2{font-size:clamp(1.6rem,3.4vw,2.6rem)}
-}
-.mosh .hero-row{display:flex;flex-direction:column;gap:22px}
-.mosh .mosbox{order:-1;width:min(78vw,360px)}
-.mosh .mcap{display:flex;align-items:center;gap:12px;margin-top:12px;font:700 .72rem/1 var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.mosh .rep{font:800 .7rem/1 var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--fg);background:#0008;border:1px solid #fff4;border-radius:99px;padding:9px 12px;cursor:pointer}
-.mosh .rep:hover{border-color:var(--accent)}
-@media (min-width:860px){
-  .mosh .hero-row{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:48px}
-  .mosh .mosbox{order:0;width:min(38vw,420px);flex:0 0 auto}
-  .mosh .hero-tx{max-width:34rem}
-}
-.cd .th{width:calc(100% + 28px);margin:-14px -14px 8px;aspect-ratio:4/3;object-fit:cover;border-radius:11px 11px 0 0}
-.cd.fut{border-style:dashed;background:transparent}
+.mos.on .t img,html:not(.js) .mos .t img{opacity:1;transform:none}
+.sec{padding-top:38px}
+.sec h2{font:800 .76rem/1 var(--f-head);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.txt{max-width:44rem}.txt p{margin:0 0 1em}
+.trks{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:900px){.trks{grid-template-columns:1fr 1fr}}
+.trk{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.trk .th{width:100%;aspect-ratio:4/3;object-fit:cover}
+.trk .tb{padding:16px 18px 18px;min-width:0}
+.trk .meta{font:800 .66rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.trk h3{font:700 1.25rem/1.2 var(--f-head);margin:0 0 10px;overflow-wrap:anywhere}
+.trk .tx{margin:0 0 14px;color:#e8e3de;font-size:.98rem;line-height:1.55}
+.trk dl{margin:0;display:grid;gap:8px}
+.trk dl div{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:10px;font-size:.88rem;line-height:1.4}
+.trk dt{color:var(--muted);font:700 .66rem/1.5 var(--f-head);letter-spacing:.1em;text-transform:uppercase}
+.trk dd{margin:0}
+.fut{border:1px dashed #ffffff40;border-radius:12px;padding:18px;color:var(--muted)}
+.fut .meta{font:800 .66rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.fut h3{font:700 1.25rem/1.2 var(--f-head);margin:0 0 8px;color:var(--fg)}
+.fut p{margin:0}
+.team{display:grid;gap:10px;max-width:44rem;margin:0}
+.team div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:12px;font-size:.95rem;border-bottom:1px solid var(--line);padding-bottom:10px}
+.team dt{color:var(--muted)}.team dd{margin:0}
+@media (max-width:560px){.team div{grid-template-columns:1fr;gap:2px}}
+.btn{display:inline-block;font:800 .76rem/1.2 var(--f-head);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid #fff4;border-radius:99px;padding:14px 18px}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.foot{padding:40px 0 60px;color:var(--muted);font-size:.85rem}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/">IOSSA</a><span class="bozza">BOZZA DA SISTEMARE CON DEAN</span></div></header>
-
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" aria-label="IOSSA">IOSSA</a>
+  <div class="tools"><span class="bozza"><span class="l" lang="en">Draft · to review with Dean</span><span class="l" lang="it">Bozza · da sistemare con Dean</span><span class="l" lang="es">Borrador · para revisar con Dean</span></span><div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="it" aria-pressed="false">IT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div></div>
+</div></header>
 <main>
-<section id="vista-progetto"></section>
+<section class="hero"><div class="wrap">
+  <div class="hero-row">
+    <div class="hero-tx"><p class="eyebrow">Dean Mark Hilario Enoza &amp; Iossa</p><h1>Jesus The Great I AM</h1><p class="ln"><span class="l" lang="en">Twelve paintings, thirteen songs, one face: the face of Jesus, revealed with the final song.</span><span class="l" lang="it">Dodici dipinti, tredici canzoni, un solo volto: quello di Gesù, che si rivela con l'ultimo brano.</span><span class="l" lang="es">Doce pinturas, trece canciones, un solo rostro: el de Jesús, que se revela con la última canción.</span></p></div>
+    <div class="mosbox"><div class="mos" role="img" aria-labelledby="mosl"><span id="mosl" class="sr"><span class="l" lang="en">Mosaic of the twelve paintings that make up the face of Jesus: four are out, eight are still to be revealed.</span><span class="l" lang="it">Mosaico dei dodici dipinti che compongono il volto di Gesù: quattro sono usciti, otto sono ancora da rivelare.</span><span class="l" lang="es">Mosaico de las doce pinturas que forman el rostro de Jesús: cuatro ya han salido, ocho aún por revelar.</span></span><i class="t" style="background-position:0% 0.000%"></i><i class="t" style="background-position:50% 0.000%"></i><i class="t" style="background-position:100% 0.000%"></i><i class="t" style="background-position:0% 33.333%"></i><i class="t" style="background-position:50% 33.333%"></i><i class="t" style="background-position:100% 33.333%"></i><i class="t" style="background-position:0% 66.667%"></i><i class="t" style="background-position:50% 66.667%"></i><i class="t" style="background-position:100% 66.667%"><img src="/JesusTheGreatIAM/img/dean-table.jpg" alt="" style="--d:2.7s;--fx:45%;--fy:-25%;--rot:3deg"></i><i class="t" style="background-position:0% 100.000%"><img src="/JesusTheGreatIAM/img/dean-body.jpg" alt="" style="--d:1.9s;--fx:-30%;--fy:45%;--rot:-4deg"></i><i class="t" style="background-position:50% 100.000%"><img src="/JesusTheGreatIAM/img/dean-healed.jpg" alt="" style="--d:1.1s;--fx:0%;--fy:55%;--rot:2deg"></i><i class="t" style="background-position:100% 100.000%"><img src="/JesusTheGreatIAM/img/dean-born.jpg" alt="" style="--d:0.3s;--fx:30%;--fy:45%;--rot:-3deg"></i></div><div class="mcap"><span><span class="l" lang="en">4 of 12 pieces</span><span class="l" lang="it">4 di 12 tasselli</span><span class="l" lang="es">4 de 12 piezas</span></span><button class="rep" type="button"><span class="l" lang="en">↻ Replay</span><span class="l" lang="it">↻ Rivedi</span><span class="l" lang="es">↻ Repetir</span></button></div></div>
+  </div>
+</div></section>
+<div class="wrap">
+  <section class="sec"><h2><span class="l" lang="en">The project</span><span class="l" lang="it">Il progetto</span><span class="l" lang="es">El proyecto</span></h2><div class="txt"><p><span class="l" lang="en"><i>Jesus – The Great I Am</i> is a 13-song album by Dean Mark Hilario Enoza and Iossa, a spiritual pilgrimage toward truth, healing and purpose. 13 songs, 13 names, 13 truths. Each song unveils one of the names of Jesus, drawn from Scripture, and shows who He is: not only Savior, but Shepherd, Bread of Life, Light, Bridegroom and King.</span><span class="l" lang="it"><i>Jesus – The Great I Am</i> è un album di 13 canzoni di Dean Mark Hilario Enoza e Iossa, un pellegrinaggio spirituale verso la verità, la guarigione e il senso della vita. 13 canzoni, 13 nomi, 13 verità. Ogni canzone svela uno dei nomi di Gesù, tratto dalla Scrittura, e mostra chi è: non solo Salvatore, ma Pastore, Pane della Vita, Luce, Sposo e Re.</span><span class="l" lang="es"><i>Jesus – The Great I Am</i> es un álbum de 13 canciones de Dean Mark Hilario Enoza e Iossa, una peregrinación espiritual hacia la verdad, la sanación y el propósito. 13 canciones, 13 nombres, 13 verdades. Cada canción revela uno de los nombres de Jesús, tomado de la Escritura, y muestra quién es Él: no solo Salvador, sino Pastor, Pan de Vida, Luz, Esposo y Rey.</span></p><p><span class="l" lang="en">The songs pair real human struggles with redemptive truth, and meet the listener wherever he or she is: in doubt, despair, sin or searching. The album is both evangelistic and devotional, for those meeting Jesus for the first time and for those who have walked with Him for years. The music moves between pop, intimate acoustic moments and rock, and is meant to be heard from the first song to the last as one unfolding story.</span><span class="l" lang="it">Le canzoni accostano lotte umane reali e verità che redime, e incontrano chi ascolta ovunque si trovi: nel dubbio, nella disperazione, nel peccato o nella ricerca. L'album è insieme evangelizzante e devozionale, per chi incontra Gesù per la prima volta e per chi lo segue da anni. La musica passa dal pop ai momenti acustici più intimi fino al rock, e va ascoltata dalla prima all'ultima canzone come un'unica storia.</span><span class="l" lang="es">Las canciones unen luchas humanas reales con una verdad que redime, y encuentran al oyente donde esté: en la duda, la desesperación, el pecado o la búsqueda. El álbum es a la vez evangelizador y devocional, para quien conoce a Jesús por primera vez y para quien lo sigue desde hace años. La música pasa del pop a los momentos acústicos más íntimos y al rock, y está pensada para escucharse de la primera a la última canción como una sola historia.</span></p><p><span class="l" lang="en">Every song has a painting by Dean as its cover, and every painting is a piece of the face of Jesus. Each song is also tied to a title of Jesus and a scene from the Gospels. The twelve paintings together form the complete portrait, which will be revealed with the last song.</span><span class="l" lang="it">Ogni canzone ha per copertina un dipinto di Dean, e ogni dipinto è un frammento del volto di Gesù. Ogni brano è legato anche a un titolo di Gesù e a una scena del Vangelo. I dodici dipinti, messi insieme, compongono il ritratto completo, che sarà rivelato con l'ultimo brano.</span><span class="l" lang="es">Cada canción tiene como portada una pintura de Dean, y cada pintura es un fragmento del rostro de Jesús. Cada canción está unida además a un título de Jesús y a una escena del Evangelio. Las doce pinturas juntas forman el retrato completo, que se revelará con la última canción.</span></p><p><span class="l" lang="en">The songs come out one at a time, in three EPs (The Way, The Truth, The Life) plus a final hymn. Four pieces are out so far, collected in the EP <i>Come to My Table</i>.</span><span class="l" lang="it">Le canzoni escono una alla volta, in tre EP (The Way, The Truth, The Life) più un inno finale. Finora sono usciti quattro tasselli, raccolti nell'EP <i>Come to My Table</i>.</span><span class="l" lang="es">Las canciones salen una a una, en tres EP (The Way, The Truth, The Life) más un himno final. Hasta ahora han salido cuatro piezas, reunidas en el EP <i>Come to My Table</i>.</span></p><p><span class="l" lang="en">For Dean, the album is an answered prayer: that people everywhere would know how much Jesus loves them, and that He wants to meet them at every stage of life.</span><span class="l" lang="it">Per Dean l'album è una preghiera esaudita: che le persone, ovunque, sappiano quanto Gesù le ama e che vuole incontrarle in ogni stagione della vita.</span><span class="l" lang="es">Para Dean, el álbum es una oración respondida: que personas en todo el mundo sepan cuánto las ama Jesús y que Él quiere encontrarse con ellas en cada etapa de la vida.</span></p></div></section>
+  <section class="sec"><h2><span class="l" lang="en">Out so far</span><span class="l" lang="it">Già usciti</span><span class="l" lang="es">Ya publicados</span></h2><div class="trks"><article class="trk"><img class="th" src="/JesusTheGreatIAM/img/dean-table.jpg" alt="" loading="lazy" width="800" height="600"><div class="tb"><p class="meta"><span class="l" lang="en">EP · Aug 2026</span><span class="l" lang="it">EP · ago 2026</span><span class="l" lang="es">EP · ago 2026</span></p><h3>Come to My Table</h3><p class="tx"><span class="l" lang="en">A cry from someone who has tried everything the world can give and is still empty, until he meets Jesus, the Bread of Life. Only Christ can satisfy the deepest hunger of the soul, and He does it at His table, with fullness, restoration and peace.</span><span class="l" lang="it">Il grido di chi ha provato tutto ciò che il mondo può dare ed è rimasto vuoto, fino all'incontro con Gesù, il Pane della Vita. Solo Cristo sazia la fame più profonda dell'anima, e lo fa alla sua tavola, con pienezza, ristoro e pace.</span><span class="l" lang="es">El clamor de quien ha probado todo lo que el mundo puede dar y sigue vacío, hasta que encuentra a Jesús, el Pan de Vida. Solo Cristo sacia el hambre más profunda del alma, y lo hace en su mesa, con plenitud, restauración y paz.</span></p><dl><div><dt><span class="l" lang="en">Title of Jesus</span><span class="l" lang="it">Titolo di Gesù</span><span class="l" lang="es">Título de Jesús</span></dt><dd><span class="l" lang="en">Jesus the Bread of Life</span><span class="l" lang="it">Gesù, il Pane della Vita</span><span class="l" lang="es">Jesús, el Pan de Vida</span></dd></div><div><dt><span class="l" lang="en">Painting</span><span class="l" lang="it">Dipinto</span><span class="l" lang="es">Pintura</span></dt><dd><span class="l" lang="en">The Last Supper: the breaking of bread</span><span class="l" lang="it">L'Ultima Cena: lo spezzare del pane</span><span class="l" lang="es">La Última Cena: el partir del pan</span></dd></div><div><dt><span class="l" lang="en">Piece of the portrait</span><span class="l" lang="it">Parte del ritratto</span><span class="l" lang="es">Parte del retrato</span></dt><dd><span class="l" lang="en">Ear and cheek</span><span class="l" lang="it">Orecchio e guancia</span><span class="l" lang="es">Oreja y mejilla</span></dd></div><div><dt><span class="l" lang="en">Stage of the journey</span><span class="l" lang="it">Tappa del cammino</span><span class="l" lang="es">Etapa del camino</span></dt><dd><span class="l" lang="en">Spiritual nourishment</span><span class="l" lang="it">Nutrimento spirituale</span><span class="l" lang="es">Alimento espiritual</span></dd></div><div><dt><span class="l" lang="en">Scripture</span><span class="l" lang="it">Scrittura</span><span class="l" lang="es">Escritura</span></dt><dd><span class="l" lang="en">John 6:35, 48 · Psalm 23:5 · Luke 22:19–20</span><span class="l" lang="it">Gv 6,35.48 · Sal 23,5 · Lc 22,19-20</span><span class="l" lang="es">Jn 6,35.48 · Sal 23,5 · Lc 22,19-20</span></dd></div></dl></div></article><article class="trk"><img class="th" src="/JesusTheGreatIAM/img/dean-body.jpg" alt="" loading="lazy" width="800" height="600"><div class="tb"><p class="meta"><span class="l" lang="en">Single · Feb 2026</span><span class="l" lang="it">Singolo · feb 2026</span><span class="l" lang="es">Sencillo · feb 2026</span></p><h3>As My Body Breaks</h3><p class="tx"><span class="l" lang="en">An anthem of resilience in suffering, anchored in the resurrection power of Jesus. As the body fades, faith deepens and eternal life begins: in Christ, death is not the end but the doorway to life. Co-written with Jyel Tagbo.</span><span class="l" lang="it">Un inno di resistenza nella sofferenza, ancorato alla potenza della risurrezione di Gesù. Mentre il corpo si consuma, la fede si approfondisce e la vita eterna comincia: in Cristo la morte non è la fine ma la porta della vita. Scritta con Jyel Tagbo.</span><span class="l" lang="es">Un himno de fortaleza en el sufrimiento, anclado en el poder de la resurrección de Jesús. Mientras el cuerpo se debilita, la fe se profundiza y la vida eterna comienza: en Cristo la muerte no es el final, sino la puerta a la vida. Escrita junto a Jyel Tagbo.</span></p><dl><div><dt><span class="l" lang="en">Title of Jesus</span><span class="l" lang="it">Titolo di Gesù</span><span class="l" lang="es">Título de Jesús</span></dt><dd><span class="l" lang="en">Jesus the Resurrection and the Life</span><span class="l" lang="it">Gesù, la Risurrezione e la Vita</span><span class="l" lang="es">Jesús, la Resurrección y la Vida</span></dd></div><div><dt><span class="l" lang="en">Painting</span><span class="l" lang="it">Dipinto</span><span class="l" lang="es">Pintura</span></dt><dd><span class="l" lang="en">The Resurrection: light breaking out of the tomb</span><span class="l" lang="it">La Risurrezione: la luce che esce dal sepolcro</span><span class="l" lang="es">La Resurrección: la luz que sale del sepulcro</span></dd></div><div><dt><span class="l" lang="en">Piece of the portrait</span><span class="l" lang="it">Parte del ritratto</span><span class="l" lang="es">Parte del retrato</span></dt><dd><span class="l" lang="en">Shoulder</span><span class="l" lang="it">Spalla</span><span class="l" lang="es">Hombro</span></dd></div><div><dt><span class="l" lang="en">Stage of the journey</span><span class="l" lang="it">Tappa del cammino</span><span class="l" lang="es">Etapa del camino</span></dt><dd><span class="l" lang="en">Spiritual fortitude</span><span class="l" lang="it">Fortezza spirituale</span><span class="l" lang="es">Fortaleza espiritual</span></dd></div><div><dt><span class="l" lang="en">Scripture</span><span class="l" lang="it">Scrittura</span><span class="l" lang="es">Escritura</span></dt><dd><span class="l" lang="en">John 11:25–26 · Matthew 28:1–6</span><span class="l" lang="it">Gv 11,25-26 · Mt 28,1-6</span><span class="l" lang="es">Jn 11,25-26 · Mt 28,1-6</span></dd></div></dl></div></article><article class="trk"><img class="th" src="/JesusTheGreatIAM/img/dean-healed.jpg" alt="" loading="lazy" width="800" height="600"><div class="tb"><p class="meta"><span class="l" lang="en">Single · Jan 2026</span><span class="l" lang="it">Singolo · gen 2026</span><span class="l" lang="es">Sencillo · ene 2026</span></p><h3>Do You Want to Be Healed?</h3><p class="tx"><span class="l" lang="en">A tender, personal invitation from Jesus to those who are wounded in body or heart. It reveals His compassion and His power to heal, and asks the listener to trust who He is: the Healer who restores broken hearts and makes all things new.</span><span class="l" lang="it">Un invito tenero e personale di Gesù a chi è ferito nel corpo o nel cuore. Rivela la sua compassione e il suo potere di guarire, e chiede di fidarsi di chi Egli è: il Guaritore che restituisce interezza ai cuori spezzati e rinnova ogni cosa.</span><span class="l" lang="es">Una invitación tierna y personal de Jesús a quienes están heridos en el cuerpo o en el corazón. Revela su compasión y su poder para sanar, y pide confiar en quién es Él: el Sanador que restaura los corazones rotos y hace nuevas todas las cosas.</span></p><dl><div><dt><span class="l" lang="en">Title of Jesus</span><span class="l" lang="it">Titolo di Gesù</span><span class="l" lang="es">Título de Jesús</span></dt><dd><span class="l" lang="en">Jesus the Healer</span><span class="l" lang="it">Gesù, il Guaritore</span><span class="l" lang="es">Jesús, el Sanador</span></dd></div><div><dt><span class="l" lang="en">Painting</span><span class="l" lang="it">Dipinto</span><span class="l" lang="es">Pintura</span></dt><dd><span class="l" lang="en">The Pool of Bethesda</span><span class="l" lang="it">La piscina di Betzaetà</span><span class="l" lang="es">El estanque de Betesda</span></dd></div><div><dt><span class="l" lang="en">Piece of the portrait</span><span class="l" lang="it">Parte del ritratto</span><span class="l" lang="es">Parte del retrato</span></dt><dd><span class="l" lang="en">Chin and neck</span><span class="l" lang="it">Mento e collo</span><span class="l" lang="es">Mentón y cuello</span></dd></div><div><dt><span class="l" lang="en">Stage of the journey</span><span class="l" lang="it">Tappa del cammino</span><span class="l" lang="es">Etapa del camino</span></dt><dd><span class="l" lang="en">Spiritual healing</span><span class="l" lang="it">Guarigione spirituale</span><span class="l" lang="es">Sanación espiritual</span></dd></div><div><dt><span class="l" lang="en">Scripture</span><span class="l" lang="it">Scrittura</span><span class="l" lang="es">Escritura</span></dt><dd><span class="l" lang="en">John 5:1–9 · Mark 2:17 · Isaiah 53:5</span><span class="l" lang="it">Gv 5,1-9 · Mc 2,17 · Is 53,5</span><span class="l" lang="es">Jn 5,1-9 · Mc 2,17 · Is 53,5</span></dd></div></dl></div></article><article class="trk"><img class="th" src="/JesusTheGreatIAM/img/dean-born.jpg" alt="" loading="lazy" width="800" height="600"><div class="tb"><p class="meta"><span class="l" lang="en">Single · Dec 2025</span><span class="l" lang="it">Singolo · dic 2025</span><span class="l" lang="es">Sencillo · dic 2025</span></p><h3>Born To You</h3><p class="tx"><span class="l" lang="en">The birth of the Prince of Peace: peace that arrives quietly, not by force.</span><span class="l" lang="it">La nascita del Principe della Pace: una pace che arriva in silenzio, non con la forza.</span><span class="l" lang="es">El nacimiento del Príncipe de la Paz: una paz que llega en silencio, no por la fuerza.</span></p><dl><div><dt><span class="l" lang="en">Title of Jesus</span><span class="l" lang="it">Titolo di Gesù</span><span class="l" lang="es">Título de Jesús</span></dt><dd><span class="l" lang="en">Jesus the Prince of Peace</span><span class="l" lang="it">Gesù, il Principe della Pace</span><span class="l" lang="es">Jesús, el Príncipe de la Paz</span></dd></div><div><dt><span class="l" lang="en">Painting</span><span class="l" lang="it">Dipinto</span><span class="l" lang="es">Pintura</span></dt><dd><span class="l" lang="en">The Nativity: the star above, Mary and Joseph</span><span class="l" lang="it">La Natività: la stella in alto, Maria e Giuseppe</span><span class="l" lang="es">La Natividad: la estrella arriba, María y José</span></dd></div><div><dt><span class="l" lang="en">Piece of the portrait</span><span class="l" lang="it">Parte del ritratto</span><span class="l" lang="es">Parte del retrato</span></dt><dd><span class="l" lang="en">Shoulder</span><span class="l" lang="it">Spalla</span><span class="l" lang="es">Hombro</span></dd></div><div><dt><span class="l" lang="en">Scripture</span><span class="l" lang="it">Scrittura</span><span class="l" lang="es">Escritura</span></dt><dd><span class="l" lang="en">Isaiah 9:6 · Luke 2:8–14 · John 1:14</span><span class="l" lang="it">Is 9,6 · Lc 2,8-14 · Gv 1,14</span><span class="l" lang="es">Is 9,6 · Lc 2,8-14 · Jn 1,14</span></dd></div></dl></div></article><div class="fut"><p class="meta"><span class="l" lang="en">Coming next</span><span class="l" lang="it">Prossimamente</span><span class="l" lang="es">Próximamente</span></p><h3><span class="l" lang="en">Eight more pieces</span><span class="l" lang="it">Altri otto tasselli</span><span class="l" lang="es">Ocho piezas más</span></h3><p><span class="l" lang="en">The titles have not been announced yet. The face is completed by the last song.</span><span class="l" lang="it">I titoli non sono ancora annunciati. Il volto si completa con l'ultimo brano.</span><span class="l" lang="es">Los títulos aún no se han anunciado. El rostro se completa con la última canción.</span></p></div></div></section>
+  <section class="sec"><h2><span class="l" lang="en">Credits</span><span class="l" lang="it">Crediti</span><span class="l" lang="es">Créditos</span></h2><dl class="team"><div><dt><span class="l" lang="en">Concept, paintings, executive production</span><span class="l" lang="it">Ideazione, dipinti, produzione esecutiva</span><span class="l" lang="es">Concepto, pinturas, producción ejecutiva</span></dt><dd><span class="l" lang="en">Dean Mark Hilario Enoza</span><span class="l" lang="it">Dean Mark Hilario Enoza</span><span class="l" lang="es">Dean Mark Hilario Enoza</span></dd></div><div><dt><span class="l" lang="en">Voice and co-writing</span><span class="l" lang="it">Voce e coautore</span><span class="l" lang="es">Voz y coautor</span></dt><dd><span class="l" lang="en">Iossa</span><span class="l" lang="it">Iossa</span><span class="l" lang="es">Iossa</span></dd></div><div><dt><span class="l" lang="en">Production</span><span class="l" lang="it">Produzione</span><span class="l" lang="es">Producción</span></dt><dd><span class="l" lang="en">Dean Mark Hilario Enoza, Iossa, Stefano Formato</span><span class="l" lang="it">Dean Mark Hilario Enoza, Iossa, Stefano Formato</span><span class="l" lang="es">Dean Mark Hilario Enoza, Iossa, Stefano Formato</span></dd></div><div><dt><span class="l" lang="en">Recording, mix, mastering, guitars</span><span class="l" lang="it">Registrazione, mix, mastering, chitarre</span><span class="l" lang="es">Grabación, mezcla, masterización, guitarras</span></dt><dd><span class="l" lang="en">Stefano Formato · STEMS Recording Studio, Naples</span><span class="l" lang="it">Stefano Formato · STEMS Recording Studio, Napoli</span><span class="l" lang="es">Stefano Formato · STEMS Recording Studio, Nápoles</span></dd></div><div><dt><span class="l" lang="en">Piano and keyboards (some songs)</span><span class="l" lang="it">Piano e tastiere (alcuni brani)</span><span class="l" lang="es">Piano y teclados (algunas canciones)</span></dt><dd><span class="l" lang="en">Roger Ryan</span><span class="l" lang="it">Roger Ryan</span><span class="l" lang="es">Roger Ryan</span></dd></div><div><dt><span class="l" lang="en">Drums</span><span class="l" lang="it">Batteria</span><span class="l" lang="es">Batería</span></dt><dd><span class="l" lang="en">Simone Formato</span><span class="l" lang="it">Simone Formato</span><span class="l" lang="es">Simone Formato</span></dd></div><div><dt><span class="l" lang="en">Bass</span><span class="l" lang="it">Basso</span><span class="l" lang="es">Bajo</span></dt><dd><span class="l" lang="en">Roberto Bozza</span><span class="l" lang="it">Roberto Bozza</span><span class="l" lang="es">Roberto Bozza</span></dd></div></dl></section>
+  <section class="sec"><h2><span class="l" lang="en">Listen</span><span class="l" lang="it">Ascolta</span><span class="l" lang="es">Escucha</span></h2><a class="btn" href="https://open.spotify.com/artist/1K9VuzbpQq3zxws6pjEp6V" target="_blank" rel="noopener"><span class="l" lang="en">Dean on Spotify</span><span class="l" lang="it">Dean su Spotify</span><span class="l" lang="es">Dean en Spotify</span> ↗</a></section>
+</div>
 </main>
-<div class="wrap foot">Dati e link: schede dell'album, Spotify, Apple Music e YouTube. Pagina di lavoro non indicizzata.</div>
-
-<script>
-var P=[{id:"jesus-the-great-i-am",title:"Jesus The Great I AM",k:"Dean Mark Hilario Enoza &amp; Iossa",line:"Dodici canzoni, dodici dipinti, un solo volto: quello di Gesù, che si rivela con l'ultimo brano.",g:["#0f3b46","#050d10"],mos:1,
- intro:["<i>Jesus The Great I AM</i> è l'album-progetto di Dean Mark Hilario Enoza e Iossa. Sono dodici canzoni, raccolte in tre EP (The Way, The Truth, The Life), più un inno finale che dà il titolo all'album.",
-  "Ogni canzone ha per copertina un dipinto acrilico di Dean, e ogni dipinto è un frammento del volto di Gesù. Ogni brano è legato a un titolo di Gesù e a una scena del Vangelo. I dodici dipinti, messi insieme, compongono il ritratto completo, che sarà rivelato con l'ultimo brano.",
-  "Le canzoni escono una alla volta. Finora sono usciti quattro tasselli: <i>Born To You</i>, <i>Do You Want to Be Healed?</i>, <i>As My Body Breaks</i> e <i>Come to My Table</i>.",
-  "Dean ha ideato il progetto, ha dipinto le copertine ed è produttore esecutivo. Iossa è la voce e coautore di diversi brani. La produzione è di Dean, Iossa e Stefano Formato, che ha registrato e mixato allo STEMS Recording Studio di Napoli. Roger Ryan suona piano e tastiere in alcuni brani, Simone Formato la batteria, Roberto Bozza il basso."],
- src:"Fonti: schede dell'album e Spotify.",
- cards:[
-  {t:"EP · ago 2026",n:"Come to My Table",d:"Gesù, il Pane della Vita · L'Ultima Cena · Gv 6,35; Lc 22,19-20",img:"/JesusTheGreatIAM/img/dean-table.jpg"},
-  {t:"Singolo · feb 2026",n:"As My Body Breaks",d:"Gesù, la Risurrezione e la Vita · La risurrezione · Gv 11,25-26; Mt 28,1-6",img:"/JesusTheGreatIAM/img/dean-body.jpg"},
-  {t:"Singolo · gen 2026",n:"Do You Want to Be Healed?",d:"Gesù, il Guaritore · La piscina di Betzaetà · Gv 5,1-9",img:"/JesusTheGreatIAM/img/dean-healed.jpg"},
-  {t:"Singolo · dic 2025",n:"Born To You",d:"Gesù, Principe della Pace · La Natività · Is 9,6; Lc 2,8-14",img:"/JesusTheGreatIAM/img/dean-born.jpg"},
-  {t:"Prossimamente",n:"Altri otto tasselli",d:"I titoli non sono ancora annunciati. Il volto si completa con l'ultimo brano.",f:1}],
- links:[["Spotify di Dean","https://open.spotify.com/artist/1K9VuzbpQq3zxws6pjEp6V"]]}];
-var $=function(s,r){return (r||document).querySelector(s)};
-/* tasselli già usciti: posizione nella griglia 3x4 (riga*3+colonna) -> [file, ritardo, partenza x, partenza y, rotazione] */
-var REL={8:["dean-table",2.7,"45%","-25%","3deg"],9:["dean-body",1.9,"-30%","45%","-4deg"],10:["dean-healed",1.1,"0%","55%","2deg"],11:["dean-born",.3,"30%","45%","-3deg"]};
-function mosHtml(){
-  var h='<div class="mos" role="img" aria-label="Mosaico dei dodici dipinti che compongono il volto di Gesù: quattro sono usciti, otto sono ancora da rivelare">';
-  for(var i=0;i<12;i++){
-    var r=Math.floor(i/3),c=i%3,x=REL[i];
-    h+='<i class="t" style="background-position:'+(c*50)+'% '+(r*100/3)+'%">'+(x?'<img src="/JesusTheGreatIAM/img/'+x[0]+'.jpg" alt="" style="--d:'+x[1]+'s;--fx:'+x[2]+';--fy:'+x[3]+';--rot:'+x[4]+'">':'')+'</i>';
-  }
-  return h+'</div>';
-}
-function card(c){
-  var inner=(c.img?'<img class="th" src="'+c.img+'" alt="Dipinto di copertina: '+c.n+'" loading="lazy">':'')+'<span class="t">'+c.t+'</span><span class="n">'+c.n+'</span><span class="d">'+(c.d||"")+'</span>';
-  if(c.u)return'<a class="cd" href="'+c.u+'" target="_blank" rel="noopener">'+inner+'</a>';
-  return'<div class="cd'+(c.f?' fut':(c.img?'':' off'))+'">'+inner+'</div>';
-}
-function proj(p){
-  var tx=(p.badge?'<div><span class="badge">'+p.badge+'</span></div>':'')+'<p class="eyebrow">'+p.k+'</p><h1>'+p.title+'</h1><p class="ln">'+p.line+'</p>';
-  var h='<div class="pj-hero'+(p.mos?' mosh':'')+'">'+bgHtml(p)+'<div class="wrap">'+
-    (p.mos?'<div class="hero-row"><div class="hero-tx">'+tx+'</div><div class="mosbox">'+mosHtml()+'<div class="mcap"><span>4 di 12 tasselli</span><button class="rep" type="button">↻ Rivedi</button></div></div></div>':tx)+'</div></div><div class="wrap">';
-  h+='<div class="sec"><h3>Il progetto</h3>'+(p.intro?'<div class="txt">'+p.intro.map(function(t){return"<p>"+t+"</p>"}).join("")+(p.src?'<p class="src">'+p.src+'</p>':'')+'</div>':'<div class="vuoto">Concept da scrivere con il materiale che invierai.</div>')+'</div>';
-  h+='<div class="sec"><h3>Contenuti</h3>'+(p.cards.length?'<div class="cards">'+p.cards.map(card).join("")+'</div>':'<div class="vuoto">Brani e video di questo progetto: titoli e link da aggiungere.</div>')+'</div>';
-  if(p.links.length)h+='<div class="sec"><h3>Ascolta e guarda</h3><div class="btns">'+p.links.map(function(l){return'<a class="btn" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗</a>'}).join("")+'</div></div>';
-  return h+'</div>';
-}
-
-function bgHtml(p){
-  return '<div class="bg" style="--g1:'+p.g[0]+';--g2:'+p.g[1]+'"></div>';
-}
-var V=$("#vista-progetto");
-V.innerHTML=proj(P[0]);
-var m=$(".mos",V),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function play(){m.classList.remove("on");void m.offsetWidth;requestAnimationFrame(function(){m.classList.add("on")})}
-requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add("on")})});
-$(".rep",V).addEventListener("click",play);
-</script>
+<div class="wrap foot"><span class="l" lang="en">Sources: the album's concept and credits documents, and Spotify. Working page, not indexed.</span><span class="l" lang="it">Fonti: i documenti di concept e crediti dell'album, e Spotify. Pagina di lavoro, non indicizzata.</span><span class="l" lang="es">Fuentes: los documentos de concepto y créditos del álbum, y Spotify. Página de trabajo, no indexada.</span></div>
+<script>(function(){
+var root=document.documentElement;
+function setLang(l,store){root.lang=l;try{if(store)localStorage.setItem('lang',l)}catch(e){}
+  [].forEach.call(document.querySelectorAll('.langs button'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});}
+[].forEach.call(document.querySelectorAll('.langs button'),function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true)})});
+setLang(root.lang,false);
+var m=document.querySelector('.mos'),rep=document.querySelector('.rep');
+function play(){m.classList.remove('on');void m.offsetWidth;requestAnimationFrame(function(){m.classList.add('on')})}
+requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('on')})});
+rep.addEventListener('click',play);
+})();</script>
 </body>
 </html>
