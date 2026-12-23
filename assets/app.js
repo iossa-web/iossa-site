@@ -94,6 +94,17 @@
     upd();
   });
 
+  /* video slide: parte solo quando visibile */
+  (function () {
+    var vs = d.querySelectorAll('.ds-vid');
+    if (!vs.length || !('IntersectionObserver' in window)) return;
+    var rm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (rm) return; if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); } else e.target.pause(); });
+    }, { threshold: 0.4 });
+    [].forEach.call(vs, function (v) { io.observe(v); });
+  })();
+
   /* barra in alto: trasparente in cima, sfumata dopo lo scroll */
   (function () {
     var top = d.querySelector('.top');

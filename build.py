@@ -390,6 +390,11 @@ def disc_slide(s):
         paints = "".join(f'<i style="background-image:url(/TrinityTrilogy/img/{n}.webp)"></i>' for n in ("masterpiece", "already-loved", "outpour"))
         panels = "".join(f'<i style="background-image:url(/JesusTheGreatIAM/img/dean-{n}.jpg);animation-delay:{i*4}s"></i>' for i, n in enumerate(("born", "body", "healed", "table")))
         bg = f'<div class="ds-paints" aria-hidden="true">{paints}</div><div class="ds-frame" aria-hidden="true">{panels}</div>'
+    elif s["k"] == "jon":
+        covers = "".join(f'<i style="background-image:url(/images/jon/{n}.webp)"></i>' for n in ("dime", "mshalem", "voce-maria", "pescador"))
+        bg = ('<video class="ds-vid" muted loop playsinline preload="none" poster="/assets/video/jon-poster.jpg" aria-hidden="true">'
+              '<source src="/assets/video/jon-loop.webm" type="video/webm"><source src="/assets/video/jon-loop.mp4" type="video/mp4"></video>'
+              f'<div class="ds-covers" aria-hidden="true">{covers}</div>')
     elif s.get("img"):
         bg = f'<div class="ds-img" style="background-image:url({s["img"]})" aria-hidden="true"></div>'
     title_html = tr(s["title"], "span") if isinstance(s["title"], dict) else html.escape(s["title"]).replace(chr(10), "<br>")
