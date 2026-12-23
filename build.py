@@ -363,8 +363,8 @@ def contact_btn(kind, label, url):
 DSLIDES = [
     dict(k="dean", href="/JesusTheGreatIAM/",
          lab=dict(en="with Dean Mark Hilario Enoza", it="con Dean Mark Hilario Enoza", es="con Dean Mark Hilario Enoza"),
-         title="Dean Mark Hilario Enoza",
-         txt=dict(en="Christian music in English, between rock and gospel.", it="Musica cristiana in inglese, tra rock e gospel.", es="Música cristiana en inglés, entre rock y gospel."),
+         title="PROPHETIC ART\nAND TESTIMONY",
+         txt=dict(en="Rock-Gospel infused Christian Music listening experience powered by original paintings", it="Esperienza d'ascolto di musica cristiana intrisa di Rock-Gospel, alimentata da dipinti originali", es="Experiencia de escucha de música cristiana con influencias de Rock-Gospel, impulsada por pinturas originales"),
          sub="Jesus The Great I AM · Trinity Trilogy"),
     dict(k="tib", lab=dict(en="Cinematic pop", it="Pop cinematico", es="Pop cinematográfico"), title="Tiberio Gracco",
          txt=dict(en="Cinematic indie pop in English.", it="Pop cinematico e indie in inglese.", es="Pop indie cinematográfico en inglés.")),
@@ -391,7 +391,7 @@ def disc_slide(s):
         bg = f'<div class="ds-paints" aria-hidden="true">{paints}</div><div class="ds-frame" aria-hidden="true">{panels}</div>'
     elif s.get("img"):
         bg = f'<div class="ds-img" style="background-image:url({s["img"]})" aria-hidden="true"></div>'
-    txt = (f'<div class="ds-txt"><span class="ds-lab">{tr(s["lab"])}</span><strong class="ds-title">{html.escape(s["title"])}</strong>'
+    txt = (f'<div class="ds-txt"><span class="ds-lab">{tr(s["lab"])}</span><strong class="ds-title">{html.escape(s["title"]).replace(chr(10), "<br>")}</strong>'
            f'<span class="ds-p">{tr(s["txt"])}</span>'
            + (f'<span class="ds-sub">{html.escape(s["sub"])}</span>' if s.get("sub") else "")
            + (f'<span class="ds-cta">{tr(DISCOVER)} →</span>' if s.get("href") else "") + "</div>")
