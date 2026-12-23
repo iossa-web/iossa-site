@@ -82,11 +82,6 @@ T = {
     ),
     "listen": P("Dean on Spotify", "Dean su Spotify", "Dean en Spotify"),
     "h_listen": P("Listen", "Ascolta", "Escucha"),
-    "foot": P(
-        "Sources: the album's concept and credits documents, and Spotify. Working page, not indexed.",
-        "Fonti: i documenti di concept e crediti dell'album, e Spotify. Pagina di lavoro, non indicizzata.",
-        "Fuentes: los documentos de concepto y créditos del álbum, y Spotify. Página de trabajo, no indexada.",
-    ),
     "lyrics": P("Lyrics", "Testo", "Letra"),
     "credits": P("Full credits", "Crediti completi", "Créditos completos"),
     "prayer": P("Prayer", "Preghiera", "Oración"),
@@ -530,12 +525,76 @@ def play_btn(n, name, out=False):
     return ""
 
 
+def _refs(en, it, es):
+    return P(en, it, es)
+
+
 TRI = [
-    dict(role=P("God the Father", "Dio Padre", "Dios Padre"), en="The Masterpiece", it="Il Capolavoro", es="La Obra Maestra",
-         yt={"en": "Ug1LzNJ-Hh4", "es": "D9TYB6_ky7o"}),
-    dict(role=P("God the Son", "Dio Figlio", "Dios Hijo"), en="Already Loved", it="Già Amato", es="Ya Amado", yt={}),
-    dict(role=P("God the Holy Spirit", "Dio Spirito Santo", "Dios Espíritu Santo"), en="Outpour", it="Il Tuo Amor", es="Tu Amor",
-         yt={"en": "a9sK_rrEqb0"}, art=("The Waterfall of Grace", P("acrylic on cardboard", "acrilico su cartone", "acrílico sobre cartón"))),
+    dict(
+        img="masterpiece", role=P("God the Father", "Dio Padre", "Dios Padre"),
+        en="The Masterpiece", it="Il Capolavoro", es="La Obra Maestra",
+        yt={"en": "Ug1LzNJ-Hh4", "it": "T7SRlnuLHiA", "es": "D9TYB6_ky7o"},
+        about=P(
+            "A prayer written as a father who embraces God's plan, even in the parts he does not fully understand. The song comes from the testimony of a couple with two children on the autism spectrum: in their encounter with Christ, even the inscrutable cosmos of these children is revealed to their parents' hearts as part of God's marvelous design.",
+            "Una preghiera scritta come quella di un padre che abbraccia il piano di Dio, perfino nelle parti che non comprende del tutto. Il brano nasce dalla testimonianza di una coppia di genitori con due figli nello spettro autistico: nell'incontro con Cristo Gesù, perfino il cosmo imperscrutabile dei due bambini viene rivelato al cuore di un genitore come parte del meraviglioso disegno di Dio.",
+            "Una oración escrita como la de un padre que acepta plenamente el plan de Dios, incluso en las partes que no comprende del todo. La canción nace del testimonio de una pareja de padres con dos hijos dentro del espectro autista: en el encuentro con Cristo Jesús, incluso el cosmos inescrutable de estos niños se revela al corazón de sus padres como parte del maravilloso diseño de Dios.",
+        ),
+        scr=P("Jeremiah 29:11 · Psalm 139:14 · Ephesians 2:10 · Matthew 19:14; 18:3; 11:25 · Luke 10:21",
+              "Geremia 29,11 · Salmo 139,14 · Efesini 2,10 · Matteo 19,14; 18,3; 11,25 · Luca 10,21",
+              "Jeremías 29,11 · Salmo 139,14 · Efesios 2,10 · Mateo 19,14; 18,3; 11,25 · Lucas 10,21"),
+        cred=[
+            (P("Composed and written by", "Composta e scritta da", "Compuesta y escrita por"), "Dean Mark Hilario Enoza"),
+            (P("Performed and adapted in Italian and Spanish by", "Interpretata e adattata in italiano e spagnolo da", "Interpretada y adaptada al italiano y al español por"), "Iossa"),
+            (P("Arranged by", "Arrangiata da", "Arreglada por"), "Spinal Chords"),
+            (P("Produced by", "Prodotta da", "Producida por"), "Dean Mark Hilario Enoza, Iossa"),
+            (P("Bass", "Basso", "Bajo"), "Livio Cenni"),
+            (P("Guitars, mix and master", "Chitarre, mix e master", "Guitarras, mezcla y masterización"), "Stefano Formato"),
+            (P("Artwork", "Artwork", "Arte"), "Dean Mark Hilario Enoza"),
+            (P("Lyric video", "Lyric video", "Lyric video"), "Iossa"),
+        ],
+    ),
+    dict(
+        img="already-loved", role=P("God the Son", "Dio Figlio", "Dios Hijo"),
+        en="Already Loved", it="Già Amato", es="Ya Amado",
+        yt={"en": "4uXOTtA7qr8", "it": "uJ39-n6XINY", "es": "ipsVZq7Hwr8"},
+        art=("Thank You for Saving Me", P("2022, 80×80 cm, acrylic on canvas", "2022, 80×80 cm, acrilico su tela", "2022, 80×80 cm, acrílico sobre lienzo")),
+        about=P(
+            "A reminder of God's unconditional love, grounded in grace and not in human effort: we are saved and cherished by faith, because Jesus' sacrifice on the cross has already made us whole. The song invites believers to rest in God's completed work and to find freedom in knowing they are already fully loved. Dean wrote it during his first semester in Awaken Generation's Worship Songwriting class in Singapore, and it was a top 10 finalist at the 2024 Worship Collective Songwriting Competition. The lyric video shows his painting as a timelapse.",
+            "Un promemoria dell'amore incondizionato di Dio, fondato sulla grazia e non sullo sforzo umano: siamo salvati e amati per fede, perché il sacrificio di Gesù sulla croce ci ha già resi completi. Il brano invita a riposare nell'opera già compiuta di Dio e a trovare libertà nella certezza di essere già pienamente amati. Dean l'ha scritto durante il primo semestre del corso di Worship Songwriting di Awaken Generation a Singapore, ed è stato tra i 10 finalisti del Worship Collective Songwriting Competition 2024. Il lyric video mostra il suo dipinto in timelapse.",
+            "Un recordatorio del amor incondicional de Dios, basado en la gracia y no en el esfuerzo humano: somos salvados y amados por la fe, porque el sacrificio de Jesús en la cruz ya nos ha hecho completos. La canción invita a descansar en la obra terminada de Dios y a encontrar libertad en saber que ya somos plenamente amados. Dean la escribió durante su primer semestre en la clase de Worship Songwriting de Awaken Generation en Singapur, y fue finalista del Top 10 en el Worship Collective Songwriting Competition 2024. El lyric video muestra su pintura en timelapse.",
+        ),
+        scr=P("Ephesians 2:8-9", "Efesini 2,8-9", "Efesios 2,8-9"),
+        cred=[
+            (P("Composed and written by", "Composta e scritta da", "Compuesta y escrita por"), "Dean Mark Hilario Enoza"),
+            (P("Performed and adapted in Italian and Spanish by", "Interpretata e adattata in italiano e spagnolo da", "Interpretada y adaptada al italiano y al español por"), "Iossa"),
+            (P("Produced by", "Prodotta da", "Producida por"), "Dean Mark Hilario Enoza, Iossa"),
+            (P("Arranged by", "Arrangiata da", "Arreglada por"), "Shardei Bueno"),
+            (P("Guitars, mix and master", "Chitarre, mix e master", "Guitarras, mezcla y masterización"), "Stefano Formato"),
+            (P("Artwork", "Artwork", "Arte"), "Dean Mark Hilario Enoza"),
+            (P("Lyric video", "Lyric video", "Lyric video"), "Iossa"),
+        ],
+    ),
+    dict(
+        img="outpour", role=P("God the Holy Spirit", "Dio Spirito Santo", "Dios Espíritu Santo"),
+        en="Outpour", it="Il Tuo Amor", es="Tu Amor",
+        yt={"en": "a9sK_rrEqb0", "it": "sMQuUnNk9i4", "es": "U7ib6w5NGm4"},
+        art=("The Waterfall of Grace", P("acrylic on cardboard", "acrilico su cartone", "acrílico sobre cartón")),
+        about=P(
+            "A Spirit-led cry for revival that floods every dry and broken place in our lives: a love poured out without measure. From the Crucifixion flows the purest form of God's love, a flood of grace between the Father and the Son, which is the Holy Spirit, poured out freely on all humanity because of Jesus' \"yes\" on the cross. A \"yes\" that turns slaves into children, free, risen, truly alive. Come, Holy Spirit, let Your Love outpour. Amen.",
+            "Un grido guidato dallo Spirito, un'invocazione di risveglio che inonda ogni luogo arido e spezzato della nostra vita: un amore riversato senza misura. Dalla Crocifissione sgorga l'amore di Dio nella forma più pura, un diluvio di grazia tra Padre e Figlio, che è lo Spirito Santo, riversato gratuitamente sull'umanità intera per il «sì» di Gesù sulla croce. Un «sì» che, da schiavi, ci rende figli: liberi, risorti, pienamente vivi. Vieni, Spirito Santo, col Tuo Amor. Amen.",
+            "Un clamor guiado por el Espíritu, una súplica de avivamiento que inunda cada lugar seco y roto de nuestra vida: un amor derramado sin medida. De la Crucifixión brota el amor de Dios en su forma más pura, un diluvio de gracia entre el Padre y el Hijo, que es el Espíritu Santo, derramado gratuitamente sobre toda la humanidad por el «sí» de Jesús en la cruz. Un «sí» que nos hace pasar de esclavos a hijos: libres, resucitados, plenamente vivos. Ven, Espíritu Santo, con Tu Amor. Amén.",
+        ),
+        scr=P("Isaiah 44:3", "Isaia 44,3", "Isaías 44,3"),
+        cred=[
+            (P("Composed and written by", "Composta e scritta da", "Compuesta y escrita por"), "Dean Mark Hilario Enoza, Iossa"),
+            (P("Performed and adapted in Italian and Spanish by", "Interpretata e adattata in italiano e spagnolo da", "Interpretada y adaptada al italiano y al español por"), "Iossa"),
+            (P("Produced by", "Prodotta da", "Producida por"), "Dean Mark Hilario Enoza, Iossa"),
+            (P("Drums", "Batteria", "Batería"), "Simone Formato"),
+            (P("Guitars, mix and master", "Chitarre, mix e master", "Guitarras, mezcla y masterización"), "Stefano Formato"),
+            (P("Artwork", "Artwork", "Arte"), "Dean Mark Hilario Enoza"),
+            (P("Lyric video", "Lyric video", "Lyric video"), "Iossa"),
+        ],
+    ),
 ]
 TRI_LINKS = {
     "youtube": "https://www.youtube.com/@iossa",
@@ -545,53 +604,55 @@ TRI_LINKS = {
 }
 TRI_T = {
     "intro": P(
-        "Before <i>Jesus The Great I AM</i>, Dean and Iossa released a three-song EP about the love of God: the Father, the Son and the Holy Spirit. Each song comes with an artwork by Dean, is published in English, Italian and Spanish for a wider evangelisation, and is performed by Iossa.",
-        "Prima di <i>Jesus The Great I AM</i>, Dean e Iossa hanno pubblicato un EP di tre canzoni sull'amore di Dio: il Padre, il Figlio e lo Spirito Santo. Ogni canzone è accompagnata da un'opera di Dean, esce in inglese, italiano e spagnolo per un'evangelizzazione più ampia ed è interpretata da Iossa.",
-        "Antes de <i>Jesus The Great I AM</i>, Dean e Iossa publicaron un EP de tres canciones sobre el amor de Dios: el Padre, el Hijo y el Espíritu Santo. Cada canción va acompañada de una obra de Dean, sale en inglés, italiano y español para una evangelización más amplia y la interpreta Iossa.",
+        "Before <i>Jesus The Great I AM</i>, Dean and Iossa released a trilogy of three songs on the love of God: the Father, the Son and the Holy Spirit. Each song comes with a painting by Dean, is published in English, Italian and Spanish for a wider evangelisation, and is performed by Iossa.",
+        "Prima di <i>Jesus The Great I AM</i>, Dean e Iossa hanno pubblicato una trilogia di tre canzoni sull'amore di Dio: il Padre, il Figlio e lo Spirito Santo. Ogni canzone è accompagnata da un dipinto di Dean, esce in inglese, italiano e spagnolo per un'evangelizzazione più ampia ed è interpretata da Iossa.",
+        "Antes de <i>Jesus The Great I AM</i>, Dean e Iossa publicaron una trilogía de tres canciones sobre el amor de Dios: el Padre, el Hijo y el Espíritu Santo. Cada canción va acompañada de una pintura de Dean, sale en inglés, italiano y español para una evangelización más amplia y la interpreta Iossa.",
     ),
     "ep": P("Released in 2025 as the EP <i>Outpour</i>", "Uscito nel 2025 come EP <i>Outpour</i>", "Publicado en 2025 como EP <i>Outpour</i>"),
     "titles": P("Titles", "Titoli", "Títulos"),
     "video": P("Lyric video", "Lyric video", "Lyric video"),
-    "credits": P("Credits (Outpour)", "Crediti (Outpour)", "Créditos (Outpour)"),
+    "credits": P("Full credits", "Crediti completi", "Créditos completos"),
+    "play": P("Play lyric video", "Guarda il lyric video", "Ver el lyric video"),
+    "back": P("← Jesus The Great I AM", "← Jesus The Great I AM", "← Jesus The Great I AM"),
 }
-TRI_CRED = [
-    (P("Written by", "Scritta da", "Escrita por"), "Dean Mark Hilario Enoza, Iossa"),
-    (P("Performed and adapted in Spanish and Italian by", "Interpretata e adattata in spagnolo e italiano da", "Interpretada y adaptada al español y al italiano por"), "Iossa"),
-    (P("Produced by", "Prodotta da", "Producida por"), "Dean Mark Hilario Enoza, Iossa"),
-    (P("Drums", "Batteria", "Batería"), "Simone Formato"),
-    (P("Guitars, mix and master", "Chitarre, mix e master", "Guitarras, mezcla y masterización"), "Stefano Formato"),
-    (P("Lyric video", "Lyric video", "Lyric video"), "Iossa"),
-]
-
 
 TRI_H = 785
+
+
+def _yv(vid, title):
+    t = _h.escape(title, quote=True)
+    return (f'<button class="yv" type="button" data-id="{vid}" aria-label="{t}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">'
+            f'<span class="yp" aria-hidden="true">▶</span></button>')
 
 
 def trilogy():
     cards = ""
     for t in TRI:
-        vids = ""
-        for lg, lab in (("en", "EN"), ("es", "ES")):
-            if t["yt"].get(lg):
-                vids += f'<a class="vid" href="https://www.youtube.com/watch?v={t["yt"][lg]}" target="_blank" rel="noopener">▶ {tr(TRI_T["video"])} · {lab}</a>'
+        vids = "".join(
+            f'<span class="l" lang="{lg}">{_yv(t["yt"][lg], t[lg] + " · " + TRI_T["video"][lg])}</span>' for lg in LANGS
+        )
         art = ""
         if t.get("art"):
             art = f'<p class="meta2"><b>{_h.escape(t["art"][0])}</b> · {tr(t["art"][1])}</p>'
+        cr = "".join(f"<div><dt>{tr(k)}</dt><dd>{_h.escape(v)}</dd></div>" for k, v in t["cred"])
         cards += (
-            f'<article class="trk tri"><div class="tb"><p class="meta">{tr(t["role"])}</p><h3>{_h.escape(t["en"])}</h3>'
+            f'<article class="trk tri"><div class="fig"><img class="th" src="img/{t["img"]}.jpg" width="1400" height="1400" alt="" loading="lazy"></div>'
+            f'<div class="tb"><p class="meta">{tr(t["role"])}</p><h3>{_h.escape(t["en"])}</h3>'
             f'<dl><div><dt>EN</dt><dd>{_h.escape(t["en"])}</dd></div><div><dt>IT</dt><dd>{_h.escape(t["it"])}</dd></div>'
-            f'<div><dt>ES</dt><dd>{_h.escape(t["es"])}</dd></div></dl>{art}<div class="vids">{vids}</div></div></article>'
+            f'<div><dt>ES</dt><dd>{_h.escape(t["es"])}</dd></div></dl>{art}'
+            f'<p class="tx tri-tx">{tr(t["about"])}</p><p class="meta2">{tr(t["scr"])}</p>'
+            f'<div class="vidl">{vids}</div>'
+            f'<details class="dt"><summary>{tr(TRI_T["credits"])}</summary><dl class="cr">{cr}</dl></details></div></article>'
         )
-    cr = "".join(f"<div><dt>{tr(k)}</dt><dd>{_h.escape(v)}</dd></div>" for k, v in TRI_CRED)
     st = '<div class="st"><span class="stl">' + tr(T["streams"]) + "</span>"
     for k in ("youtube", "apple", "spotify", "amazon"):
         svg = f'<svg viewBox="0 0 24 24" width="20" height="20" fill="{"currentColor" if k in ("youtube","spotify") else "none"}" stroke="{"none" if k in ("youtube","spotify") else "currentColor"}" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IC[k]}</svg>'
         st += f'<a href="{TRI_LINKS[k]}" target="_blank" rel="noopener" aria-label="{LABEL[k]}" title="{LABEL[k]}">{svg}</a>'
     st += "</div>"
     return (
-        f'<section class="sec"><img class="triban" src="img/trilogy.jpg" width="1400" height="{TRI_H}" alt="The Masterpiece, Already Loved, Outpour"><div class="txt"><p>{tr(TRI_T["intro"])}</p><p class="eps">{tr(TRI_T["ep"])}</p></div>'
-        f'<div class="trks">{cards}</div>'
-        f'<details class="dt tricr"><summary>{tr(TRI_T["credits"])}</summary><dl class="cr">{cr}</dl></details>{st}</section>'
+        f'<section class="sec"><div class="txt"><p>{tr(TRI_T["intro"])}</p><p class="eps">{tr(TRI_T["ep"])}</p></div>'
+        f'<div class="trks">{cards}</div>{st}</section>'
     )
 
 
@@ -729,6 +790,15 @@ img[data-full]{cursor:zoom-in}
 .back{font:800 .72rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);text-decoration:none;padding:20px 0 4px;display:inline-block}
 .triban{display:block;width:100%;max-width:44rem;height:auto;border-radius:10px;margin:0 0 18px}
 .tricr{max-width:44rem;margin-top:16px}
+.tri .th{aspect-ratio:1;object-fit:cover}
+.trk .tri-tx{margin:14px 0 0}
+.tri .meta2{margin:10px 0 0}
+.vidl{margin-top:16px}.vidl .l{display:block}
+.yv{position:relative;display:block;width:100%;max-width:30rem;aspect-ratio:16/9;padding:0;border:0;border-radius:8px;overflow:hidden;background:#000;cursor:pointer}
+.yv img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.yv .yp{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:#000a;border:2px solid #fff;color:#fff;display:grid;place-items:center;font-size:1.2rem;padding-left:4px}
+.yv:hover .yp{background:var(--accent)}
+.vidl iframe{display:block;width:100%;max-width:30rem;aspect-ratio:16/9;border:0;border-radius:8px}
 .pl{margin-top:14px;font:800 .72rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);background:#0008;border:1px solid #fff4;border-radius:99px;padding:11px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .pl:hover,.pl.on{border-color:var(--accent)}.pl span{color:var(--accent)}
 .sc{margin-top:14px;font:800 .72rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);background:#0008;border:1px solid #fff4;border-radius:99px;padding:11px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
@@ -856,7 +926,6 @@ def build():
   {rel}
 </div>
 </main>
-<div class="wrap foot">{tr(T["foot"])}</div>
 <div class="lb" hidden role="dialog" aria-modal="true"><button class="lbx" type="button" aria-label="Close">×</button><img alt=""><div class="lbc"></div></div>
 <script>{JS}</script>
 </body>
@@ -869,6 +938,7 @@ JS_MIN = """(function(){var root=document.documentElement;
 function setLang(l,st){root.lang=l;try{if(st)localStorage.setItem('lang',l)}catch(e){}
 [].forEach.call(document.querySelectorAll('.langs button'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});}
 [].forEach.call(document.querySelectorAll('.langs button'),function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true)})});
+[].forEach.call(document.querySelectorAll('.yv'),function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label')||'';b.replaceWith(f);f.parentNode&&f.parentNode.classList.add('on')})});
 setLang(root.lang,false);})();"""
 
 
@@ -904,10 +974,9 @@ def build_trilogy():
 </div></section>
 <div class="wrap">
   {trilogy()}
-  <a class="back" href="/JesusTheGreatIAM/">{tr(T["back"])}</a>
+  <a class="back" href="/JesusTheGreatIAM/">{tr(TRI_T["back"])}</a>
 </div>
 </main>
-<div class="wrap foot">{tr(T["foot"])}</div>
 <script>{JS_MIN}</script>
 </body>
 </html>
