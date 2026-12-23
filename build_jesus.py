@@ -220,6 +220,7 @@ TRACKS = [
     ),
     dict(
         img="dean-born", name="Born To You",
+        art=("Jesus the Prince of Peace", P("acrylic on canvas", "acrilico su tela", "acrílico sobre lienzo")),
         meta=P("Single · Dec 2025", "Singolo · dic 2025", "Sencillo · dic 2025"),
         title=P("Jesus the Prince of Peace", "Gesù, il Principe della Pace", "Jesús, el Príncipe de la Paz"),
         scene=P("The Nativity: the star above, Mary and Joseph", "La Natività: la stella in alto, Maria e Giuseppe", "La Natividad: la estrella arriba, María y José"),
@@ -289,8 +290,11 @@ def track(t):
         if t.get("prayer") else ""
     )
     cr = f'<details class="dt"><summary>{tr(T["credits"])}</summary><dl class="cr">{credit_rows(t)}</dl></details>'
+    cap = ""
+    if t.get("art"):
+        cap = f'<figcaption><b>{_h.escape(t["art"][0])}</b><span>{tr(t["art"][1])}</span></figcaption>'
     return (
-        f'<article class="trk"><img class="th" src="{BASE}/img/{t["img"]}.jpg" alt="" loading="lazy" width="800" height="600">'
+        f'<article class="trk"><figure class="fig"{" tabindex=0" if cap else ""}><img class="th" src="{BASE}/img/{t["img"]}.jpg" alt="" loading="lazy" width="800" height="600">{cap}</figure>'
         f'<div class="tb"><p class="meta">{tr(t["meta"])}</p><h3>{t["name"]}</h3><p class="tx">{tr(t["text"])}</p><dl>{dl}</dl>'
         f'<div class="dts">{lyrics}{pr}{cr}</div></div></article>'
     )
@@ -363,7 +367,13 @@ h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin
 .trk .cr dt{color:var(--muted);font:400 .86rem/1.4 var(--f-body);letter-spacing:0;text-transform:none}.trk .cr dd{margin:0}
 @media (max-width:560px){.trk .cr div{grid-template-columns:1fr;gap:0}}
 .trk{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.trk .th{width:100%;aspect-ratio:4/3;object-fit:cover}
+.fig{margin:0;position:relative;overflow:hidden;min-width:0}
+.fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,#000c);display:grid;gap:2px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none}
+.fig figcaption b{font:800 .95rem/1.25 var(--f-head);letter-spacing:.02em}
+.fig figcaption span{font-size:.8rem;color:var(--muted)}
+.fig:hover figcaption,.fig:focus figcaption,.fig:focus-within figcaption{opacity:1;transform:none}
+@media (hover:none){.fig figcaption{opacity:1;transform:none}}
+.trk .th{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .trk .tb{padding:16px 18px 18px;min-width:0}
 .trk .meta{font:800 .66rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
 .trk h3{font:700 1.25rem/1.2 var(--f-head);margin:0 0 10px;overflow-wrap:anywhere}
@@ -372,7 +382,7 @@ h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin
 .trk dl div{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:10px;font-size:.88rem;line-height:1.4}
 .trk dt{color:var(--muted);font:700 .66rem/1.5 var(--f-head);letter-spacing:.1em;text-transform:uppercase}
 .trk dd{margin:0}
-@media (min-width:900px){.trk{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr)}.trk .th{aspect-ratio:auto;height:100%;max-height:460px;align-self:start}.trk .tb{padding:22px 24px}}
+@media (min-width:900px){.trk{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr)}.trk .fig{align-self:start}.trk .th{aspect-ratio:auto;height:100%;max-height:460px}.trk .tb{padding:22px 24px}}
 .fut{border:1px dashed #ffffff40;border-radius:12px;padding:18px;color:var(--muted)}
 .fut .meta{font:800 .66rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
 .fut h3{font:700 1.25rem/1.2 var(--f-head);margin:0 0 8px;color:var(--fg)}
