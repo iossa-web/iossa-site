@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Genera JesusTheGreatIAM/index.html (pagina di lavoro EN/IT/ES, stesso meccanismo lingua del sito: <span class="l" lang="xx">)."""
+import shutil
 import html as _h
 import re
 import json
@@ -105,6 +106,10 @@ T = {
     "fin_s": P("Track 13 · the finale", "Brano 13 · il finale", "Pista 13 · el final"),
     "about": P("About the song", "Sul brano", "Sobre la canción"),
     "streams": P("Listen on", "Ascolta su", "Escucha en"),
+    "rel_h": P("Related projects", "Progetti correlati", "Proyectos relacionados"),
+    "rel_t": P("The Trinity Trilogy", "La trilogia della Santissima Trinità", "La trilogía de la Santísima Trinidad"),
+    "rel_s": P("Three songs on the love of God the Father, the Son and the Holy Spirit · EP Outpour, 2025", "Tre canzoni sull'amore di Dio Padre, Figlio e Spirito Santo · EP Outpour, 2025", "Tres canciones sobre el amor de Dios Padre, Hijo y Espíritu Santo · EP Outpour, 2025"),
+    "back": P("← Jesus The Great I AM", "← Jesus The Great I AM", "← Jesus The Great I AM"),
     "tri_h": P("Appendix · The Trinity Trilogy", "Appendice · La trilogia della Santissima Trinità", "Apéndice · La trilogía de la Santísima Trinidad"),
     "soon": P("Cover to be revealed", "Copertina da rivelare", "Portada por revelar"),
     "play": P("Play", "Ascolta", "Escuchar"),
@@ -564,7 +569,7 @@ def trilogy():
         st += f'<a href="{TRI_LINKS[k]}" target="_blank" rel="noopener" aria-label="{LABEL[k]}" title="{LABEL[k]}">{svg}</a>'
     st += "</div>"
     return (
-        f'<section class="sec"><h2>{tr(T["tri_h"])}</h2><img class="triban" src="img/trilogy.jpg" width="1400" height="{TRI_H}" alt="The Masterpiece, Already Loved, Outpour"><div class="txt"><p>{tr(TRI_T["intro"])}</p><p class="eps">{tr(TRI_T["ep"])}</p></div>'
+        f'<section class="sec"><img class="triban" src="img/trilogy.jpg" width="1400" height="{TRI_H}" alt="The Masterpiece, Already Loved, Outpour"><div class="txt"><p>{tr(TRI_T["intro"])}</p><p class="eps">{tr(TRI_T["ep"])}</p></div>'
         f'<div class="trks">{cards}</div>'
         f'<details class="dt tricr"><summary>{tr(TRI_T["credits"])}</summary><dl class="cr">{cr}</dl></details>{st}</section>'
     )
@@ -695,6 +700,11 @@ img[data-full]{cursor:zoom-in}
 .vid{font:800 .7rem/1 var(--f-head);letter-spacing:.1em;text-transform:uppercase;border:1px solid #fff4;border-radius:99px;padding:9px 12px;color:var(--fg);text-decoration:none}
 .vid:hover{border-color:var(--accent)}
 .meta2{margin:10px 0 0;color:var(--muted);font-size:.88rem}
+.rel{display:block;max-width:44rem;border:1px solid #fff2;border-radius:12px;overflow:hidden;color:var(--fg);text-decoration:none;background:#141210}
+.rel img{display:block;width:100%;height:auto;transition:transform .5s}.rel:hover img{transform:scale(1.03)}
+.rel .rt{display:block;padding:14px 18px 18px;overflow:hidden;position:relative;background:#141210}.rel b{display:block;font:800 1.05rem/1.3 var(--f-head);margin-bottom:4px}.rel .rt>span{color:var(--muted);font-size:.9rem}
+.rel:hover{border-color:var(--accent)}
+.back{font:800 .72rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);text-decoration:none;padding:20px 0 4px;display:inline-block}
 .triban{display:block;width:100%;max-width:44rem;height:auto;border-radius:10px;margin:0 0 18px}
 .tricr{max-width:44rem;margin-top:16px}
 .pl{margin-top:14px;font:800 .72rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);background:#0008;border:1px solid #fff4;border-radius:99px;padding:11px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
@@ -819,8 +829,8 @@ def build():
   <section class="sec"><h2>{tr(T["ph2"])}</h2><p class="eps">{tr(T["ep_truth_s"])}</p><div class="trks">{ph2}</div></section>
   <section class="sec"><h2>{tr(T["h_out"])}</h2><p class="eps">{tr(T["ep_life_s"])}</p><div class="trks">{tracks}</div></section>
   <section class="sec"><h2>{tr(T["fin_h"])}</h2><p class="eps">{tr(T["fin_s"])}</p><div class="trks">{fin}</div></section>
-  {trilogy()}
   <section class="sec"><h2>{tr(T["h_team"])}</h2><dl class="team">{team}</dl></section>
+  <section class="sec"><h2>{tr(T["rel_h"])}</h2><a class="rel" href="/TrinityTrilogy/"><img src="/TrinityTrilogy/img/trilogy.jpg" width="1400" height="{TRI_H}" alt=""><span class="rt"><b>{tr(T["rel_t"])}</b><span>{tr(T["rel_s"])}</span></span></a></section>
 </div>
 </main>
 <div class="wrap foot">{tr(T["foot"])}</div>
@@ -832,6 +842,57 @@ def build():
     OUT.write_text(page, encoding="utf-8")
 
 
+JS_MIN = """(function(){var root=document.documentElement;
+function setLang(l,st){root.lang=l;try{if(st)localStorage.setItem('lang',l)}catch(e){}
+[].forEach.call(document.querySelectorAll('.langs button'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});}
+[].forEach.call(document.querySelectorAll('.langs button'),function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true)})});
+setLang(root.lang,false);})();"""
+
+
+def build_trilogy():
+    lang_btns = "".join(f'<button type="button" data-lang="{l}" aria-pressed="false">{l.upper()}</button>' for l in LANGS)
+    out = ROOT / "TrinityTrilogy"
+    (out / "img").mkdir(parents=True, exist_ok=True)
+    shutil.copy(ROOT / "JesusTheGreatIAM" / "img" / "trilogy.jpg", out / "img" / "trilogy.jpg")
+    title = P("The Trinity Trilogy", "La trilogia della Santissima Trinità", "La trilogía de la Santísima Trinidad")
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Trinity Trilogy · Dean Mark Hilario Enoza &amp; Iossa</title>
+<meta name="description" content="The Trinity Trilogy: The Masterpiece, Already Loved and Outpour, three songs on the love of God the Father, the Son and the Holy Spirit, by Dean Mark Hilario Enoza and Iossa.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;600&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<script>{INIT}</script>
+<style>{CSS}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" aria-label="IOSSA">IOSSA</a>
+  <div class="tools"><span class="bozza">{tr(T["draft"])}</span><div class="langs" role="group" aria-label="Language">{lang_btns}</div></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="hero-tx"><p class="eyebrow">Dean Mark Hilario Enoza &amp; Iossa</p><h1>{tr(title)}</h1></div>
+</div></section>
+<div class="wrap">
+  {trilogy()}
+  <a class="back" href="/JesusTheGreatIAM/">{tr(T["back"])}</a>
+</div>
+</main>
+<div class="wrap foot">{tr(T["foot"])}</div>
+<script>{JS_MIN}</script>
+</body>
+</html>
+"""
+    (out / "index.html").write_text(page, encoding="utf-8")
+
+
 if __name__ == "__main__":
+    build_trilogy()
     build()
     print("ok", OUT)
