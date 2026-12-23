@@ -68,10 +68,10 @@ body.menu-open{overflow:hidden}
 .btn.ghost:hover,.btn.ghost:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff!important}
 
 @media (min-width:860px){
-  .hero{--hh:max(100svh,560px);--sw:max(100vw,calc(var(--hh) * 1.7343));--sh:calc(var(--sw) * .57655);height:var(--hh);padding-top:0}
-  .stage{position:absolute;right:0;bottom:0;width:max(100%,calc(var(--hh) * 1.7343));aspect-ratio:3009/1735}
-  .cut img{-webkit-mask-image:none;mask-image:none}
-  .wm{left:calc(4vw + max(0px, var(--hh) * 1.7343 - 100vw));top:calc(var(--sh) - var(--hh) * .87);height:min(calc(var(--hh) * .7), calc((var(--hh) * .87 - var(--sh) * .42) / .68));transform:none}
+  .hero{--hh:max(100svh,560px);--sw:min(max(100vw,calc(var(--hh) * 1.7343)),calc(var(--hh) * 1.7343 * 1.12));--sh:calc(var(--sw) * .57655);height:var(--hh);padding-top:0}
+  .stage{position:absolute;right:0;bottom:0;width:var(--sw);aspect-ratio:3009/1735}
+  .cut img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%);mask-image:linear-gradient(90deg,transparent,#000 7%)}
+  .wm{left:max(calc(var(--sw) * .09),calc(4vw + max(0px, 100vw - var(--hh) * 1.7343) * .5 + var(--sw) - 100vw));top:calc(var(--sh) - var(--hh) * .87);height:min(calc(var(--hh) * .7), calc((var(--hh) * .87 - var(--sh) * .42) / .68));transform:none}
   .hero-txt{position:absolute;z-index:3;right:0;left:0;bottom:5vh;padding-bottom:0;text-align:center;
     display:flex;flex-direction:column;align-items:center}
   .hero blockquote{position:absolute;left:var(--gut);bottom:0;max-width:19rem;margin:0;text-align:left;font-size:.95rem}
@@ -229,3 +229,8 @@ body.menu-open{overflow:hidden}
 .st-grid svg{width:34px;height:34px;fill:var(--c)}
 .st-grid a:hover,.st-grid a:focus-visible{border-color:var(--c);background:#ffffff0d}
 .st-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--fg);font:400 1.8rem/1 var(--f-body);cursor:pointer}
+
+.ds-main{position:absolute;inset:0;z-index:2}
+.ds-sub a{position:relative;z-index:3;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b8b2ac66}
+.ds-sub a:hover,.ds-sub a:focus-visible{color:#fff;text-decoration-color:currentColor}
+.ds-lnk:hover .ds-cta{color:#fff}

@@ -365,7 +365,7 @@ DSLIDES = [
          lab=dict(en="with Dean Mark Hilario Enoza", it="con Dean Mark Hilario Enoza", es="con Dean Mark Hilario Enoza"),
          title="PROPHETIC ART\nAND TESTIMONY",
          txt=dict(en="Rock-Gospel infused Christian Music listening experience powered by original paintings", it="Esperienza d'ascolto di musica cristiana intrisa di Rock-Gospel, alimentata da dipinti originali", es="Experiencia de escucha de música cristiana con influencias de Rock-Gospel, impulsada por pinturas originales"),
-         sub="Jesus The Great I AM · Trinity Trilogy"),
+         sub='<a href="/JesusTheGreatIAM/">Jesus The Great I AM</a> · <a href="/TrinityTrilogy/">Trinity Trilogy</a>'),
     dict(k="tib", lab=dict(en="Cinematic pop", it="Pop cinematico", es="Pop cinematográfico"), title="Tiberio Gracco",
          txt=dict(en="Cinematic indie pop in English.", it="Pop cinematico e indie in inglese.", es="Pop indie cinematográfico en inglés.")),
     dict(k="jon", lab=dict(en="Live acoustic", it="Acustico dal vivo", es="Acústico en vivo"), title="Jonatan Narváez",
@@ -393,11 +393,11 @@ def disc_slide(s):
         bg = f'<div class="ds-img" style="background-image:url({s["img"]})" aria-hidden="true"></div>'
     txt = (f'<div class="ds-txt"><span class="ds-lab">{tr(s["lab"])}</span><strong class="ds-title">{html.escape(s["title"]).replace(chr(10), "<br>")}</strong>'
            f'<span class="ds-p">{tr(s["txt"])}</span>'
-           + (f'<span class="ds-sub">{html.escape(s["sub"])}</span>' if s.get("sub") else "")
+           + (f'<span class="ds-sub">{s["sub"]}</span>' if s.get("sub") else "")
            + (f'<span class="ds-cta">{tr(DISCOVER)} →</span>' if s.get("href") else "") + "</div>")
     cls = f'ds ds-{s["k"]}'
     if s.get("href"):
-        return f'<a class="{cls}" href="{s["href"]}">{bg}{txt}</a>'
+        return f'<div class="{cls} ds-lnk">{bg}{txt}<a class="ds-main" href="{s["href"]}" aria-label="{html.escape(s["title"]).replace(chr(10), " ")}"></a></div>'
     return f'<div class="{cls}">{bg}{txt}</div>'
 
 
