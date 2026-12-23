@@ -94,7 +94,7 @@ SONGS_MORE = [
          curio=D("The words follow Psalms 146, 117 and 150.", "Le parole seguono i Salmi 146, 117 e 150.", "Las palabras siguen los Salmos 146, 117 y 150."),
          credits=[("music", same("Angelo Iossa")), ("arr", same("Ciro Cino")), ("bass", same("Roberto Bozza")), ("perc", same("Simone Formato")), ("mm", same("Stefano Formato"))],
          lyr="aleluya", chords=None),
-    dict(id="davide", img=None, yt=None,
+    dict(id="davide", img="davide-es", img_it="davide", yt=None,
          yts=[("1t7t3JbnsBQ", D("The Chosen", "The Chosen", "The Chosen")), ("tNGVz9_EODg", D("Choreography", "Coreografia", "Coreografía"))],
          shorts=(D("Behind the scenes", "Dietro le quinte", "Detrás de cámaras"), [("H1TJLJeAgiQ", D("The story", "La storia", "La historia")), ("GTMyz78lQqo", D("The arrangement", "L'arrangiamento", "El arreglo")), ("QgYUhA4DeSQ", D("Argentine folk dance", "Danza folklorica argentina", "Danza folklórica argentina"))]), name="Al Hijo de David", date=D("27 March 2026", "27 marzo 2026", "27 de marzo de 2026"),
          meta=D("Angelo Iossa · Spanish adaptation by Conrado Pino, Santiago Lozano and Angelo Iossa", "Angelo Iossa · adattamento spagnolo di Conrado Pino, Santiago Lozano e Angelo Iossa", "Angelo Iossa · adaptación de Conrado Pino, Santiago Lozano y Angelo Iossa"),
@@ -141,7 +141,12 @@ def card(s):
         hd, items = s["shorts"]
         vids += f'<p class="ar-sh-h">{tr(hd)}</p><div class="ar-shorts">' + "".join(tile(v, s["name"], l, True) for v, l in items) + "</div>"
     ch = f'<a class="btn ghost ar-ch" href="{SCORES}{s["chords"]}" target="_blank" rel="noopener">{tr(UI["chords"])} PDF ↗</a>' if s.get("chords") else ""
-    cov = f'<div class="ar-cov"><img src="/images/jon/{s["img"]}.webp" width="400" height="400" alt="{H.escape(s["name"])}" loading="lazy"></div>' if s.get("img") else ""
+    def _im(n, l=""):
+        return f'<img{l} src="/images/jon/{n}.webp" width="400" height="400" alt="{H.escape(s["name"])}" loading="lazy">'
+    if s.get("img_it"):
+        cov = f'<div class="ar-cov">{_im(s["img_it"], " class=l lang=it")}{_im(s["img"], " class=l lang=en")}{_im(s["img"], " class=l lang=es")}</div>'
+    else:
+        cov = f'<div class="ar-cov">{_im(s["img"])}</div>' if s.get("img") else ""
     return (
         f'<article class="ar-song{"" if s.get("img") else " ar-nocov"}" id="{s["id"]}">{cov}'
         f'<div class="ar-tb"><p class="meta">{tr(s["date"])}</p><h3>{H.escape(s["name"])}</h3><p class="ar-by">{tr(s["meta"])}</p>'
