@@ -69,7 +69,9 @@ SONGS_JON = [
     dict(id="mshalem", img="mshalem", yt="dyzqTS26n0c", name="M' Shalem (Todo se cumple en Ti)", date=D("6 March 2026", "6 marzo 2026", "6 de marzo de 2026"),
          meta=D("Music by Angelo Iossa · with Jonatan Narváez", "Musica di Angelo Iossa · con Jonatan Narváez", "Música de Angelo Iossa · con Jonatan Narváez"),
          text=D("The Spanish version of M' Shalem, on the last words of Jesus on the cross (John 19:30).", "La versione spagnola di M' Shalem, sulle ultime parole di Gesù in croce (Giovanni 19,30).", "La versión en español de M' Shalem, sobre las últimas palabras de Jesús en la cruz (Juan 19,30)."),
-         curio=D("M' Shalem was first released in Italian in 2019. This is the Spanish version with Jonatan, filmed live.", "M' Shalem è uscita per la prima volta in italiano nel 2019. Questa è la versione spagnola con Jonatan, girata dal vivo.", "M' Shalem salió por primera vez en italiano en 2019. Esta es la versión en español con Jonatan, filmada en vivo."),
+         curio=D("“M' Shalem” means “it is finished” (John 19:30). The song was born from a catechesis by Fr. Rosario Graziosi in 2017 and from the living Way of the Cross of Montesanto. First released in Italian in 2019; this is the Spanish version with Jonatan, filmed live.",
+              "«M' Shalem» significa «è compiuto» (Giovanni 19,30). Il canto nasce da una catechesi di padre Rosario Graziosi del 2017 e dalla Via Crucis vivente di Montesanto. È uscito per la prima volta in italiano nel 2019; questa è la versione spagnola con Jonatan, girata dal vivo.",
+              "«M' Shalem» significa «está cumplido» (Juan 19,30). El canto nace de una catequesis del padre Rosario Graziosi en 2017 y del Vía Crucis viviente de Montesanto. Salió por primera vez en italiano en 2019; esta es la versión en español con Jonatan, filmada en vivo."),
          credits=[("melody", same("Angelo Iossa")), ("text", same("Angelo Iossa, Francesco Diana, Valerio Zizolfi")), ("adapt", same("Angelo Iossa, Verónica Scarpa, Graciela Bertuccelli")), ("cam", same("Julieta Oliva")), ("mix", same("Jonatan Narváez")), ("rec", same(SEM)), ("p", same("CODIA"))],
          lyr="mshalem", chords="mshalem-todo-se-cumple-en-ti-letras-acordes.pdf"),
     dict(id="voce", img="voce-maria", yt="cF9F0t2-Mo4", name="La Voce di Maria", date=D("7 December 2025", "7 dicembre 2025", "7 de diciembre de 2025"),
@@ -86,13 +88,13 @@ SONGS_JON = [
          lyr="pescador", lyc="© 1979 Cesáreo Gabaráin, Ediciones Paulinas", chords=None),
 ]
 SONGS_MORE = [
-    dict(id="aleluya", img="alleluia", yt="iCWMOCl8Gbs", name="Aleluya (Alaba al Señor)", date=D("31 January 2025", "31 gennaio 2025", "31 de enero de 2025"),
+    dict(id="aleluya", img="alleluia", yts=[("_pHa3HVVCmU", "ES"), ("0HE_UsAAPlY", "EN"), ("R3SUTHuntDI", "IT")], name="Aleluya (Alaba al Señor)", date=D("31 January 2025", "31 gennaio 2025", "31 de enero de 2025"),
          meta=D("Music and text by Angelo Iossa", "Musica e testo di Angelo Iossa", "Música y texto de Angelo Iossa"),
          text=D("Praise in three languages: the song “Alleluia” exists in Italian, English and Spanish.", "Lode in tre lingue: il brano «Alleluia» esiste in italiano, inglese e spagnolo.", "Alabanza en tres idiomas: la canción «Alleluia» existe en italiano, inglés y español."),
          curio=D("The words follow Psalms 146, 117 and 150.", "Le parole seguono i Salmi 146, 117 e 150.", "Las palabras siguen los Salmos 146, 117 y 150."),
          credits=[("music", same("Angelo Iossa")), ("arr", same("Ciro Cino")), ("bass", same("Roberto Bozza")), ("perc", same("Simone Formato")), ("mm", same("Stefano Formato"))],
          lyr="aleluya", chords=None),
-    dict(id="davide", img="davide", yt="1t7t3JbnsBQ", name="Al Hijo de David", date=D("27 March 2026", "27 marzo 2026", "27 de marzo de 2026"),
+    dict(id="davide", img=None, yt=None, name="Al Hijo de David", date=D("27 March 2026", "27 marzo 2026", "27 de marzo de 2026"),
          meta=D("Angelo Iossa · Spanish adaptation by Conrado Pino, Santiago Lozano and Angelo Iossa", "Angelo Iossa · adattamento spagnolo di Conrado Pino, Santiago Lozano e Angelo Iossa", "Angelo Iossa · adaptación de Conrado Pino, Santiago Lozano y Angelo Iossa"),
          text=D("The entry of Jesus into Jerusalem, Hosanna to the Son of David.", "L'ingresso di Gesù a Gerusalemme, Osanna al Figlio di Davide.", "La entrada de Jesús en Jerusalén, Hosanna al Hijo de David."),
          curio=D("Scripture: Psalm 24:7; Zechariah 9:9; Matthew 21:1-9; Isaiah 49:7-13; Isaiah 53:7.", "Passi biblici: Salmo 24,7; Zaccaria 9,9; Matteo 21,1-9; Isaia 49,7-13; Isaia 53,7.", "Pasajes bíblicos: Salmo 24,7; Zacarías 9,9; Mateo 21,1-9; Isaías 49,7-13; Isaías 53,7."),
@@ -101,10 +103,18 @@ SONGS_MORE = [
     dict(id="mshalem-es", img="mshalem-es", yt="Ldg5O1_VyPA", name="M' Shalem (Todo se cumple en Ti)", date=D("1 May 2021", "1 maggio 2021", "1 de mayo de 2021"),
          meta=D("Studio version · official video on the Cantàmmo a Gesù channel", "Versione in studio · video ufficiale sul canale di Cantàmmo a Gesù", "Versión de estudio · video oficial en el canal de Cantàmmo a Gesù"),
          text=D("The studio version of the Spanish M' Shalem, on John 19:30.", "La versione in studio di M' Shalem in spagnolo, su Giovanni 19,30.", "La versión de estudio de M' Shalem en español, sobre Juan 19,30."),
-         curio=None,
+         curio=D("“M' Shalem” means “it is finished” (John 19:30). The song was born from a catechesis by Fr. Rosario Graziosi in 2017 and from the living Way of the Cross of Montesanto.",
+              "«M' Shalem» significa «è compiuto» (Giovanni 19,30). Il canto nasce da una catechesi di padre Rosario Graziosi del 2017 e dalla Via Crucis vivente di Montesanto.",
+              "«M' Shalem» significa «está cumplido» (Juan 19,30). El canto nace de una catequesis del padre Rosario Graziosi en 2017 y del Vía Crucis viviente de Montesanto."),
          credits=[("music", same("Angelo Iossa, Valerio Zizolfi, Francesco Diana")), ("adapt", same("Angelo Iossa, Graciela Bertuccelli, Verónica Scarpa")), ("vp", same("Iossa")), ("mm", same("Stefano Formato"))],
          lyr=None, chords="mshalem-todo-se-cumple-en-ti-letras-acordes.pdf"),
 ]
+
+
+def tile(vid, name, label=None):
+    lab = f'<span class="ar-lg">{label}</span>' if label else ""
+    return (f'<button class="yv ar-yt" type="button" data-id="{vid}" aria-label="YouTube · {H.escape(name)}{(" · " + label) if label else ""}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy"><span class="ar-play" aria-hidden="true">▶</span>{lab}</button>')
 
 
 def card(s):
@@ -115,12 +125,19 @@ def card(s):
         det.insert(0, f'<details class="dt"><summary>{tr(UI["lyrics"])}</summary><pre class="ly" lang="{s.get("lyl","es")}">{H.escape(LYR[s["lyr"]])}</pre>{cp}</details>')
     if s.get("curio"):
         det.insert(0, f'<details class="dt"><summary>{tr(UI["curio"])}</summary><p class="pray">{tr(s["curio"])}</p></details>')
+    if s.get("yts"):
+        vids = '<div class="ar-yts">' + "".join(tile(v, s["name"], l) for v, l in s["yts"]) + "</div>"
+    elif s.get("yt"):
+        vids = tile(s["yt"], s["name"])
+    else:
+        vids = ""
     ch = f'<a class="btn ghost ar-ch" href="{SCORES}{s["chords"]}" target="_blank" rel="noopener">{tr(UI["chords"])} PDF ↗</a>' if s.get("chords") else ""
+    cov = f'<div class="ar-cov"><img src="/images/jon/{s["img"]}.webp" width="400" height="400" alt="{H.escape(s["name"])}" loading="lazy"></div>' if s.get("img") else ""
     return (
-        f'<article class="ar-song" id="{s["id"]}"><div class="ar-cov"><img src="/images/jon/{s["img"]}.webp" width="400" height="400" alt="{H.escape(s["name"])}" loading="lazy"></div>'
+        f'<article class="ar-song{"" if s.get("img") else " ar-nocov"}" id="{s["id"]}">{cov}'
         f'<div class="ar-tb"><p class="meta">{tr(s["date"])}</p><h3>{H.escape(s["name"])}</h3><p class="ar-by">{tr(s["meta"])}</p>'
         f'<p class="ar-tx">{tr(s["text"])}</p>'
-        f'<button class="yv ar-yt" type="button" data-id="{s["yt"]}" aria-label="YouTube · {H.escape(s["name"])}"><img src="https://i.ytimg.com/vi/{s["yt"]}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy"><span class="ar-play" aria-hidden="true">▶</span></button>'
+        f'{vids}'
         f'<div class="ar-act">{ch}</div>'
         f'<div class="dts">{"".join(det)}</div></div></article>'
     )
