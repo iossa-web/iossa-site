@@ -94,13 +94,16 @@ SONGS_MORE = [
          curio=D("The words follow Psalms 146, 117 and 150.", "Le parole seguono i Salmi 146, 117 e 150.", "Las palabras siguen los Salmos 146, 117 y 150."),
          credits=[("music", same("Angelo Iossa")), ("arr", same("Ciro Cino")), ("bass", same("Roberto Bozza")), ("perc", same("Simone Formato")), ("mm", same("Stefano Formato"))],
          lyr="aleluya", chords=None),
-    dict(id="davide", img=None, yt=None, name="Al Hijo de David", date=D("27 March 2026", "27 marzo 2026", "27 de marzo de 2026"),
+    dict(id="davide", img=None, yt=None,
+         yts=[("1t7t3JbnsBQ", D("The Chosen", "The Chosen", "The Chosen")), ("tNGVz9_EODg", D("Choreography", "Coreografia", "Coreografía"))],
+         shorts=(D("Behind the scenes", "Dietro le quinte", "Detrás de cámaras"), [("H1TJLJeAgiQ", D("The story", "La storia", "La historia")), ("GTMyz78lQqo", D("The arrangement", "L'arrangiamento", "El arreglo")), ("QgYUhA4DeSQ", D("Argentine folk dance", "Danza folklorica argentina", "Danza folklórica argentina"))]), name="Al Hijo de David", date=D("27 March 2026", "27 marzo 2026", "27 de marzo de 2026"),
          meta=D("Angelo Iossa · Spanish adaptation by Conrado Pino, Santiago Lozano and Angelo Iossa", "Angelo Iossa · adattamento spagnolo di Conrado Pino, Santiago Lozano e Angelo Iossa", "Angelo Iossa · adaptación de Conrado Pino, Santiago Lozano y Angelo Iossa"),
          text=D("The entry of Jesus into Jerusalem, Hosanna to the Son of David.", "L'ingresso di Gesù a Gerusalemme, Osanna al Figlio di Davide.", "La entrada de Jesús en Jerusalén, Hosanna al Hijo de David."),
          curio=D("Scripture: Psalm 24:7; Zechariah 9:9; Matthew 21:1-9; Isaiah 49:7-13; Isaiah 53:7.", "Passi biblici: Salmo 24,7; Zaccaria 9,9; Matteo 21,1-9; Isaia 49,7-13; Isaia 53,7.", "Pasajes bíblicos: Salmo 24,7; Zacarías 9,9; Mateo 21,1-9; Isaías 49,7-13; Isaías 53,7."),
          credits=[("text", same("Angelo Iossa")), ("adapt", same("Conrado Pino, Santiago Lozano, Angelo Iossa")), ("sing", same("Conrado Pino (Vivencias Música), Iossa")), ("cori", same("Dylan Varriale, Antonio Agata, Chiara Granato, Alessia Licciardi")), ("gtr", same("Raffaele Carboni")), ("fl", same("Santiago Lozano")), ("prod", same("Iossa")), ("mm", same("Stefano Formato")), ("art", same("Liza Maslenkova, Dylan Varriale"))],
          lyr="davide", chords="al-hijo-de-david-letra-acordes.pdf"),
-    dict(id="mshalem-es", img="mshalem-es", yt="Ldg5O1_VyPA", name="M' Shalem (Todo se cumple en Ti)", date=D("1 May 2021", "1 maggio 2021", "1 de mayo de 2021"),
+    dict(id="mshalem-es", img="mshalem-es", yt="Ldg5O1_VyPA",
+         shorts=(D("The story of M' Shalem", "La storia di M' Shalem", "La historia de M' Shalem"), [("CCEQr_K12Uo", D("Part 1", "Parte 1", "Parte 1")), ("ahXpp9NLyiI", D("Part 2", "Parte 2", "Parte 2")), ("qxQ1tly_VqE", D("Part 3", "Parte 3", "Parte 3")), ("wfvQlBK9db8", D("Part 4", "Parte 4", "Parte 4")), ("M1l7O8lvECM", D("What it means", "Cosa significa", "Qué significa"))]), name="M' Shalem (Todo se cumple en Ti)", date=D("1 May 2021", "1 maggio 2021", "1 de mayo de 2021"),
          meta=D("Studio version · official video on the Cantàmmo a Gesù channel", "Versione in studio · video ufficiale sul canale di Cantàmmo a Gesù", "Versión de estudio · video oficial en el canal de Cantàmmo a Gesù"),
          text=D("The studio version of the Spanish M' Shalem, on John 19:30.", "La versione in studio di M' Shalem in spagnolo, su Giovanni 19,30.", "La versión de estudio de M' Shalem en español, sobre Juan 19,30."),
          curio=D("“M' Shalem” means “it is finished” (John 19:30). The song was born from a catechesis by Fr. Rosario Graziosi in 2017 and from the living Way of the Cross of Montesanto.",
@@ -111,9 +114,12 @@ SONGS_MORE = [
 ]
 
 
-def tile(vid, name, label=None):
+def tile(vid, name, label=None, short=False):
+    if isinstance(label, dict): label = tr(label)
     lab = f'<span class="ar-lg">{label}</span>' if label else ""
-    return (f'<button class="yv ar-yt" type="button" data-id="{vid}" aria-label="YouTube · {H.escape(name)}{(" · " + label) if label else ""}">'
+    cls = "yv ar-yt ar-sh" if short else "yv ar-yt"
+    plain = H.escape(label if isinstance(label, str) else "")
+    return (f'<button class="{cls}" type="button" data-id="{vid}"{" data-short=\"1\"" if short else ""} aria-label="YouTube · {H.escape(name)}">'
             f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy"><span class="ar-play" aria-hidden="true">▶</span>{lab}</button>')
 
 
@@ -131,6 +137,9 @@ def card(s):
         vids = tile(s["yt"], s["name"])
     else:
         vids = ""
+    if s.get("shorts"):
+        hd, items = s["shorts"]
+        vids += f'<p class="ar-sh-h">{tr(hd)}</p><div class="ar-shorts">' + "".join(tile(v, s["name"], l, True) for v, l in items) + "</div>"
     ch = f'<a class="btn ghost ar-ch" href="{SCORES}{s["chords"]}" target="_blank" rel="noopener">{tr(UI["chords"])} PDF ↗</a>' if s.get("chords") else ""
     cov = f'<div class="ar-cov"><img src="/images/jon/{s["img"]}.webp" width="400" height="400" alt="{H.escape(s["name"])}" loading="lazy"></div>' if s.get("img") else ""
     return (
@@ -149,8 +158,8 @@ function sl(l,st){r.lang=l;try{if(st)localStorage.setItem('lang',l)}catch(e){}[]
 var hv=matchMedia('(hover:hover)').matches;
 [].forEach.call(document.querySelectorAll('.yv'),function(b){var pv=null,tm=null;
 function stop(){clearTimeout(tm);if(pv){pv.remove();pv=null;b.classList.remove('pv')}}
-if(hv){b.addEventListener('mouseenter',function(){tm=setTimeout(function(){var id=b.dataset.id;pv=document.createElement('iframe');pv.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&start=40&end=52&loop=1&playlist='+id;pv.setAttribute('tabindex','-1');pv.setAttribute('aria-hidden','true');pv.allow='autoplay';b.appendChild(pv);b.classList.add('pv')},350)});b.addEventListener('mouseleave',stop)}
-b.addEventListener('click',function(){stop();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='YouTube';f.className='ar-yt ar-if';b.replaceWith(f)})});
+if(hv){b.addEventListener('mouseenter',function(){tm=setTimeout(function(){var id=b.dataset.id;pv=document.createElement('iframe');pv.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1'+(b.dataset.short?'':'&start=40&end=52')+'&loop=1&playlist='+id;pv.setAttribute('tabindex','-1');pv.setAttribute('aria-hidden','true');pv.allow='autoplay';b.appendChild(pv);b.classList.add('pv')},350)});b.addEventListener('mouseleave',stop)}
+b.addEventListener('click',function(){stop();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='YouTube';f.className='ar-yt ar-if'+(b.dataset.short?' ar-sh':'');b.replaceWith(f)})});
 var v=document.querySelector('.ar-vid');if(v&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.2}).observe(v)}
 })();"""
 
