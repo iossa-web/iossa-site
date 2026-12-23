@@ -104,7 +104,7 @@ T = {
     "streams": P("Listen on", "Ascolta su", "Escucha en"),
     "rel_h": P("Related projects", "Progetti correlati", "Proyectos relacionados"),
     "rel_t": P("The Trinity Trilogy", "La trilogia della Santissima Trinità", "La trilogía de la Santísima Trinidad"),
-    "rel_s": P("Three songs on the love of God the Father, the Son and the Holy Spirit · EP Outpour, 2025", "Tre canzoni sull'amore di Dio Padre, Figlio e Spirito Santo · EP Outpour, 2025", "Tres canciones sobre el amor de Dios Padre, Hijo y Espíritu Santo · EP Outpour, 2025"),
+    "rel_s": P("Three songs on the love of God the Father, the Son and the Holy Spirit", "Tre canzoni sull'amore di Dio Padre, Figlio e Spirito Santo", "Tres canciones sobre el amor de Dios Padre, Hijo y Espíritu Santo"),
     "back": P("← Jesus The Great I AM", "← Jesus The Great I AM", "← Jesus The Great I AM"),
     "tri_h": P("Appendix · The Trinity Trilogy", "Appendice · La trilogia della Santissima Trinità", "Apéndice · La trilogía de la Santísima Trinidad"),
     "soon": P("Cover to be revealed", "Copertina da rivelare", "Portada por revelar"),
@@ -669,7 +669,7 @@ def trilogy():
         st += f'<a href="{TRI_LINKS[k]}" target="_blank" rel="noopener" aria-label="{LABEL[k]}" title="{LABEL[k]}">{svg}</a>'
     st += "</div>"
     return (
-        f'<section class="sec"><div class="txt"><p>{tr(TRI_T["intro"])}</p><p class="eps">{tr(TRI_T["ep"])}</p></div>'
+        f'<section class="sec"><div class="txt"><p>{tr(TRI_T["intro"])}</p></div>'
         f'<div class="trks">{cards}</div>{st}</section>'
     )
 
