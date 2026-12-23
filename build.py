@@ -368,8 +368,9 @@ DSLIDES = [
          sub='<a href="/JesusTheGreatIAM/">Jesus The Great I AM</a> · <a href="/TrinityTrilogy/">Trinity Trilogy</a>'),
     dict(k="tib", lab=dict(en="Cinematic pop", it="Pop cinematico", es="Pop cinematográfico"), title="Tiberio Gracco",
          txt=dict(en="Cinematic indie pop in English.", it="Pop cinematico e indie in inglese.", es="Pop indie cinematográfico en inglés.")),
-    dict(k="jon", lab=dict(en="Live acoustic", it="Acustico dal vivo", es="Acústico en vivo"), title="Jonatan Narváez",
-         txt=dict(en="Four Catholic songs in Spanish, recorded live and acoustic.", it="Quattro canzoni cattoliche in spagnolo, registrate in acustico dal vivo.", es="Cuatro canciones católicas en español, grabadas en acústico en vivo.")),
+    dict(k="jon", lab=dict(en="with Jonatan Narváez", it="con Jonatan Narváez", es="con Jonatan Narváez"),
+         title=dict(en="Catholic Music in Argentina", it="Musica Cattolica in Argentina", es="Música Católica en Argentina"),
+         txt=dict(en="Enjoy the session recorded live in Rosario with the Argentine producer", it="Goditi la sessione registrata dal vivo a Rosario con il produttore argentino", es="Disfruta la sesión grabada en vivo en Rosario con el productor argentino")),
     dict(k="porta", img="/images/cantammo-group.webp",
          lab=dict(en="Live album · Cantàmmo a Gesù!", it="Album live · Cantàmmo a Gesù!", es="Álbum en vivo · Cantàmmo a Gesù!"), title="Una porta di speranza",
          txt=dict(en="Catholic music in Italian and Neapolitan, in concert.", it="Musica cattolica in italiano e napoletano, in concerto.", es="Música católica en italiano y napolitano, en concierto.")),
@@ -391,7 +392,8 @@ def disc_slide(s):
         bg = f'<div class="ds-paints" aria-hidden="true">{paints}</div><div class="ds-frame" aria-hidden="true">{panels}</div>'
     elif s.get("img"):
         bg = f'<div class="ds-img" style="background-image:url({s["img"]})" aria-hidden="true"></div>'
-    txt = (f'<div class="ds-txt"><span class="ds-lab">{tr(s["lab"])}</span><strong class="ds-title">{html.escape(s["title"]).replace(chr(10), "<br>")}</strong>'
+    title_html = tr(s["title"], "span") if isinstance(s["title"], dict) else html.escape(s["title"]).replace(chr(10), "<br>")
+    txt = (f'<div class="ds-txt"><span class="ds-lab">{tr(s["lab"])}</span><strong class="ds-title">{title_html}</strong>'
            f'<span class="ds-p">{tr(s["txt"])}</span>'
            + (f'<span class="ds-sub">{s["sub"]}</span>' if s.get("sub") else "")
            + (f'<span class="ds-cta">{tr(DISCOVER)} →</span>' if s.get("href") else "") + "</div>")
