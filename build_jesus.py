@@ -9,6 +9,7 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "JesusTheGreatIAM" / "index.html"
 LANGS = ("en", "it", "es")
 BASE = "/JesusTheGreatIAM"
+CONTENT = json.loads((ROOT / "jesus_content.json").read_text(encoding="utf-8"))
 LYR = json.loads((ROOT / "jesus_lyrics.json").read_text(encoding="utf-8"))
 STEMS = "https://stemsrecording.com"
 
@@ -56,7 +57,7 @@ T = {
             "Para Dean, el álbum es una oración respondida: que personas en todo el mundo sepan cuánto las ama Jesús y que Él quiere encontrarse con ellas en cada etapa de la vida.",
         ),
     ],
-    "h_out": P("Phase 1 · The Life EP", "Fase 1 · The Life EP", "Fase 1 · The Life EP"),
+    "h_out": P("The Life EP", "The Life EP", "The Life EP"),
     "lbl_title": P("Title of Jesus", "Titolo di Gesù", "Título de Jesús"),
     "lbl_scene": P("Painting", "Dipinto", "Pintura"),
     "lbl_part": P("Piece of the portrait", "Parte del ritratto", "Parte del retrato"),
@@ -95,8 +96,16 @@ T = {
     "stems": P("STEMS Recording Studio", "STEMS Recording Studio", "STEMS Recording Studio"),
     "video_t": P("Lyric video", "Lyric video", "Lyric video"),
     "buy": P("Original painting available for purchase", "Dipinto originale disponibile per l'acquisto", "Pintura original disponible para su compra"),
-    "ph2": P("Phase 2 · The Truth EP", "Fase 2 · The Truth EP", "Fase 2 · The Truth EP"),
-    "ph3": P("Phase 3 · The Way EP", "Fase 3 · The Way EP", "Fase 3 · The Way EP"),
+    "ph2": P("The Truth EP", "The Truth EP", "The Truth EP"),
+    "ph3": P("The Way EP", "The Way EP", "The Way EP"),
+    "ep_way_s": P("Tracks 1–4", "Brani 1–4", "Pistas 1–4"),
+    "ep_truth_s": P("Tracks 5–8", "Brani 5–8", "Pistas 5–8"),
+    "ep_life_s": P("Tracks 9–12 · out now", "Brani 9–12 · già usciti", "Pistas 9–12 · ya publicadas"),
+    "fin_h": P("Jesus The Great I AM", "Jesus The Great I AM", "Jesus The Great I AM"),
+    "fin_s": P("Track 13 · the finale", "Brano 13 · il finale", "Pista 13 · el final"),
+    "about": P("About the song", "Sul brano", "Sobre la canción"),
+    "streams": P("Listen on", "Ascolta su", "Escucha en"),
+    "tri_h": P("Appendix · The Trinity Trilogy", "Appendice · La trilogia della Santissima Trinità", "Apéndice · La trilogía de la Santísima Trinidad"),
     "soon": P("Cover to be revealed", "Copertina da rivelare", "Portada por revelar"),
     "play": P("Play", "Ascolta", "Escuchar"),
     "close": P("Close player", "Chiudi il player", "Cerrar el reproductor"),
@@ -297,6 +306,34 @@ SCR = {
 for _t in TRACKS:
     _t["scr"] = scrP(SCR[_t["name"]])
 
+IC = {
+    "youtube": '<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.200-.5-4.800ZM9.800 15V9l5.200 3Z"/>',
+    "spotify": '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.600 14.400a.6.6 0 0 1-.8.200c-2.200-1.300-4.900-1.600-8.100-.9a.6.6 0 1 1-.3-1.200c3.500-.8 6.500-.5 8.900 1a.6.6 0 0 1 .3.900Zm1.200-2.700a.7.700 0 0 1-1 .2c-2.500-1.500-6.200-2-9.100-1.100a.7.700 0 1 1-.4-1.300c3.300-1 7.400-.5 10.300 1.200a.7.700 0 0 1 .2 1Zm.1-2.800C15 9.200 10.200 9 7.400 9.900a.8.800 0 1 1-.5-1.500c3.200-1 8.500-.8 11.800 1.100a.8.800 0 0 1-.8 1.400Z"/>',
+    "apple": '<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>',
+    "amazon": '<path d="M6 9.500c0-2.200 1.700-3.500 4-3.500s4 1.300 4 3.500V15m0-4.500c-3.500 0-8 .2-8 3 0 3.200 6 3.200 8 .5" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M4 18c4 3 10 3 15 0m-2.500-1 2.500 0-.500 2.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/>',
+}
+LINKS = {  # link generali (artista); sostituire con i link del singolo brano quando disponibili
+    "youtube": "https://www.youtube.com/@iossa",
+    "apple": "https://music.apple.com/us/artist/iossa/517491723",
+    "spotify": "https://open.spotify.com/artist/2AczWWagD4DfWLfJVASu5r",
+    "amazon": "https://music.amazon.co.uk/artists/B09TVMV26Z/dean-mark-hilario-enoza",
+}
+LABEL = {"youtube": "YouTube", "apple": "Apple Music", "spotify": "Spotify", "amazon": "Amazon Music"}
+TRACK_LINKS = {}  # es. {"Born To You": {"youtube": "https://youtu.be/..."}}
+
+
+def streams(name, out):
+    h = ""
+    for k in ("youtube", "apple", "spotify", "amazon"):
+        svg = f'<svg viewBox="0 0 24 24" width="20" height="20" fill="{"currentColor" if k in ("youtube","spotify") else "none"}" stroke="{"none" if k in ("youtube","spotify") else "currentColor"}" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IC[k]}</svg>'
+        if out:
+            u = TRACK_LINKS.get(name, {}).get(k, LINKS[k])
+            h += f'<a href="{u}" target="_blank" rel="noopener" aria-label="{LABEL[k]}" title="{LABEL[k]}">{svg}</a>'
+        else:
+            h += f'<span aria-disabled="true" aria-label="{LABEL[k]}" title="{LABEL[k]}">{svg}</span>'
+    return f'<div class="st{"" if out else " off"}"><span class="stl">{tr(T["streams"])}</span>{h}</div>'
+
+
 BYIMG = {t["img"]: t for t in TRACKS}
 
 
@@ -357,6 +394,12 @@ def track(t):
         if t.get("prayer") else ""
     )
     cr = f'<details class="dt"><summary>{tr(T["credits"])}</summary><dl class="cr">{credit_rows(t)}</dl></details>'
+    d = CONTENT.get(str(t["n"]), {}).get("dev")
+    about = ""
+    if d:
+        li = "".join(f"<li>{tr(b)}</li>" for b in d["bullets"])
+        about = (f'<details class="dt"><summary>{tr(T["about"])}</summary><p class="pray">{tr(d["story"])}</p>'
+                 f'<ul class="med">{li}</ul></details>')
     pq = ""
     if t.get("press"):
         q, src, u = t["press"]
@@ -370,7 +413,7 @@ def track(t):
     return (
         f'<article class="trk"><figure class="fig"><img class="th" src="{BASE}/img/{t["img"]}.jpg"{zoom_attrs(t)} loading="lazy" width="800" height="600">{cap}</figure>'
         f'<div class="tb"><p class="meta">{tr(t["meta"])}</p><h3>{t["name"]}</h3><p class="tx">{tr(t["text"])}</p>{pq}<dl>{dl}</dl>{q}'
-        f'<div class="dts">{lyrics}{pr}{cr}</div>{play_btn(t["n"], t["name"])}</div></article>'
+        f'<div class="dts">{about}{lyrics}{pr}{cr}</div>{play_btn(t["n"], t["name"], True)}{streams(t["name"], True)}</div></article>'
     )
 
 
@@ -428,23 +471,103 @@ LOCKED = [
 ]
 
 
+LOCKED.append(dict(n=13, ph=4, name="Jesus The Great I AM", idx=None,
+    jesus=P("The Beginning and the End, King of Kings", "Il Principio e la Fine, Re dei re", "El Principio y el Fin, Rey de reyes"),
+    part=P("The full portrait", "Il ritratto completo", "El retrato completo"),
+    cred=lcredits(f"{D}, Cathelen Reyes", f"{D}, Cathelen Reyes", D, SIM, ROB, IOSSA, "3:49")))
+SCR["Jesus The Great I AM"] = "Exodus 3:14, John 8:58, Revelation 1:8, Philippians 2:9-11"
+BOOKS["Philippians"] = ("Fil", "Flp")
+
+
 def locked_card(t):
-    r, c = divmod(t["idx"], 3)
+    r, c = divmod(t["idx"], 3) if t["idx"] is not None else (0, 0)
     dl = (f'<div><dt>{tr(T["lbl_title"])}</dt><dd>{tr(t["jesus"])}</dd></div>'
           f'<div><dt>{tr(T["lbl_part"])}</dt><dd>{tr(t["part"])}</dd></div>'
           f'<div><dt>{tr(T["lbl_scr"])}</dt><dd>{tr(scrP(SCR[t["name"]]))}</dd></div>')
     cr = f'<details class="dt"><summary>{tr(T["credits"])}</summary><dl class="cr">{credit_rows(t)}</dl></details>'
     return (
-        f'<article class="trk lock"><figure class="fig"><div class="bl" style="background-position:{c * 50}% {r * 100 / 3:.3f}%" aria-hidden="true"></div>'
+        f'<article class="trk lock"><figure class="fig"><div class="bl{' all' if t["idx"] is None else ''}" style="background-position:{c * 50}% {r * 100 / 3:.3f}%" aria-hidden="true"></div>'
         f'<span class="lk">{tr(T["soon"])}</span></figure>'
         f'<div class="tb"><p class="meta">{tr(T["trk_n"])} {t["n"]}</p><h3>{t["name"]}</h3><dl>{dl}</dl>'
-        f'<div class="dts">{cr}</div>{play_btn(t["n"], t["name"])}</div></article>'
+        f'<div class="dts">{cr}</div>{streams(t["name"], False)}</div></article>'
     )
 
 
-def play_btn(n, name):
-    return (f'<button class="sc" type="button" data-n="{n}" data-name="{_h.escape(name, quote=True)}">'
-            f'<span aria-hidden="true">▶</span> {tr(T["play"])}</button>')
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def play_btn(n, name, out=False):
+    f = f"audio/{slug(name)}.mp3"
+    if out and (ROOT / "JesusTheGreatIAM" / f).exists():
+        return (f'<button class="pl" type="button" data-src="{BASE}/{f}" data-name="{_h.escape(name, quote=True)}">'
+                f'<span aria-hidden="true">▶</span> {tr(T["play"])}</button>')
+    return ""
+
+
+TRI = [
+    dict(role=P("God the Father", "Dio Padre", "Dios Padre"), en="The Masterpiece", it="Il Capolavoro", es="La Obra Maestra",
+         yt={"en": "Ug1LzNJ-Hh4", "es": "D9TYB6_ky7o"}),
+    dict(role=P("God the Son", "Dio Figlio", "Dios Hijo"), en="Already Loved", it="Già Amato", es="Ya Amado", yt={}),
+    dict(role=P("God the Holy Spirit", "Dio Spirito Santo", "Dios Espíritu Santo"), en="Outpour", it="Il Tuo Amor", es="Tu Amor",
+         yt={"en": "a9sK_rrEqb0"}, art=("The Waterfall of Grace", P("acrylic on cardboard", "acrilico su cartone", "acrílico sobre cartón"))),
+]
+TRI_LINKS = {
+    "youtube": "https://www.youtube.com/@iossa",
+    "apple": "https://music.apple.com/us/artist/dean-mark-hilario-enoza/1724205362",
+    "spotify": "https://open.spotify.com/artist/1K9VuzbpQq3zxws6pjEp6V",
+    "amazon": "https://music.amazon.co.uk/artists/B09TVMV26Z/dean-mark-hilario-enoza",
+}
+TRI_T = {
+    "intro": P(
+        "Before <i>Jesus The Great I AM</i>, Dean and Iossa released a three-song EP about the love of God: the Father, the Son and the Holy Spirit. Each song comes with an artwork by Dean, is published in English, Italian and Spanish for a wider evangelisation, and is performed by Iossa.",
+        "Prima di <i>Jesus The Great I AM</i>, Dean e Iossa hanno pubblicato un EP di tre canzoni sull'amore di Dio: il Padre, il Figlio e lo Spirito Santo. Ogni canzone è accompagnata da un'opera di Dean, esce in inglese, italiano e spagnolo per un'evangelizzazione più ampia ed è interpretata da Iossa.",
+        "Antes de <i>Jesus The Great I AM</i>, Dean e Iossa publicaron un EP de tres canciones sobre el amor de Dios: el Padre, el Hijo y el Espíritu Santo. Cada canción va acompañada de una obra de Dean, sale en inglés, italiano y español para una evangelización más amplia y la interpreta Iossa.",
+    ),
+    "ep": P("Released in 2025 as the EP <i>Outpour</i>", "Uscito nel 2025 come EP <i>Outpour</i>", "Publicado en 2025 como EP <i>Outpour</i>"),
+    "titles": P("Titles", "Titoli", "Títulos"),
+    "video": P("Lyric video", "Lyric video", "Lyric video"),
+    "credits": P("Credits (Outpour)", "Crediti (Outpour)", "Créditos (Outpour)"),
+}
+TRI_CRED = [
+    (P("Written by", "Scritta da", "Escrita por"), "Dean Mark Hilario Enoza, Iossa"),
+    (P("Performed and adapted in Spanish and Italian by", "Interpretata e adattata in spagnolo e italiano da", "Interpretada y adaptada al español y al italiano por"), "Iossa"),
+    (P("Produced by", "Prodotta da", "Producida por"), "Dean Mark Hilario Enoza, Iossa"),
+    (P("Drums", "Batteria", "Batería"), "Simone Formato"),
+    (P("Guitars, mix and master", "Chitarre, mix e master", "Guitarras, mezcla y masterización"), "Stefano Formato"),
+    (P("Lyric video", "Lyric video", "Lyric video"), "Iossa"),
+]
+
+
+TRI_H = 785
+
+
+def trilogy():
+    cards = ""
+    for t in TRI:
+        vids = ""
+        for lg, lab in (("en", "EN"), ("es", "ES")):
+            if t["yt"].get(lg):
+                vids += f'<a class="vid" href="https://www.youtube.com/watch?v={t["yt"][lg]}" target="_blank" rel="noopener">▶ {tr(TRI_T["video"])} · {lab}</a>'
+        art = ""
+        if t.get("art"):
+            art = f'<p class="meta2"><b>{_h.escape(t["art"][0])}</b> · {tr(t["art"][1])}</p>'
+        cards += (
+            f'<article class="trk tri"><div class="tb"><p class="meta">{tr(t["role"])}</p><h3>{_h.escape(t["en"])}</h3>'
+            f'<dl><div><dt>EN</dt><dd>{_h.escape(t["en"])}</dd></div><div><dt>IT</dt><dd>{_h.escape(t["it"])}</dd></div>'
+            f'<div><dt>ES</dt><dd>{_h.escape(t["es"])}</dd></div></dl>{art}<div class="vids">{vids}</div></div></article>'
+        )
+    cr = "".join(f"<div><dt>{tr(k)}</dt><dd>{_h.escape(v)}</dd></div>" for k, v in TRI_CRED)
+    st = '<div class="st"><span class="stl">' + tr(T["streams"]) + "</span>"
+    for k in ("youtube", "apple", "spotify", "amazon"):
+        svg = f'<svg viewBox="0 0 24 24" width="20" height="20" fill="{"currentColor" if k in ("youtube","spotify") else "none"}" stroke="{"none" if k in ("youtube","spotify") else "currentColor"}" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IC[k]}</svg>'
+        st += f'<a href="{TRI_LINKS[k]}" target="_blank" rel="noopener" aria-label="{LABEL[k]}" title="{LABEL[k]}">{svg}</a>'
+    st += "</div>"
+    return (
+        f'<section class="sec"><h2>{tr(T["tri_h"])}</h2><img class="triban" src="img/trilogy.jpg" width="1400" height="{TRI_H}" alt="The Masterpiece, Already Loved, Outpour"><div class="txt"><p>{tr(TRI_T["intro"])}</p><p class="eps">{tr(TRI_T["ep"])}</p></div>'
+        f'<div class="trks">{cards}</div>'
+        f'<details class="dt tricr"><summary>{tr(TRI_T["credits"])}</summary><dl class="cr">{cr}</dl></details>{st}</section>'
+    )
 
 
 CSS = """
@@ -557,9 +680,25 @@ img[data-full]{cursor:zoom-in}
 @media (min-width:900px){.trk{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr)}.trk .fig{align-self:start}.trk .th{aspect-ratio:4/3;height:auto}.trk .tb{padding:22px 24px}}
 .lock .fig{aspect-ratio:4/3;background:#111}
 .lock .bl{position:absolute;inset:-10%;background:url(/JesusTheGreatIAM/img/dean-ghost.jpg) 0 0/300% 400% #1a1a1a;filter:blur(14px) saturate(.8) brightness(.8);transform:scale(1.1)}
+.lock .bl.all{background-size:cover;background-position:center}
 .lock .lk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 .72rem/1.3 var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#000a;border:1px solid #fff4;border-radius:99px;padding:9px 14px;white-space:nowrap}
 .lock .th{display:none}
 @media (min-width:900px){.lock .fig{aspect-ratio:4/3;height:auto}}
+.eps{margin:-6px 0 18px;font:700 .72rem/1.3 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.med{margin:8px 0 4px;padding-left:1.1em;max-width:34rem;color:#e8e3de}.med li{margin:0 0 6px}
+.st{display:flex;align-items:center;gap:6px;margin-top:16px;flex-wrap:wrap}
+.stl{font:700 .66rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.st a,.st>span:not(.stl){width:38px;height:38px;display:inline-grid;place-items:center;border:1px solid #fff3;border-radius:50%;color:var(--fg)}
+.st a:hover{border-color:var(--accent);color:var(--accent)}
+.st.off{opacity:.35}.st.off>span:not(.stl){cursor:default}
+.tri .vids{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vid{font:800 .7rem/1 var(--f-head);letter-spacing:.1em;text-transform:uppercase;border:1px solid #fff4;border-radius:99px;padding:9px 12px;color:var(--fg);text-decoration:none}
+.vid:hover{border-color:var(--accent)}
+.meta2{margin:10px 0 0;color:var(--muted);font-size:.88rem}
+.triban{display:block;width:100%;max-width:44rem;height:auto;border-radius:10px;margin:0 0 18px}
+.tricr{max-width:44rem;margin-top:16px}
+.pl{margin-top:14px;font:800 .72rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);background:#0008;border:1px solid #fff4;border-radius:99px;padding:11px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.pl:hover,.pl.on{border-color:var(--accent)}.pl span{color:var(--accent)}
 .sc{margin-top:14px;font:800 .72rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);background:#0008;border:1px solid #fff4;border-radius:99px;padding:11px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .sc:hover{border-color:var(--accent)}.sc span{color:var(--accent)}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#000e;border-top:1px solid #fff3;padding:8px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;gap:10px;align-items:center}
@@ -596,23 +735,13 @@ var m=document.querySelector('.mos'),rep=document.querySelector('.rep');
 function play(){m.classList.remove('on');void m.offsetWidth;requestAnimationFrame(function(){m.classList.add('on')})}
 requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('on')})});
 rep.addEventListener('click',play);
-var SC_URL='https://soundcloud.com/iossaofficial/sets/jesus-the-great-i-am/s-YHu6zeIBlTz',dock=document.querySelector('.dock'),scw=null,scReady=false,scQueue=null,scMap=null;
-function norm(x){return (x||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
-function scGo(n,name){if(!scw)return;
- function skipTo(){var i=(scMap&&scMap[norm(name)]!=null)?scMap[norm(name)]:n-1;scw.skip(i);scw.play();}
- if(scMap){skipTo();}else{scw.getSounds(function(a){scMap={};a.forEach(function(o,k){scMap[norm(o.title)]=k;scMap[norm(o.title).replace(/^[0-9]+/,'')]=k;});skipTo();});}}
-function scOpen(n,name){
- dock.hidden=false;
- if(scw){scGo(n,name);return;}
- scQueue=[n,name];
- var f=document.createElement('iframe');f.allow='autoplay';f.title='SoundCloud';
- f.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(SC_URL)+'&color=%23e0463a&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false';
- dock.insertBefore(f,dock.firstChild);
- var sc=document.createElement('script');sc.src='https://w.soundcloud.com/player/api.js';
- sc.onload=function(){scw=SC.Widget(f);scw.bind(SC.Widget.Events.READY,function(){var q=scQueue;scQueue=null;if(q)scGo(q[0],q[1]);});};
- document.head.appendChild(sc);}
-[].forEach.call(document.querySelectorAll('.sc'),function(b){b.addEventListener('click',function(){scOpen(+b.dataset.n,b.dataset.name)})});
-dock.querySelector('button').addEventListener('click',function(){if(scw)scw.pause();dock.hidden=true;});
+var au=null,cb=null;
+[].forEach.call(document.querySelectorAll('.pl'),function(b){b.addEventListener('click',function(){
+ if(!au){au=new Audio();au.addEventListener('ended',function(){if(cb){cb.classList.remove('on');cb.firstChild.textContent='▶';}});}
+ if(cb===b&&!au.paused){au.pause();b.classList.remove('on');b.firstChild.textContent='▶';return;}
+ if(cb&&cb!==b){cb.classList.remove('on');cb.firstChild.textContent='▶';}
+ if(cb!==b){au.src=b.dataset.src;cb=b;}
+ au.play();b.classList.add('on');b.firstChild.textContent='❚❚';});});
 var lb=document.querySelector('.lb'),lbi=lb.querySelector('img'),lbc=lb.querySelector('.lbc'),cur=null,anim=null,E='cubic-bezier(.2,.8,.2,1)',RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function kf(S,T){var s=Math.max(S.width/T.width,S.height/T.height),ix=Math.max(0,(T.width-S.width/s)/2),iy=Math.max(0,(T.height-S.height/s)/2);
  var dx=(S.left+S.width/2)-(T.left+T.width/2),dy=(S.top+S.height/2)-(T.top+T.height/2);
@@ -654,6 +783,7 @@ def build():
     tracks = "".join(track(t) for t in TRACKS)
     ph2 = "".join(locked_card(t) for t in LOCKED if t["ph"] == 2)
     ph3 = "".join(locked_card(t) for t in LOCKED if t["ph"] == 3)
+    fin = "".join(locked_card(t) for t in LOCKED if t["ph"] == 4)
     team = "".join(f"<div><dt>{tr(k)}</dt><dd>{tr(v)}</dd></div>" for k, v in TEAM)
     desc = "Jesus – The Great I Am, an album-project by Dean Mark Hilario Enoza and Iossa: twelve paintings, thirteen songs, one face."
     page = f"""<!doctype html>
@@ -685,14 +815,15 @@ def build():
 </div></section>
 <div class="wrap">
   <section class="sec"><h2>{tr(T["h_project"])}</h2><div class="txt">{intro}</div></section>
-  <section class="sec"><h2>{tr(T["h_out"])}</h2><div class="trks">{tracks}</div></section>
-  <section class="sec"><h2>{tr(T["ph2"])}</h2><div class="trks">{ph2}</div></section>
-  <section class="sec"><h2>{tr(T["ph3"])}</h2><div class="trks">{ph3}</div></section>
+  <section class="sec"><h2>{tr(T["ph3"])}</h2><p class="eps">{tr(T["ep_way_s"])}</p><div class="trks">{ph3}</div></section>
+  <section class="sec"><h2>{tr(T["ph2"])}</h2><p class="eps">{tr(T["ep_truth_s"])}</p><div class="trks">{ph2}</div></section>
+  <section class="sec"><h2>{tr(T["h_out"])}</h2><p class="eps">{tr(T["ep_life_s"])}</p><div class="trks">{tracks}</div></section>
+  <section class="sec"><h2>{tr(T["fin_h"])}</h2><p class="eps">{tr(T["fin_s"])}</p><div class="trks">{fin}</div></section>
+  {trilogy()}
   <section class="sec"><h2>{tr(T["h_team"])}</h2><dl class="team">{team}</dl></section>
 </div>
 </main>
 <div class="wrap foot">{tr(T["foot"])}</div>
-<div class="dock" hidden><button type="button" aria-label="Close">×</button></div>
 <div class="lb" hidden role="dialog" aria-modal="true"><button class="lbx" type="button" aria-label="Close">×</button><img alt=""><div class="lbc"></div></div>
 <script>{JS}</script>
 </body>
