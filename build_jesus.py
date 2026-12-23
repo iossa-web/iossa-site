@@ -384,17 +384,25 @@ def credit_rows(t):
     return rows
 
 
+def lyrics_block(n):
+    c = CONTENT[str(n)]
+    en = _h.escape(c["lyrics"])
+    sub = P("Original text (English)", "Testo originale (inglese)", "Texto original (inglés)")
+    lab = {"it": "Traduzione italiana", "es": "Traducción al español"}
+    inner = f'<div class="l" lang="en"><pre class="lyr" lang="en">{en}</pre></div>'
+    for lg in ("it", "es"):
+        inner += (f'<div class="l" lang="{lg}"><p class="lsub">{lab[lg]}</p><pre class="lyr" lang="{lg}">{_h.escape(c["lyrics_" + lg])}</pre>'
+                  f'<p class="lsub">{sub[lg]}</p><pre class="lyr" lang="en">{en}</pre></div>')
+    return f'<details class="dt"><summary>{tr(T["lyrics"])}</summary><div class="lc">{inner}</div></details>'
+
+
 def track(t):
     rows = [("lbl_title", t["title"]), ("lbl_scene", t["scene"]), ("lbl_part", t["part"])]
     if t["stage"]:
         rows.append(("lbl_stage", t["stage"]))
     rows.append(("lbl_scr", t["scr"]))
     dl = "".join(f"<div><dt>{tr(T[k])}</dt><dd>{tr(v)}</dd></div>" for k, v in rows)
-    note = f'<p class="lnote">{tr(T["lyr_draft"])}</p>' if t.get("draft") else ""
-    lyrics = (
-        f'<details class="dt"><summary>{tr(T["lyrics"])}</summary>{note}'
-        f'<div class="lc"><pre class="lyr" lang="en">{_h.escape(LYR[t["lyr"]])}</pre></div></details>'
-    )
+    lyrics = lyrics_block(t["n"])
     pr = (
         f'<details class="dt"><summary>{tr(T["prayer"])}</summary><p class="pray">{tr(t["prayer"])}</p></details>'
         if t.get("prayer") else ""
@@ -498,9 +506,7 @@ def locked_card(t):
         ex += (f'<details class="dt"><summary>{tr(T["about"])}</summary><p class="pray">{tr(c_["dev"]["story"])}</p>'
                f'<ul class="med">{li}</ul></details>')
     if c_.get("lyrics"):
-        note = f'<p class="lnote">{tr(T["lyr_draft"])}</p>' if c_.get("lyrics_draft") else ""
-        ex += (f'<details class="dt"><summary>{tr(T["lyrics"])}</summary>{note}'
-               f'<div class="lc"><pre class="lyr" lang="en">{_h.escape(c_["lyrics"])}</pre></div></details>')
+        ex += lyrics_block(t["n"])
     if c_.get("prayer"):
         ex += f'<details class="dt"><summary>{tr(T["prayer"])}</summary><p class="pray">{tr(c_["prayer"])}</p></details>'
     cr = ex + cr
@@ -655,6 +661,8 @@ h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin
 .lc.cl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5em;background:linear-gradient(transparent,var(--card))}
 .lmore{background:none;border:0;color:var(--accent);font:800 .72rem/1.4 var(--f-head);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:6px 0}
 .lyr{margin:8px 0 4px;white-space:pre-wrap;font:400 1rem/1.7 var(--f-body);color:#e8e3de;max-width:34rem}
+.lsub{margin:14px 0 2px;font:800 .66rem/1.3 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lsub:first-child{margin-top:6px}
 .lnote{margin:6px 0 0;font-size:.84rem;color:var(--muted);border:1px dashed #ffffff40;border-radius:8px;padding:8px 10px;max-width:34rem}
 .pray{margin:8px 0 4px;font-style:italic;color:#e8e3de;font-size:1rem;line-height:1.65;max-width:34rem}
 .cr{margin:8px 0 0;display:grid;gap:6px}
