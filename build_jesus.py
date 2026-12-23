@@ -190,6 +190,7 @@ TRACKS = [
         ),
         scr=P("John 11:25–26 · Matthew 28:1–6", "Gv 11,25-26 · Mt 28,1-6", "Jn 11,25-26 · Mt 28,1-6"),
         lyr="body", draft=False,
+        quote=("Your struggle might just become your song.", "ChristianDance.eu", "https://www.christiandance.eu/2026/02/as-my-body-breaks-by-iossa-faith-that.html"),
         cred=credits(f"{DEAN}, Jyel Tagbo, {IOSSA}", f"{DEAN}, Jyel Tagbo", f"{DEAN}, {IOSSA}", "Simone Formato", "Roberto Bozza", IOSSA, "3:30"),
         prayer=P(
             "Jesus, Resurrection and Life, I exalt You for conquering death and offering eternal hope. Thank You for turning my suffering into a song and reminding me that even as my body breaks, my spirit rises in You. Teach me to live with the hope of resurrection and to comfort others with that same promise. In Your holy name we pray, Amen.",
@@ -293,9 +294,12 @@ def track(t):
     cap = ""
     if t.get("art"):
         cap = f'<figcaption><b>{_h.escape(t["art"][0])}</b><span>{tr(t["art"][1])}</span></figcaption>'
+    q = ""
+    if t.get("quote"):
+        q = f'<blockquote class="pq" lang="en"><p>“{_h.escape(t["quote"][0])}”</p><cite><a href="{t["quote"][2]}" target="_blank" rel="noopener">{_h.escape(t["quote"][1])} ↗</a></cite></blockquote>'
     return (
         f'<article class="trk"><figure class="fig"{" tabindex=0" if cap else ""}><img class="th" src="{BASE}/img/{t["img"]}.jpg" alt="" loading="lazy" width="800" height="600">{cap}</figure>'
-        f'<div class="tb"><p class="meta">{tr(t["meta"])}</p><h3>{t["name"]}</h3><p class="tx">{tr(t["text"])}</p><dl>{dl}</dl>'
+        f'<div class="tb"><p class="meta">{tr(t["meta"])}</p><h3>{t["name"]}</h3><p class="tx">{tr(t["text"])}</p><dl>{dl}</dl>{q}'
         f'<div class="dts">{lyrics}{pr}{cr}</div></div></article>'
     )
 
@@ -347,6 +351,10 @@ h1{font:400 clamp(2.6rem,9vw,5.4rem)/1 var(--f-disp);letter-spacing:.02em;margin
 .sec h2{font:800 .76rem/1 var(--f-head);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
 .txt{max-width:44rem}.txt p{margin:0 0 1em}
 .trks{display:grid;gap:22px;grid-template-columns:1fr}
+.pq{margin:16px 0 0;padding:0 0 0 14px;border-left:2px solid var(--accent)}
+.pq p{margin:0;font:italic 400 1.05rem/1.5 var(--f-body);color:#e8e3de}
+.pq cite{display:block;margin-top:6px;font:700 .72rem/1.4 var(--f-head);letter-spacing:.1em;text-transform:uppercase;font-style:normal}
+.pq cite a{color:var(--muted);text-decoration:none}
 .dts{margin-top:16px;display:grid;gap:8px}
 .dt{border-top:1px solid var(--line);padding-top:8px}
 .dt summary{cursor:pointer;font:800 .7rem/1.4 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);padding:6px 0;list-style:none;display:flex;align-items:center;gap:8px}
