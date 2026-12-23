@@ -188,7 +188,8 @@ TRACKS = [
             "El clamor de quien ha probado todo lo que el mundo puede dar y sigue vacío, hasta que encuentra a Jesús, el Pan de Vida. Solo Cristo sacia el hambre más profunda del alma, y lo hace en su mesa, con plenitud, restauración y paz.",
         ),
         scr=P("John 6:35, 48 · Psalm 23:5 · Luke 22:19–20", "Gv 6,35.48 · Sal 23,5 · Lc 22,19-20", "Jn 6,35.48 · Sal 23,5 · Lc 22,19-20"),
-        lyr="table", draft=True,
+        art=("Jesus the Bread of Life", P("acrylic on canvas", "acrilico su tela", "acrílico sobre lienzo")),
+        lyr="table", draft=False,
         cred=credits(f"{DEAN}, Iossa", f"{DEAN}, Iossa", f"{DEAN}, Iossa", "Simone Formato", "Roberto Bozza", "Roger Ryan", "3:49"),
         prayer=P(
             "Jesus, the Bread of Life, thank You for inviting me to Your table and filling the deepest hunger of my soul. Thank You for nourishing me with Your presence and truth. You are enough: Your love, grace, and Word satisfy me fully. Teach me to seek You daily, finding fullness only in You. In Jesus’ name we pray, Amen.",
@@ -320,7 +321,7 @@ LINKS = {  # link generali (artista); sostituire con i link del singolo brano qu
     "amazon": "https://music.amazon.co.uk/artists/B09TVMV26Z/dean-mark-hilario-enoza",
 }
 LABEL = {"youtube": "YouTube", "apple": "Apple Music", "spotify": "Spotify", "amazon": "Amazon Music"}
-TRACK_LINKS = {}  # es. {"Born To You": {"youtube": "https://youtu.be/..."}}
+TRACK_LINKS = {"Come to My Table": {"youtube": "https://youtu.be/jHV7t9E2OM0"}}  # es. {"Born To You": {"youtube": "https://youtu.be/..."}}
 
 
 def streams(name, out):
