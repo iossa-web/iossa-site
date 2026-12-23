@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 OUT = ROOT / "JesusTheGreatIAM" / "index.html"
 LANGS = ("en", "it", "es")
+SHOW_TRILOGY_LINK = False  # attivare quando la pagina TrinityTrilogy è pronta
 BASE = "/JesusTheGreatIAM"
 CONTENT = json.loads((ROOT / "jesus_content.json").read_text(encoding="utf-8"))
 LYR = json.loads((ROOT / "jesus_lyrics.json").read_text(encoding="utf-8"))
@@ -807,6 +808,7 @@ def build():
     ph2 = "".join(locked_card(t) for t in LOCKED if t["ph"] == 2)
     ph3 = "".join(locked_card(t) for t in LOCKED if t["ph"] == 3)
     fin = "".join(locked_card(t) for t in LOCKED if t["ph"] == 4)
+    rel = f'''<section class="sec"><h2>{tr(T["rel_h"])}</h2><a class="rel" href="/TrinityTrilogy/"><img src="/TrinityTrilogy/img/trilogy.jpg" width="1400" height="{TRI_H}" alt=""><span class="rt"><b>{tr(T["rel_t"])}</b><span>{tr(T["rel_s"])}</span></span></a></section>''' if SHOW_TRILOGY_LINK else ""
     team = "".join(f"<div><dt>{tr(k)}</dt><dd>{tr(v)}</dd></div>" for k, v in TEAM)
     desc = "Jesus – The Great I Am, an album-project by Dean Mark Hilario Enoza and Iossa: twelve paintings, thirteen songs, one face."
     page = f"""<!doctype html>
@@ -816,7 +818,7 @@ def build():
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jesus The Great I AM · Dean Mark Hilario Enoza &amp; Iossa</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="noindex">
+<meta name="robots" content="index, follow">
 <link rel="icon" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -827,7 +829,7 @@ def build():
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/" aria-label="IOSSA">IOSSA</a>
-  <div class="tools"><span class="bozza">{tr(T["draft"])}</span><div class="langs" role="group" aria-label="Language">{lang_btns}</div></div>
+  <div class="tools"><div class="langs" role="group" aria-label="Language">{lang_btns}</div></div>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -843,7 +845,7 @@ def build():
   <section class="sec"><h2>{tr(T["h_out"])}</h2><p class="eps">{tr(T["ep_life_s"])}</p><div class="trks">{tracks}</div></section>
   <section class="sec"><h2>{tr(T["fin_h"])}</h2><p class="eps">{tr(T["fin_s"])}</p><div class="trks">{fin}</div></section>
   <section class="sec"><h2>{tr(T["h_team"])}</h2><dl class="team">{team}</dl></section>
-  <section class="sec"><h2>{tr(T["rel_h"])}</h2><a class="rel" href="/TrinityTrilogy/"><img src="/TrinityTrilogy/img/trilogy.jpg" width="1400" height="{TRI_H}" alt=""><span class="rt"><b>{tr(T["rel_t"])}</b><span>{tr(T["rel_s"])}</span></span></a></section>
+  {rel}
 </div>
 </main>
 <div class="wrap foot">{tr(T["foot"])}</div>
