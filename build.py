@@ -54,6 +54,7 @@ PLATFORMS = [
     ("Apple Music", "applemusic", "https://music.apple.com/artist/517491723"),
     ("Spotify", "spotify", L["spotify_artist"]),
     ("YouTube", "youtube", L["yt_channel"]),
+    ("Deezer", "deezer", "https://www.deezer.com/artist/4742006"),
     ("SoundCloud", "soundcloud", L["soundcloud"]),
     ("Beatport", "beatport", "https://www.beatport.com/artist/iossa/260758"),
 ]
