@@ -366,7 +366,7 @@ DSLIDES = [
          title="PROPHETIC ART\nAND TESTIMONY",
          txt=dict(en="Rock-Gospel infused Christian Music listening experience powered by original paintings", it="Esperienza d'ascolto di musica cristiana intrisa di Rock-Gospel, alimentata da dipinti originali", es="Experiencia de escucha de música cristiana con influencias de Rock-Gospel, impulsada por pinturas originales"),
          sub='<a href="/JesusTheGreatIAM/">Jesus The Great I AM</a> · <a href="/TrinityTrilogy/">Trinity Trilogy</a>'),
-    dict(k="jon", lab=dict(en="For Evangelization", it="Per l'Evangelizzazione", es="Para la Evangelización"),
+    dict(k="jon", href="/MusicaCatolicaArgentina/", lab=dict(en="For Evangelization", it="Per l'Evangelizzazione", es="Para la Evangelización"),
          title=dict(en="Catholic Music in Argentina", it="Musica Cattolica in Argentina", es="Música Católica en Argentina"),
          txt=dict(en="Enjoy the session recorded live in Rosario with Jonatan Narváez, and much more.", it="Goditi la sessione registrata dal vivo a Rosario con Jonatan Narváez e tanto altro.", es="Disfruta la sesión grabada en vivo en Rosario con Jonatan Narváez y mucho más.")),
     dict(k="porta", img="/images/cantammo-group.webp",
@@ -404,7 +404,7 @@ def disc_slide(s):
            + (f'<span class="ds-cta">{tr(DISCOVER)} →</span>' if s.get("href") else "") + "</div>")
     cls = f'ds ds-{s["k"]}'
     if s.get("href"):
-        return f'<div class="{cls} ds-lnk">{bg}{txt}<a class="ds-main" href="{s["href"]}" aria-label="{html.escape(s["title"]).replace(chr(10), " ")}"></a></div>'
+        return f'<div class="{cls} ds-lnk">{bg}{txt}<a class="ds-main" href="{s["href"]}" aria-label="{html.escape(s["title"]["en"] if isinstance(s["title"], dict) else s["title"]).replace(chr(10), " ")}"></a></div>'
     return f'<div class="{cls}">{bg}{txt}</div>'
 
 
