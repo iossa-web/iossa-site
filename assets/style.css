@@ -436,3 +436,5 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 #services a:not(.btn){color:var(--sv-wood)}
 #services .rv-prev,#services .rv-next{border-color:#d9985a;color:#f0dcbc}
 .mode .mcn-logo{margin-bottom:24px}
+.mode .mode-logo{display:block;height:170px;margin:0 0 24px}
+.mode .mode-logo img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:left center;margin:0}

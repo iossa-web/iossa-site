@@ -168,11 +168,17 @@ def blend(pic_html, cls=""):
 
 def services(L, pic, simg, V):
     logo = simg("mcn-logo.webp", 1000, 1265, "mcn-logo", "Madre del Canto Nuovo, Casa de Música Tandil")
+    import os
+    def lg(url, img, label):
+        return f'<a class="mode-logo" href="{url}" target="_blank" rel="noopener" aria-label="{label}">{img}</a>'
+    logos = {"m1_t": lg(L["mcn_site"], logo, "Madre del Canto Nuovo")}
+    if os.path.exists(os.path.join(os.path.dirname(__file__), "images", "stems-logo.webp")):
+        logos["m2_t"] = lg("https://stemsrecording.com", simg("stems-logo.webp", 600, 300, "stems-logo", "STEMS Recording Studio"), "STEMS Recording Studio")
     modes = "".join(
-        f'<div class="mode">{logo if t == "m1_t" else ""}<h3>{tr(S[t])}</h3><p>{tr(S[x])}</p><div class="btns">{b}</div></div>'
+        f'<div class="mode">{logos.get(t, "")}<h3>{tr(S[t])}</h3><p>{tr(S[x])}</p><div class="btns">{b}</div></div>'
         for t, x, b in (
             ("m1_t", "m1_x", f'<a class="btn" href="{L["mcn_book"]}" target="_blank" rel="noopener">{tr(S["book"])} ↗</a>'
-                              f'<a class="btn ghost" href="{L["mcn_site"]}" target="_blank" rel="noopener">{tr(S["site"])} ↗</a>'),
+                              ),
             ("m2_t", "m2_x", ask("online")),
         )
     )
