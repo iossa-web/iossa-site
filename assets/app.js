@@ -158,7 +158,7 @@
   /* recensioni */
   (function () {
     var r = d.querySelector('[data-revs]'); if (!r) return;
-    function step(dir) { var c = r.firstElementChild; r.scrollBy({ left: dir * (c.getBoundingClientRect().width + 14), behavior: 'smooth' }); }
+    function step(dir) { var c = r.firstElementChild; r.scrollBy({ left: dir * Math.max(c.getBoundingClientRect().width + 14, r.clientWidth * 0.85), behavior: 'smooth' }); }
     var p = d.querySelector('.rv-prev'), n = d.querySelector('.rv-next');
     if (p) p.addEventListener('click', function () { step(-1); });
     if (n) n.addEventListener('click', function () { step(1); });

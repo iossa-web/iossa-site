@@ -70,7 +70,7 @@ S = dict(
             "Le ore di studio costano come una lezione. Un progetto completo si valuta con un preventivo.",
             "Las horas de estudio cuestan lo mismo que una clase. Un proyecto completo se cotiza aparte."),
     rv_t=P("What my clients say", "Cosa dicono i miei clienti", "Lo que dicen mis clientes"),
-    rv_all=P("All 184 reviews on SoundBetter", "Tutte le 184 recensioni su SoundBetter", "Las 184 reseñas en SoundBetter"),
+    rv_all=P("SoundBetter profile", "Profilo su SoundBetter", "Perfil en SoundBetter"),
     songs=P("Songs I wrote for myself and for other artists", "Canzoni scritte per me e per altri artisti", "Canciones que escribí para mí y para otros artistas"),
 
     ch_t=P("Christian content", "Contenuti cristiani", "Contenidos cristianos"),
@@ -134,7 +134,8 @@ SVC = [
 
 
 def reviews(L):
-    from reviews_data import REVIEWS
+    import json, pathlib
+    REVIEWS = json.load(open(pathlib.Path(__file__).parent / "reviews.json", encoding="utf-8"))
     cards = "".join(
         f'<figure class="rev"><blockquote lang="{lg}">{esc(t)}</blockquote><figcaption>{esc(n)}<span>SoundBetter</span></figcaption></figure>'
         for n, lg, t in REVIEWS
