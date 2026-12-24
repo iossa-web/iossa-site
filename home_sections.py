@@ -144,8 +144,7 @@ def reviews(L):
         f'<div class="revs-wrap" id="reviews"><h3>{tr(S["rv_t"])}</h3>'
         f'<div class="revs" data-revs>{cards}</div>'
         f'<div class="btns"><button type="button" class="btn ghost rv-prev" aria-label="←">←</button>'
-        f'<button type="button" class="btn ghost rv-next" aria-label="→">→</button>'
-        f'<a class="btn ghost" href="{L["soundbetter"]}" target="_blank" rel="noopener">{tr(S["rv_all"])} ↗</a></div></div>'
+        f'<button type="button" class="btn ghost rv-next" aria-label="→">→</button></div></div>'
     )
 
 
