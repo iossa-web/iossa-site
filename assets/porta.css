@@ -75,8 +75,8 @@
 
 /* capitolo 2: centro brochure */
 .po-head2{grid-template-columns:1fr}
-.po-bro{aspect-ratio:auto;max-width:300px;object-fit:contain;box-shadow:none;border-radius:0}
-@media(min-width:860px){.po-head2{grid-template-columns:300px 1fr}}
+.po-bro{aspect-ratio:auto;max-width:620px;width:100%;object-fit:contain;box-shadow:none;border-radius:0}
+@media(min-width:860px){.po-head2{grid-template-columns:560px 1fr}}
 .po-head2 .ar-yt{max-width:560px}
 
 .ar-lg,.po .yv{color:#fff}

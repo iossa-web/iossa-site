@@ -215,7 +215,7 @@ d.lang=l;d.className='js';}})();
 <section class="po-c2" id="sposa">
  <div class="wrap">
   <div class="po-head po-head2">
-   <img class="po-cov po-bro" src="/images/porta/brochure-center.webp" width="638" height="1400" alt="Ti farò mia sposa" loading="lazy">
+   <img class="po-cov po-bro" src="/images/porta/brochure-center.webp" width="900" height="1585" alt="Ti farò mia sposa" loading="lazy">
    <div><p class="po-lab">{tr(T["c2_lab"])}</p><h2>{tr(T["c2_t"])}</h2><p class="po-tx">{tr(T["c2_x"])}</p>
     <h3 class="po-h3">{tr(T["guide"])}</h3>
     {tile("Jhm4BmY91Cs", "Guida per gli sposi")}</div>
