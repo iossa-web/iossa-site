@@ -76,16 +76,11 @@ UI = dict(
 
 NAV = [
     ("discography", dict(en="Discography", it="Discografia", es="Discografía")),
-    ("artist-development", dict(en="Artist Development", it="Artist Development", es="Desarrollo artístico")),
-    ("madre-del-canto-nuovo", dict(en="Madre del Canto Nuovo", it="Madre del Canto Nuovo", es="Madre del Canto Nuovo")),
-    ("live-band", dict(en="Iossa Live Band", it="Iossa Live Band", es="Iossa banda en vivo")),
-    ("songwriting", dict(en="Songwriting", it="Songwriting", es="Composición")),
-    ("cantammo-a-gesu", dict(en="Cantàmmo a Gesù!", it="Cantàmmo a Gesù!", es="Cantàmmo a Gesù!")),
-    ("musicals", dict(en="Productions", it="Produzioni", es="Producciones")),
-    ("narration", dict(en="Video and Voiceover", it="Video e doppiaggio", es="Video y narración")),
+    ("services", dict(en="Services", it="Servizi", es="Servicios")),
+    ("christian-content", dict(en="Christian content", it="Contenuti cristiani", es="Contenidos cristianos")),
+    ("live-band", dict(en="Iossa Live Band", it="Iossa Live Band", es="Iossa Live Band")),
     ("biography", dict(en="Biography", it="Biografia", es="Biografía")),
-    ("soundbetter", dict(en="SoundBetter", it="SoundBetter", es="SoundBetter")),
-    ("contact", dict(en="Contact", it="Contatti", es="Contactos")),
+    ("contact", dict(en="Contact", it="Contatti", es="Contacto")),
 ]
 
 META_DESC = dict(
@@ -458,7 +453,7 @@ def build_index():
     <blockquote><p>{tr(QUOTE)}</p><cite>Col 3, 23</cite></blockquote>
     <div class="hero-cta">
       <a class="btn" href="#discography">{tr(UI['portfolio'])}</a>
-      <a class="btn ghost" href="#artist-development">{tr(UI['services'])}</a>
+      <a class="btn ghost" href="#services">{tr(UI['services'])}</a>
     </div>
   </div>
 </section>
@@ -469,106 +464,15 @@ def build_index():
     # DISCOGRAFIA (carosello di progetti)
     secs.append(disc_section())
 
-    # ARTIST DEVELOPMENT
-    secs.append(section(
-        "artist-development",
-        f'<h2>{tr(T["artist_title"])}</h2>',
-        clamp(tr(T["artist_text"], "div", lambda s: "<p>" + md(s) + "</p>"))
-        + f'<a class="btn" href="{L["mcn_book"]}" target="_blank" rel="noopener">{tr(T["artist_cta"])}</a>',
-        yt(vid=V["spero"], caption="SUD IN SOUND - SPERO (2020)", label="Sud in Sound - Spero (2020)"),
-        photo=pic("artist"),
-    ))
+    import home_sections as HS
+    secs.append(HS.services(L, pic, simg, V))
+    secs.append(HS.christian(L, simg, V))
+    secs.append(HS.band(L, pic))
+    secs.append(HS.bio(T["bio_text"], pic))
 
-    # MADRE DEL CANTO NUOVO
-    secs.append(
-        f'<section id="madre-del-canto-nuovo" class="sec mcn"><div class="wrap"><div class="mcn-grid">'
-        f'<div class="mcn-brand"><h2 class="sr">Madre del Canto Nuovo — {tr(T["mcn_sub"])}</h2>'
-        + simg("mcn-logo.webp", 1000, 1265, "mcn-logo", "Madre del Canto Nuovo, Casa de Música Tandil")
-        + '</div><div class="mcn-body">'
-        + tr(T["mcn_text"], "div", lambda s: "<p>" + md(s) + "</p>")
-        + f'<div class="btns"><a class="btn" href="{L["mcn_site"]}" target="_blank" rel="noopener">{tr(UI["visit"])} ↗</a>'
-        f'<a class="btn ghost" href="{L["mcn_ig"]}" target="_blank" rel="noopener">Instagram ↗</a></div>'
-        f'<p class="addr"><a href="{L["mcn_map"]}" target="_blank" rel="noopener">Av. Santamarina 261, Tandil, Buenos Aires ↗</a></p>'
-        + '</div><div class="mcn-photo">'
-        + simg("mcn-studio.webp", 1600, 900, "ph", "Madre del Canto Nuovo — studio")
-        + "</div></div></div></section>"
-    )
-
-    # LIVE BAND
-    secs.append(section(
-        "live-band", f'<h2>{tr(T["live_title"])}</h2>',
-        tr(T["live_text"], "div", lambda s: "<p>" + md(s) + "</p>"),
-        yt(vid=V["band"], caption="IOSSA BAND - SON MUSIC LIVE", label="Iossa Band - Son Music Live")
-        + yt(vid=V["libano"], caption="IL RITO CATTOLICO DEL MATRIMONIO - VIENI DAL LIBANO", label="Vieni dal Libano"),
-        photo=pic("band"),
-    ))
-
-    # SONGWRITING
-    secs.append(section(
-        "songwriting", f'<h2>{tr(T["song_title"])}</h2>',
-        tr(T["song_text"], "div", lambda s: "<p>" + md(s) + "</p>"),
-        f'<iframe class="spotify" src="https://open.spotify.com/embed/playlist/{L["spotify"]}?utm_source=generator&theme=0" '
-        f'width="100%" height="352" frameborder="0" loading="lazy" title="Spotify" '
-        f'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>',
-        photo=pic("songwriting"),
-    ))
-
-    # CANTAMMO A GESU
-    secs.append(section(
-        "cantammo-a-gesu", h2(NAV[5][1]),
-        clamp(tr(T["cantammo_text"], "div", lambda s: "<p>" + md(s) + "</p>"))
-        + f'<div class="btns"><a class="btn" href="{L["cantammo_site"]}" target="_blank" rel="noopener">cantammoagesu.com ↗</a>'
-        f'<a class="btn ghost" href="{L["cantammo_yt"]}" target="_blank" rel="noopener">YouTube ↗</a></div>'
-        ,
-        yt(vid=V["c1"], label="Cantàmmo a Gesù!") + yt(vid=V["c2"], label="Cantàmmo a Gesù!") + yt(vid=V["c3"], label="Cantàmmo a Gesù!"),
-        photo=simg("cantammo-group.webp", 1600, 1219, "ph", "Cantàmmo a Gesù!"),
-    ))
-
-    # MUSICALS
-    secs.append(section(
-        "musicals", f'<h2>{tr(T["musicals_title"])}</h2>',
-        clamp(tr(T["musicals_text"], "div", paras)),
-        yt(lst=V["rallegrati_list"], thumb=PLTHUMB["rallegrati_list"], caption="RALLÉGRATI! (2022)", label="Rallégrati! (2022)")
-        + yt(vid=V["mshalem_musical"], caption="M’SHALEM (2023)", label="M’Shalem (2023)"),
-        photo=pic("musicals"),
-    ))
-
-    # NARRATION
-    narr_media = (
-        yt(lst=V["bibbia_list"], thumb=PLTHUMB["bibbia_list"], caption="LA BIBBIA AUDIO", label="La Bibbia Audio")
-        + '<figure class="vid">'
-        + yt(vid=V["presepe"], label="Presepe Vivente").replace('<figure class="vid">', "").replace("</figure>", "")
-        + f"<figcaption>{tr(T['narr_cap2'])}</figcaption></figure>"
-    )
-    secs.append(section(
-        "narration", f'<h2>{tr(T["narr_title"])}</h2>',
-        clamp(tr(T["narr_text"], "div", lambda s: "<p>" + md(s) + "</p>")),
-        narr_media,
-    ))
-
-    # BIOGRAPHY
-    secs.append(section(
-        "biography", f'<h2>{tr(T["bio_title"])}</h2>',
-        clamp(tr(T["bio_text"], "div", paras)), cls="bio", photo=pic("bio"),
-    ))
-
-    # SOUNDBETTER
-    secs.append(section(
-        "soundbetter", f'<h2>{tr(T["sb_title"])}</h2>',
-        clamp(tr(T["sb_text"], "div", lambda s: "<p>" + md(s) + "</p>"))
-        + f'<a class="btn" href="{L["soundbetter"]}" target="_blank" rel="noopener">{tr(UI["sb_btn"])} ↗</a>',
-    ))
-
-    # CONTACT
     cbtns = (contact_btn("youtube", "YouTube", L["yt_channel"]) + contact_btn("spotify", "Spotify", L["spotify_artist"])
-             + contact_btn("mail", "Email", L["mail"]))
-    if L["instagram"]:
-        cbtns += contact_btn("instagram", "Instagram", L["instagram"])
-    cbtns += contact_btn("soundcloud", "SoundCloud", L["soundcloud"])
-    contact = (
-        f'<section id="contact" class="sec contact">{pic("contact", cls="cbg")}<div class="wrap">'
-        f'<h2>{tr(T["contact_title"])}</h2><div class="cbtns">{cbtns}</div></div></section>'
-    )
+             + contact_btn("soundcloud", "SoundCloud", L["soundcloud"]))
+    contact = HS.contact(cbtns, L["mail"].replace("mailto:", ""), pic)
 
     footer = (
         '<footer class="foot">Angelo Iossa © 2026 · <a href="/privacy/">'
@@ -609,11 +513,12 @@ d.lang=l;d.className='js';}})();
     ui_json = (
         '<script type="application/json" id="ui">'
         '{"more":{"en":"%s","it":"%s","es":"%s"},"less":{"en":"%s","it":"%s","es":"%s"},'
-        '"desc":{"en":"%s","it":"%s","es":"%s"}}</script>'
+        '"desc":{"en":"%s","it":"%s","es":"%s"},"fm":%s}</script>'
         % (
             UI["more"]["en"], UI["more"]["it"], UI["more"]["es"],
             UI["less"]["en"], UI["less"]["it"], UI["less"]["es"],
             META_DESC["en"], META_DESC["it"], META_DESC["es"],
+            json.dumps({k: HS.S[k] for k in ("f_done", "f_err")}, ensure_ascii=False),
         )
     )
     items = "".join(

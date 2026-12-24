@@ -121,4 +121,37 @@
       if (e.target === dlg || e.target.closest('.st-x')) dlg.close();
     });
   }
+
+  /* form contatti */
+  (function () {
+    var f = d.getElementById('lead'), m = d.getElementById('lmsg');
+    if (!f) return;
+    function opts() { var l = root.lang; [].forEach.call(f.svc.options, function (o) { o.textContent = o.getAttribute('data-' + l); }); }
+    opts(); new MutationObserver(opts).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    [].forEach.call(d.querySelectorAll('[data-svc]'), function (a) {
+      a.addEventListener('click', function () { f.svc.value = a.getAttribute('data-svc'); });
+    });
+    function say(k, ok) {
+      var fm = ui.fm || {}; if (!fm[k]) return;
+      m.hidden = false; m.className = 'fmsg ' + (ok ? 'ok' : 'er');
+      m.innerHTML = ['en', 'it', 'es'].map(function (l) { return '<span class="l" lang="' + l + '">' + fm[k][l] + '</span>'; }).join('');
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (f.website.value) return;
+      if (!f.name.value.trim() || !/^\S+@\S+\.\S+$/.test(f.email.value) || !f.ok.checked) { say('f_err', false); return; }
+      var o = { name: f.name.value, email: f.email.value, service: f.svc.value, msg: f.msg.value, website: f.website.value, lang: root.lang, source: 'iossa.me' };
+      var ep = f.getAttribute('data-endpoint');
+      if (!ep) {
+        var sv = f.svc.options[f.svc.selectedIndex].textContent;
+        location.href = 'mailto:' + f.getAttribute('data-mail') + '?subject=' + encodeURIComponent('iossa.me — ' + sv) +
+          '&body=' + encodeURIComponent(o.msg + '\n\n' + o.name + ' <' + o.email + '>');
+        return;
+      }
+      fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.ok) { say('f_done', true); f.reset(); } else say('f_err', false); })
+        .catch(function () { say('f_err', false); });
+    });
+  })();
 })();
