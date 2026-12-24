@@ -398,7 +398,7 @@ def disc_slide(s):
               '<source src="/assets/video/porta-loop.webm" type="video/webm"><source src="/assets/video/porta-loop.mp4" type="video/mp4"></video>')
     elif s.get("img"):
         bg = f'<div class="ds-img" style="background-image:url({s["img"]})" aria-hidden="true"></div>'
-    title_html = tr({k: html.escape(v).replace(chr(10), "<br>") for k, v in s["title"].items()}, "span") if isinstance(s["title"], dict) else html.escape(s["title"]).replace(chr(10), "<br>")
+    title_html = tr(s["title"], "span", lambda t: html.escape(t).replace(chr(10), "<br>")) if isinstance(s["title"], dict) else html.escape(s["title"]).replace(chr(10), "<br>")
     txt = (f'<div class="ds-txt"><span class="ds-lab">{tr(s["lab"])}</span><strong class="ds-title">{title_html}</strong>'
            f'<span class="ds-p">{tr(s["txt"])}</span>'
            + (f'<span class="ds-sub">{s["sub"]}</span>' if s.get("sub") else "")
