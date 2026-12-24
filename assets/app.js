@@ -154,4 +154,13 @@
         .catch(function () { say('f_err', false); });
     });
   })();
+
+  /* recensioni */
+  (function () {
+    var r = d.querySelector('[data-revs]'); if (!r) return;
+    function step(dir) { var c = r.firstElementChild; r.scrollBy({ left: dir * (c.getBoundingClientRect().width + 14), behavior: 'smooth' }); }
+    var p = d.querySelector('.rv-prev'), n = d.querySelector('.rv-next');
+    if (p) p.addEventListener('click', function () { step(-1); });
+    if (n) n.addEventListener('click', function () { step(1); });
+  })();
 })();

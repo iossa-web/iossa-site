@@ -69,6 +69,8 @@ S = dict(
     quote=P("Studio hours cost the same as a lesson. A full project gets a quote.",
             "Le ore di studio costano come una lezione. Un progetto completo si valuta con un preventivo.",
             "Las horas de estudio cuestan lo mismo que una clase. Un proyecto completo se cotiza aparte."),
+    rv_t=P("What my clients say", "Cosa dicono i miei clienti", "Lo que dicen mis clientes"),
+    rv_all=P("All 184 reviews on SoundBetter", "Tutte le 184 recensioni su SoundBetter", "Las 184 reseñas en SoundBetter"),
     songs=P("Songs I wrote for myself and for other artists", "Canzoni scritte per me e per altri artisti", "Canciones que escribí para mí y para otros artistas"),
 
     ch_t=P("Christian content", "Contenuti cristiani", "Contenidos cristianos"),
@@ -131,6 +133,21 @@ SVC = [
 ]
 
 
+def reviews(L):
+    from reviews_data import REVIEWS
+    cards = "".join(
+        f'<figure class="rev"><blockquote lang="{lg}">{esc(t)}</blockquote><figcaption>{esc(n)}<span>SoundBetter</span></figcaption></figure>'
+        for n, lg, t in REVIEWS
+    )
+    return (
+        f'<div class="revs-wrap"><h3>{tr(S["rv_t"])}</h3>'
+        f'<div class="revs" data-revs>{cards}</div>'
+        f'<div class="btns"><button type="button" class="btn ghost rv-prev" aria-label="←">←</button>'
+        f'<button type="button" class="btn ghost rv-next" aria-label="→">→</button>'
+        f'<a class="btn ghost" href="{L["soundbetter"]}" target="_blank" rel="noopener">{tr(S["rv_all"])} ↗</a></div></div>'
+    )
+
+
 def ask(svc, key="ask"):
     return f'<a class="btn" href="#contact" data-svc="{svc}">{tr(S[key])}</a>'
 
@@ -158,6 +175,7 @@ def services(L, pic, simg, V):
         f'<div class="modes">{modes}</div>'
         f'<div class="svl"><h3>{tr(S["list_t"])}</h3><ul class="chips">{items}</ul>'
         f'<div class="btns">{ask("songwriting")}</div></div>'
+        + reviews(L) +
         f'<div class="songs"><h3>{tr(S["songs"])}</h3>'
         f'<iframe class="spotify" src="https://open.spotify.com/embed/playlist/{L["spotify"]}?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" loading="lazy" title="Spotify" '
         f'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>'
