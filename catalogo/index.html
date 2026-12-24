@@ -56,13 +56,16 @@ footer{color:var(--mute);font-size:13px;padding:24px 0}
 </main>
 <script>
 const UI={
-it:{h:"Catalogo",q:"Cerca titolo, artista, progetto, ruolo…",c:"Tutte le categorie",y:"Tutti gli anni",p:"Tutti i progetti",g:"Tutti i generi",o:["Più recenti","Titolo A–Z"],n:(a,b)=>a+" titoli · "+b+" crediti",reset:"Azzera",more:"Mostra altri",date:"Data",with:"Con",roles:"Ruoli",prj:"Progetto",gen:"Genere (indicativo)",err:"Catalogo non caricato. Ricarica la pagina.",
+it:{h:"Catalogo",q:"Cerca titolo, artista, progetto, ruolo…",c:"Tutte le categorie",y:"Tutti gli anni",p:"Tutti i progetti",g:"Tutti i generi",o:["Più recenti","Titolo A–Z"],n:(a,b)=>a+" titoli · "+b+" crediti",reset:"Azzera",more:"Mostra altri",date:"Data",with:"Con",roles:"Ruoli",prj:"Progetto",gen:"Genere",err:"Catalogo non caricato. Ricarica la pagina.",
  cat:{s:"Artista primario (solo)",c:"Comprimario",f:"Featured",v:"Voce, senza nome in copertina",w:"Autore, non cantante",p:"Produzione / tecnica",o:"Altro"}},
-es:{h:"Catálogo",q:"Buscar título, artista, proyecto, rol…",c:"Todas las categorías",y:"Todos los años",p:"Todos los proyectos",g:"Todos los géneros",o:["Más recientes","Título A–Z"],n:(a,b)=>a+" títulos · "+b+" créditos",reset:"Borrar",more:"Mostrar más",date:"Fecha",with:"Con",roles:"Roles",prj:"Proyecto",gen:"Género (orientativo)",err:"No se pudo cargar el catálogo. Recarga la página.",
+es:{h:"Catálogo",q:"Buscar título, artista, proyecto, rol…",c:"Todas las categorías",y:"Todos los años",p:"Todos los proyectos",g:"Todos los géneros",o:["Más recientes","Título A–Z"],n:(a,b)=>a+" títulos · "+b+" créditos",reset:"Borrar",more:"Mostrar más",date:"Fecha",with:"Con",roles:"Roles",prj:"Proyecto",gen:"Género",err:"No se pudo cargar el catálogo. Recarga la página.",
  cat:{s:"Artista principal (solo)",c:"Coprotagonista",f:"Featured",v:"Voz, sin nombre en portada",w:"Autor, no intérprete",p:"Producción / técnica",o:"Otro"}},
-en:{h:"Catalogue",q:"Search title, artist, project, role…",c:"All categories",y:"All years",p:"All projects",g:"All genres",o:["Newest","Title A–Z"],n:(a,b)=>a+" titles · "+b+" credits",reset:"Reset",more:"Show more",date:"Date",with:"With",roles:"Roles",prj:"Project",gen:"Genre (indicative)",err:"The catalogue did not load. Reload the page.",
+en:{h:"Catalogue",q:"Search title, artist, project, role…",c:"All categories",y:"All years",p:"All projects",g:"All genres",o:["Newest","Title A–Z"],n:(a,b)=>a+" titles · "+b+" credits",reset:"Reset",more:"Show more",date:"Date",with:"With",roles:"Roles",prj:"Project",gen:"Genre",err:"The catalogue did not load. Reload the page.",
  cat:{s:"Primary artist (solo)",c:"Co-primary",f:"Featured",v:"Vocals, not billed",w:"Writer, not singing",p:"Production / engineering",o:"Other"}}};
-const ROLES={PA:["Artista primario","Artista principal","Primary artist"],FA:["Featured","Featured","Featured"],C:["Compositore","Compositor","Composer"],L:["Autore del testo","Letrista","Lyricist"],CW:["Co-autore","Coautor","Co-writer"],Pr:["Produttore","Productor","Producer"],CoPr:["Co-produttore","Coproductor","Co-producer"],Ar:["Arrangiatore","Arreglista","Arranger"],Pg:["Programmazione","Programación","Programmer"],V:["Voce","Voz","Vocals"],BV:["Cori","Coros","Backing vocals"],Choir:["Coro","Coro","Choir"],Mx:["Mix","Mezcla","Mixing"],Ms:["Mastering","Masterización","Mastering"],En:["Fonico","Ingeniero de sonido","Engineer"],Remix:["Remixer","Remixer","Remixer"],RemixArtist:["Artista remix","Artista remix","Remix artist"],Ac:["Attore","Actor","Actor"],Pn:["Pianoforte","Piano","Piano"],Kb:["Tastiere","Teclados","Keyboards"],Uk:["Ukulele","Ukelele","Ukulele"],Synth:["Synth","Sintetizador","Synth"],Bass:["Basso","Bajo","Bass"],Gt:["Chitarra","Guitarra","Guitar"],DJ:["DJ","DJ","DJ"]};
+const ROLES={PA:["Artista primario","Artista principal","Primary artist"],FA:["Featured","Featured","Featured"],C:["Compositore","Compositor","Composer"],L:["Autore del testo","Letrista","Lyricist"],CW:["Co-autore","Coautor","Co-writer"],Pr:["Produttore","Productor","Producer"],CoPr:["Co-produttore","Coproductor","Co-producer"],Ar:["Arrangiatore","Arreglista","Arranger"],Pg:["Programmazione","Programación","Programmer"],V:["Voce","Voz","Vocals"],BV:["Cori","Coros","Backing vocals"],Choir:["Coro","Coro","Choir"],Mx:["Mix","Mezcla","Mixing"],Ms:["Mastering","Masterización","Mastering"],En:["Fonico","Ingeniero de sonido","Engineer"],Remix:["Remixer","Remixer","Remixer"],RemixArtist:["Artista remix","Artista remix","Remix artist"],Ac:["Attore","Actor","Actor"],Pn:["Pianoforte","Piano","Piano"],Kb:["Tastiere","Teclados","Keyboards"],Uk:["Ukulele","Ukelele","Ukulele"],Synth:["Synth","Sintetizador","Synth"],Bass:["Basso","Bajo","Bass"],Gt:["Chitarra","Guitarra","Guitar"],DJ:["DJ","DJ","DJ"],VP:["Produzione vocale","Producción vocal","Vocal production"]};
+const TAGS={"Collaborazioni dance":["Collaborazioni dance / EDM","Colaboraciones dance / EDM","Dance / EDM collaborations"],"Musical":["Musical","Musical","Musical"],"Canzone napoletana":["Canzone napoletana","Canción napolitana","Neapolitan song"],"Pop internazionale":["Pop internazionale","Pop internacional","International pop"],"Live":["Live","En vivo","Live"],"Acustico":["Acustico","Acústico","Acoustic"],"Musica cattolica":["Musica cattolica","Música católica","Catholic music"]};
+const tags=x=>x.g?x.g.split(", "):[];
+const tag=v=>TAGS[v]?TAGS[v][li()]:v;
 const $=id=>document.getElementById(id);
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
@@ -78,15 +81,15 @@ function setup(){
  fill("c",t.c,Object.entries(t.cat));
  fill("y",t.y,uniq(data.map(x=>x.d.slice(0,4)).filter(Boolean)).sort().reverse().map(v=>[v,v]));
  fill("p",t.p,uniq(data.map(x=>x.p)).sort((a,b)=>a.localeCompare(b)).map(v=>[v,v]));
- fill("g",t.g,uniq(data.map(x=>x.g).filter(Boolean)).sort().map(v=>[v,v]));
+ fill("g",t.g,uniq(data.flatMap(tags)).sort().map(v=>[v,tag(v)]));
  $("g").hidden=!data.some(x=>x.g);
  const o=$("o"),v=o.value||"new";o.replaceChildren(new Option(t.o[0],"new"),new Option(t.o[1],"az"));o.value=v;
 }
 function render(){
  const t=UI[lang],words=norm($("q").value).split(/\s+/).filter(Boolean),f={c:$("c").value,y:$("y").value,p:$("p").value,g:$("g").value};
  const hit=data.filter(x=>{
-  if(f.c&&x.c!==f.c||f.y&&!x.d.startsWith(f.y)||f.p&&x.p!==f.p||f.g&&x.g!==f.g)return false;
-  const s=norm([x.t,x.p,x.w.join(" "),roles(x),t.cat[x.c],x.g,x.d].join(" "));
+  if(f.c&&x.c!==f.c||f.y&&!x.d.startsWith(f.y)||f.p&&x.p!==f.p||f.g&&!tags(x).includes(f.g))return false;
+  const s=norm([x.t,x.p,x.w.join(" "),roles(x),t.cat[x.c],tags(x).map(tag).join(" "),x.d].join(" "));
   return words.every(w=>s.includes(w))});
  const groups=new Map();
  hit.forEach(x=>{const k=norm(x.b)+"|"+x.p;(groups.get(k)||groups.set(k,[]).get(k)).push(x)});
@@ -99,7 +102,7 @@ function render(){
   s.append(el("b",g.title),el("span",years.length>1?years[0]+"–"+years[years.length-1]:years[0]||"","y"),el("span",g.v[0].p+" · "+uniq(g.v.map(x=>t.cat[x.c])).join(", ")+(g.v.length>1?" · "+g.v.length+"×":""),"s"));
   d.append(s);
   g.v.forEach(x=>{const b=el("div",null,"ver"),dl=el("dl");b.append(el("b",x.t));
-   [[t.date,x.d.split("-").reverse().join("/")],[t.prj,x.p],[t.with,x.w.join(", ")],[t.roles,roles(x)],[t.gen,x.g]].forEach(([k,v])=>{if(v)dl.append(el("dt",k),el("dd",v))});
+   [[t.date,x.d.split("-").reverse().join("/")],[t.prj,x.p],[t.with,x.w.join(", ")],[t.roles,roles(x)],[t.gen,tags(x).map(tag).join(", ")]].forEach(([k,v])=>{if(v)dl.append(el("dt",k),el("dd",v))});
    b.append(dl);d.append(b)});
   return d}));
  const h=new URLSearchParams();["q","c","y","p","g"].forEach(k=>$(k).value&&h.set(k,$(k).value));if($("o").value==="az")h.set("o","az");h.set("l",lang);
