@@ -467,7 +467,7 @@ def build_index():
     import home_sections as HS
     secs.append(HS.services(L, pic, simg, V))
     secs.append(HS.christian(L, simg, V))
-    secs.append(HS.band(L, pic))
+    secs.append(HS.band(L, pic, simg))
     secs.append(HS.bio(T["bio_text"], pic))
 
     cbtns = (contact_btn("youtube", "YouTube", L["yt_channel"]) + contact_btn("spotify", "Spotify", L["spotify_artist"])

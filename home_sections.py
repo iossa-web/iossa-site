@@ -70,9 +70,38 @@ S = dict(
     songs=P("Songs I wrote for myself and for other artists", "Canzoni scritte per me e per altri artisti", "Canciones que escribí para mí y para otros artistas"),
 
     ch_t=P("Christian content", "Contenuti cristiani", "Contenidos cristianos"),
-    ch_x=P("You make content that helps people know God: evangelization, formation, Christian music records. I can compose or produce music made for your project, write a soundtrack, or lend my voice to a text written on your theme, with music and images to go with it. I can also give you advice.",
-           "Produci contenuti che fanno conoscere Dio: evangelizzazione, formazione, dischi di musica cristiana. Posso comporre o produrre musica fatta apposta per il tuo progetto, scrivere una colonna sonora, o prestare la mia voce a un testo scritto su un tema, con musica e immagini che lo accompagnano. Posso anche darti un consiglio.",
-           "Hacés contenidos que ayudan a conocer a Dios: evangelización, formación, discos de música cristiana. Puedo componer o producir música hecha a medida para tu proyecto, escribir una banda sonora, o poner mi voz en un texto escrito sobre un tema, con música e imágenes que lo acompañen. También puedo darte un consejo."),
+    ch_x=P("I compose, produce and record music for people who evangelize, teach the faith or release Christian records. Songs written to order, soundtracks, narration and video.",
+           "Compongo, produco e registro musica per chi evangelizza, forma o pubblica dischi cristiani. Canzoni su misura, colonne sonore, voce narrante e video.",
+           "Compongo, produzco y grabo música para quienes evangelizan, forman o publican discos cristianos. Canciones a medida, bandas sonoras, voz narrante y video."),
+    imp_t=P("The work done in Naples", "Il lavoro fatto a Napoli", "El trabajo hecho en Nápoles"),
+    imp_big=P("4.2 million", "4,2 milioni", "4,2 millones"),
+    imp_cap=P("YouTube views of the Cantàmmo a Gesù! videos",
+              "visualizzazioni su YouTube dei video di Cantàmmo a Gesù!",
+              "reproducciones en YouTube de los videos de Cantàmmo a Gesù!"),
+    imp_note=P("Main video of each release, as of 21 December 2026.", "Video principale di ogni uscita, dato al 21 dicembre 2026.", "Video principal de cada lanzamiento, dato al 21 de diciembre de 2026."),
+    imp_top=P("Most watched", "I più visti", "Los más vistos"),
+    f1=P("48 releases since 2018: songs, EPs, albums and two musicals.",
+         "48 uscite dal 2018 a oggi: canzoni, EP, album e due musical.",
+         "48 lanzamientos desde 2018: canciones, EPs, álbumes y dos musicales."),
+    f2=P("Rallégrati and M' Shalem, the two musicals I composed, are still being staged. In 2026 Rallégrati toured the whole diocese of Naples and was also performed in Poggioreale prison.",
+         "Rallégrati e M' Shalem, i due musical che ho composto, sono ancora in scena. Nel 2026 Rallégrati ha girato tutta la diocesi di Napoli ed è stato rappresentato anche nel carcere di Poggioreale.",
+         "Rallégrati y M' Shalem, los dos musicales que compuse, siguen en escena. En 2026 Rallégrati recorrió toda la diócesis de Nápoles y también se representó en la cárcel de Poggioreale."),
+    f3=P("M' Shalem is among the most widely sung Christian songs in Italy. Evangelical communities have taken it up, with unofficial translations into Portuguese, Polish and Croatian.",
+         "M' Shalem è tra i canti cristiani più diffusi in Italia. L'hanno fatto proprio anche comunità evangeliche, con traduzioni non ufficiali in portoghese, polacco e croato.",
+         "M' Shalem es uno de los cantos cristianos más difundidos de Italia. También lo adoptaron comunidades evangélicas, con traducciones no oficiales al portugués, polaco y croata."),
+    f4=P("I read the Bible for Don Michele Madonna's YouTube channel, and made videos and soundtracks for the Servizio Nuove Forme di Evangelizzazione of the Archdiocese of Naples.",
+         "Ho letto la Bibbia per il canale YouTube di Don Michele Madonna e ho realizzato video e colonne sonore per il Servizio Nuove Forme di Evangelizzazione dell'Arcidiocesi di Napoli.",
+         "Leí la Biblia para el canal de YouTube de Don Michele Madonna e hice videos y bandas sonoras para el Servizio Nuove Forme di Evangelizzazione de la Arquidiócesis de Nápoles."),
+    of_t=P("What I can do for your project", "Cosa posso fare per il tuo progetto", "Qué puedo hacer por tu proyecto"),
+    of1_t=P("Music made to order", "Musica su misura", "Música a medida"),
+    of1_x=P("Original songs, written and produced for your project or your record.", "Canzoni originali, scritte e prodotte per il tuo progetto o il tuo disco.", "Canciones originales, escritas y producidas para tu proyecto o tu disco."),
+    of2_t=P("Soundtracks and video", "Colonne sonore e video", "Bandas sonoras y video"),
+    of2_x=P("Music for videos, films and evangelization initiatives.", "Musica per video, film e iniziative di evangelizzazione.", "Música para videos, películas e iniciativas de evangelización."),
+    of3_t=P("Narration", "Voce narrante", "Voz narrante"),
+    of3_x=P("A text written on your theme, read aloud with music and images.", "Un testo scritto sul tuo tema, letto con musica e immagini.", "Un texto escrito sobre tu tema, leído con música e imágenes."),
+    of4_t=P("Advice", "Consulenza", "Consultoría"),
+    of4_x=P("An opinion on the music and production of your project.", "Un parere sulla musica e sulla produzione del tuo progetto.", "Una opinión sobre la música y la producción de tu proyecto."),
+    ch_site=P("Cantàmmo a Gesù! website", "Sito di Cantàmmo a Gesù!", "Sitio de Cantàmmo a Gesù!"),
     w1_t=P("Cantàmmo a Gesù!", "Cantàmmo a Gesù!", "Cantàmmo a Gesù!"),
     w1_x=P("A Catholic music collective from Naples, which I co-founded. Songs, videos, two musicals and a catalogue of records.",
            "Collettivo di musica cattolica di Napoli, che ho co-fondato. Canzoni, video, due musical e un catalogo di dischi.",
@@ -90,10 +119,17 @@ S = dict(
     ch_cta=P("Tell me about your project", "Parlami del tuo progetto", "Contame tu proyecto"),
 
     bd_t=P("Iossa Live Band", "Iossa Live Band", "Iossa Live Band"),
-    bd_x=P("Music for your wedding: the liturgical celebration in church and the reception afterwards. Also concerts in churches. In Italy, requests go through Son Music Live; in Argentina, you deal with me directly.",
-           "Musica per il tuo matrimonio: la celebrazione del rito in chiesa e il ricevimento. Anche concerti in chiesa. In Italia le richieste passano da Son Music Live; in Argentina rispondo io.",
-           "Música para tu boda: la celebración del rito en la iglesia y la fiesta posterior. También conciertos en iglesias. En Italia las consultas pasan por Son Music Live; en Argentina respondo yo."),
+    bd_x=P("Live music for your wedding: the ceremony in church and the reception. I also play concerts in churches, and I can help you choose the songs for the celebration.",
+           "Musica dal vivo per il tuo matrimonio: la celebrazione in chiesa e il ricevimento. Suono anche in concerti nelle chiese e posso aiutarti a scegliere i canti per la celebrazione.",
+           "Música en vivo para tu boda: la ceremonia en la iglesia y la fiesta. También toco en conciertos en iglesias y puedo ayudarte a elegir los cantos de la celebración."),
+    bd_ar_t=P("In Argentina", "In Argentina", "En Argentina"),
+    bd_ar_x=P("I answer you directly. Tell me the date and the place.", "Rispondo io direttamente. Dimmi la data e il luogo.", "Te respondo yo directamente. Contame la fecha y el lugar."),
+    bd_it_t=P("In Italy", "In Italia", "En Italia"),
+    bd_it_x=P("I play for short, set periods, mostly at weddings. Requests go through Son Music Live.", "Suono per periodi brevi e definiti, soprattutto ai matrimoni. Le richieste passano da Son Music Live.", "Toco en períodos cortos y definidos, sobre todo en bodas. Las consultas pasan por Son Music Live."),
+    bd_live=P("Hear me live", "Ascoltami dal vivo", "Escuchame en vivo"),
+    bd_live_x=P("Una porta di speranza, my concert album recorded live.", "Una porta di speranza, il mio album registrato dal vivo.", "Una porta di speranza, mi álbum grabado en vivo."),
     bd_a=P("Una porta di speranza", "Una porta di speranza", "Una porta di speranza"),
+    bd_go=P("Go to Son Music Live", "Vai a Son Music Live", "Ir a Son Music Live"),
 
     bio_t=P("Biography", "Biografia", "Biografía"),
     chapters=[
@@ -195,29 +231,65 @@ def services(L, pic, simg, V):
     )
 
 
+RANK = [  # titolo, cover, id YouTube, visualizzazioni del video principale (dati del 21 dicembre 2026)
+    ("Figlio di Re", "figlio-di-re", "_mFWwdc7bC4", 2232034),
+    ("M' Shalem", "mshalem", "hqAg9V_n3LI", 411768),
+    ("Toccami", "toccami", "2T6rzF4-kXU", 206346),
+    ("'A Fede 'e Maria", "a-fede", "RhGhSU8ac0Y", 169526),
+    ("Vieni dal Libano", "libano", "YX32fzKjOvI", 156526),
+    ("Tu Sei L'Eternità", "eternita", "X81kdOSDVfQ", 145495),
+]
+
+
+def _views(n):
+    if n >= 1_000_000:
+        v = f"{n/1e6:.1f}"
+        return P(v + "M", v.replace(".", ",") + " mln", v.replace(".", ",") + " M")
+    k = round(n / 1000)
+    return P(f"{k}K", f"{k} mila", f"{k} mil")
+
+
 def christian(L, simg, V):
-    def card(t, x, b):
-        return f'<div class="work"><h3>{tr(S[t])}</h3><p>{tr(S[x])}</p><div class="btns">{b}</div></div>'
-    cards = (
-        card("w1_t", "w1_x", f'<a class="btn ghost" href="{L["cantammo_site"]}" target="_blank" rel="noopener">{tr(S["visit"])} ↗</a>')
-        + card("w2_t", "w2_x", f'<a class="btn ghost" href="{L["cantammo_site"]}" target="_blank" rel="noopener">{tr(S["visit"])} ↗</a>')
-        + card("w3_t", "w3_x", f'<a class="btn ghost" href="https://www.youtube.com/playlist?list={V["bibbia_list"]}" target="_blank" rel="noopener">{tr(S["listen"])} ↗</a>')
-    )
+    top = RANK[0][3]
+    rows = ""
+    for t, c, yid, n in RANK:
+        w = max(2.5, n / top * 100)
+        rows += (f'<li><img src="/images/cg/{c}.webp" width="200" height="200" alt="" loading="lazy" decoding="async">'
+                 f'<div><a href="https://www.youtube.com/watch?v={yid}" target="_blank" rel="noopener">{esc(t)}</a>'
+                 f'<span class="bar"><i style="width:{w:.1f}%"></i></span></div><b>{tr(_views(n))}</b></li>')
+    facts = "".join(f"<li>{tr(S[k])}</li>" for k in ("f1", "f2", "f3"))
+    f4 = (f'<li>{tr(S["f4"])} <a class="more" href="https://www.youtube.com/playlist?list={V["bibbia_list"]}" '
+          f'target="_blank" rel="noopener">{tr(S["listen"])} ↗</a></li>')
+    offers = "".join(f'<li><h4>{tr(S[f"of{i}_t"])}</h4><p>{tr(S[f"of{i}_x"])}</p></li>' for i in (1, 2, 3, 4))
     return (
         '<section id="christian-content" class="sec bl ch">'
-        + blend(simg("cantammo-group.webp", 1600, 1219, "", ""), "bl-r")
+        + blend(simg("musicals-d.webp", 1800, 1012, "", ""), "bl-r")
         + f'<div class="wrap"><h2>{tr(S["ch_t"])}</h2><p class="lead2">{tr(S["ch_x"])}</p>'
-        f'<div class="works">{cards}</div><div class="btns">{ask("christian", "ch_cta")}</div></div></section>'
+        f'<div class="imp"><h3>{tr(S["imp_t"])}</h3>'
+        f'<div class="imp-grid"><div class="imp-l"><p class="big">{tr(S["imp_big"])}</p>'
+        f'<p class="cap">{tr(S["imp_cap"])}</p><p class="note">{tr(S["imp_note"])}</p></div>'
+        f'<div class="imp-r"><h4>{tr(S["imp_top"])}</h4><ol class="rank">{rows}</ol></div></div>'
+        f'<ul class="facts">{facts}{f4}</ul>'
+        f'<div class="btns"><a class="btn ghost" href="{L["cantammo_site"]}" target="_blank" rel="noopener">{tr(S["ch_site"])} ↗</a></div></div>'
+        f'<div class="offer"><h3>{tr(S["of_t"])}</h3><ul class="offers">{offers}</ul>'
+        f'<div class="btns">{ask("christian", "ch_cta")}</div></div></div></section>'
     )
 
 
-def band(L, pic):
+def band(L, pic, simg):
     return (
         '<section id="live-band" class="sec bl bd">'
         + blend(pic("band"), "bl-r")
         + f'<div class="wrap"><h2>{tr(S["bd_t"])}</h2><p class="lead2">{tr(S["bd_x"])}</p>'
-        f'<div class="btns">{ask("band")}<a class="btn ghost" href="/UnaPortaDiSperanza/">{tr(S["bd_a"])}</a>'
-        f'<a class="btn ghost" href="{L["sonmusic"]}" target="_blank" rel="noopener">Son Music Live ↗</a></div></div></section>'
+        f'<div class="modes">'
+        f'<div class="mode"><h3>{tr(S["bd_ar_t"])}</h3><p>{tr(S["bd_ar_x"])}</p><div class="btns">{ask("band")}</div></div>'
+        f'<div class="mode"><a class="mode-logo sm" href="{L["sonmusic"]}" target="_blank" rel="noopener" aria-label="Son Music Live">'
+        f'{simg("porta/son-music-live.webp", 386, 209, "son-logo", "Son Music Live")}</a>'
+        f'<h3>{tr(S["bd_it_t"])}</h3><p>{tr(S["bd_it_x"])}</p>'
+        f'<div class="btns"><a class="btn" href="{L["sonmusic"]}" target="_blank" rel="noopener">{tr(S["bd_go"])} ↗</a></div></div></div>'
+        f'<a class="live" href="/UnaPortaDiSperanza/">{simg("porta/porta-cover.webp", 480, 480, "", "Una porta di speranza")}'
+        f'<span><b>{tr(S["bd_live"])}</b>{tr(S["bd_live_x"])}</span><i aria-hidden="true">→</i></a>'
+        '</div></section>'
     )
 
 
