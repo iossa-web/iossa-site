@@ -43,14 +43,10 @@ S = dict(
     m1_x=P("Madre del Canto Nuovo, Casa de Música Tandil, in the province of Buenos Aires. Recording sessions and lessons in person. Book your session!",
            "Madre del Canto Nuovo, Casa de Música Tandil, nella provincia di Buenos Aires. Registrazioni e lezioni in presenza. Prenota la tua session!",
            "Madre del Canto Nuovo, Casa de Música Tandil, en la provincia de Buenos Aires. Grabaciones y clases presenciales. ¡Reservá tu sesión!"),
-    m2_t=P("Online", "Online", "En línea"),
-    m2_x=P("Lessons and consulting by video call, from any country: singing, songwriting, the music business. I can also coach you while you record your vocals. [Read what my clients wrote](#reviews)",
-           "Lezioni e consulenza in videochiamata, da qualsiasi paese: canto, composizione, music business. Posso seguirti anche mentre registri la voce. [Leggi cosa hanno scritto i miei clienti](#reviews)",
-           "Clases y consultoría por videollamada, desde cualquier país: canto, composición, negocio de la música. También puedo acompañarte mientras grabás la voz. [Leé lo que escribieron mis clientes](#reviews)"),
-    m3_t=P("Hybrid", "Ibrido", "Híbrido"),
-    m3_x=P("You record the tracks in a partner studio near you, and I work remotely on the recorded material.",
-           "Registri le tracce in uno studio partner vicino a te e io lavoro a distanza sul materiale registrato.",
-           "Grabás las pistas en un estudio asociado cerca tuyo y yo trabajo a distancia sobre el material grabado."),
+    m2_t=P("Remote", "A distanza", "A distancia"),
+    m2_x=P("Lessons and consulting by video call, from any country: singing, songwriting, the music business. I can also coach you while you record your vocals. Or you record the tracks in a partner studio near you, and I work remotely on the recorded material.",
+           "Lezioni e consulenza in videochiamata, da qualsiasi paese: canto, composizione, music business. Posso seguirti anche mentre registri la voce. Oppure registri le tracce in uno studio partner vicino a te e io lavoro a distanza sul materiale registrato.",
+           "Clases y consultoría por videollamada, desde cualquier país: canto, composición, negocio de la música. También puedo acompañarte mientras grabás la voz. O grabás las pistas en un estudio asociado cerca tuyo y yo trabajo a distancia sobre el material grabado."),
     ask=P("Request", "Richiedi", "Solicitar"),
     book=P("Book", "Prenota", "Reservar"),
     site=P("Studio website", "Sito dello studio", "Sitio del estudio"),
@@ -178,7 +174,6 @@ def services(L, pic, simg, V):
             ("m1_t", "m1_x", f'<a class="btn" href="{L["mcn_book"]}" target="_blank" rel="noopener">{tr(S["book"])} ↗</a>'
                               f'<a class="btn ghost" href="{L["mcn_site"]}" target="_blank" rel="noopener">{tr(S["site"])} ↗</a>'),
             ("m2_t", "m2_x", ask("online")),
-            ("m3_t", "m3_x", ask("hybrid")),
         )
     )
     items = "".join(f"<li>{tr(i)}</li>" for i in S["list_items"])

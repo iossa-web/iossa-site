@@ -407,3 +407,16 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 
 .sv-head{display:block}
 .mode .mcn-logo{display:block;width:min(150px,55%);height:auto;margin:0 0 16px}
+
+/* servizi: due card, elenco senza pillole */
+.modes{grid-template-columns:1fr}
+@media (min-width:860px){.modes{grid-template-columns:repeat(2,1fr)}}
+.svl h3{margin:0 0 14px}
+.chips{display:grid;grid-template-columns:1fr;gap:0 40px;margin:0 0 22px}
+@media (min-width:860px){.chips{grid-template-columns:1fr 1fr}}
+.chips li{position:relative;padding:12px 0 12px 22px;border:0;border-radius:0;border-bottom:1px solid #ffffff1f;font-size:1rem;line-height:1.4}
+.chips li::before{content:"";position:absolute;left:0;top:1.28em;width:9px;height:1px;background:#c9a15a}
+.chips li::before{top:50%;background:#c9a15a}
+.mode{display:flex;flex-direction:column}
+.mode .btns{margin-top:auto}
+.mode p{margin-bottom:18px}
