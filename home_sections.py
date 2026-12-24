@@ -185,9 +185,6 @@ def services(L, pic, simg, V):
         f'<div class="svl"><h3>{tr(S["list_t"])}</h3><ul class="chips">{items}</ul>'
         f'<div class="btns">{ask("songwriting")}</div></div>'
         + reviews(L) +
-        f'<div class="songs"><h3>{tr(S["songs"])}</h3>'
-        f'<iframe class="spotify" src="https://open.spotify.com/embed/playlist/{L["spotify"]}?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" loading="lazy" title="Spotify" '
-        f'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>'
         '</div></section>'
     )
 

@@ -420,3 +420,19 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 .mode{display:flex;flex-direction:column}
 .mode .btns{margin-top:auto}
 .mode p{margin-bottom:18px}
+/* servizi: palette dalla foto dello studio (blu notte, legno, crema) */
+#services{--sv-ink:#efe3d0;--sv-mut:#cdbca4;--sv-wood:#d9985a;--sv-line:#b0702e55;
+  background:linear-gradient(180deg,#0b0c13 0,#141621 22%,#171925 60%,#241710 100%);color:var(--sv-ink)}
+#services h2,#services h3{color:#f6ead7}
+#services .svl h3,#services .revs-wrap>h3{color:var(--sv-wood)}
+#services .lead2,#services p{color:var(--sv-ink)}
+#services .bl-img img{filter:brightness(.95) saturate(1.1)}
+#services .mode{background:linear-gradient(160deg,#181b2acc,#1c1713cc);border:1px solid var(--sv-line);box-shadow:0 10px 30px #00000040}
+#services .mode h3{color:var(--sv-wood)}
+#services .chips li{border-bottom-color:#b0702e40;color:var(--sv-ink)}
+#services .chips li::before{background:#d9985a}
+#services .btn:not(.ghost){background:#f0dcbc;color:#1a110a}
+#services .btn.ghost{border-color:#d9985a;color:#f0dcbc}
+#services a:not(.btn){color:var(--sv-wood)}
+#services .rv-prev,#services .rv-next{border-color:#d9985a;color:#f0dcbc}
+.mode .mcn-logo{margin-bottom:24px}
