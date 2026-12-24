@@ -145,12 +145,14 @@ def reviews(L):
             return tr(P("1 project completed with me", "1 lavoro completato con me", "1 trabajo completado conmigo"))
         return tr(P(f"{n} projects completed with me", f"{n} lavori completati con me", f"{n} trabajos completados conmigo"))
 
+    MORE = ('<button type="button" class="rmore">' + tr(P("Read more", "Leggi tutto", "Leer más")) + '</button>'
+            '<button type="button" class="rless">' + tr(P("Show less", "Chiudi", "Cerrar")) + '</button>')
     cards = ""
     for o in order:
         n, lg, t = D[o["id"] - 1]
         txt = dict(TR[o["id"]]); txt[lg] = t
         q = "".join(f'<span class="l" lang="{x}">{esc(txt[x])}</span>' for x in LG)
-        cards += (f'<figure class="rev"><blockquote>{q}</blockquote>'
+        cards += (f'<figure class="rev"><blockquote>{q}</blockquote>{MORE}'
                   f'<figcaption>{esc(n)}<span class="rn">{done(o["n"])}</span><span>SoundBetter</span></figcaption></figure>')
     return (
         f'<div class="revs-wrap" id="reviews"><h3>{tr(S["rv_t"])}</h3>'

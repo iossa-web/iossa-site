@@ -158,6 +158,10 @@
   /* recensioni */
   (function () {
     var r = d.querySelector('[data-revs]'); if (!r) return;
+    function chk(){ r.querySelectorAll('.rev:not(.open)').forEach(function(c){ var b=c.querySelector('blockquote'); c.classList.toggle('cl', b.scrollHeight > b.clientHeight + 2); }); }
+    r.addEventListener('click', function(e){ var t=e.target.closest('.rmore,.rless'); if(!t) return; var c=t.closest('.rev'); c.classList.toggle('open'); if(!c.classList.contains('open')) chk(); });
+    chk(); window.addEventListener('resize', chk); if (document.fonts && document.fonts.ready) document.fonts.ready.then(chk);
+    new MutationObserver(chk).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
     function step(dir) { var c = r.firstElementChild; r.scrollBy({ left: dir * Math.max(c.getBoundingClientRect().width + 14, r.clientWidth * 0.85), behavior: 'smooth' }); }
     var p = d.querySelector('.rv-prev'), n = d.querySelector('.rv-next');
     if (p) p.addEventListener('click', function () { step(-1); });

@@ -396,3 +396,11 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 .rv-prev,.rv-next{width:46px;height:46px;padding:0;border-radius:50%;display:inline-grid;place-items:center;font-size:1.1rem;line-height:1}
 @media (prefers-reduced-motion:reduce){.rev{transition:none}}
 .rev figcaption .rn,.rev figcaption .rn .l{color:#5a4636;font-weight:400}
+
+.revs{align-items:flex-start}
+.rev blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;line-clamp:9;overflow:hidden}
+.rev.open blockquote{-webkit-line-clamp:unset;line-clamp:unset;display:block}
+.rev .rmore,.rev .rless{display:none;align-self:flex-start;background:none;border:0;padding:6px 0 0;margin:0;cursor:pointer;font:italic 400 .98rem/1.3 var(--f-mcn);color:#8a5a1f;text-decoration:underline;text-underline-offset:3px}
+.rev.cl:not(.open) .rmore{display:inline-block}
+.rev.cl.open .rless{display:inline-block}
+.rev.open:hover{transform:none}
