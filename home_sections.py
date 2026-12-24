@@ -44,9 +44,9 @@ S = dict(
            "Madre del Canto Nuovo, Casa de Música Tandil, nella provincia di Buenos Aires. Registrazioni e lezioni in presenza. Prenota la tua session!",
            "Madre del Canto Nuovo, Casa de Música Tandil, en la provincia de Buenos Aires. Grabaciones y clases presenciales. ¡Reservá tu sesión!"),
     m2_t=P("Online", "Online", "En línea"),
-    m2_x=P("Lessons and consulting by video call, from any country: singing, songwriting, the music business. I can also coach you while you record your vocals.",
-           "Lezioni e consulenza in videochiamata, da qualsiasi paese: canto, composizione, music business. Posso seguirti anche mentre registri la voce.",
-           "Clases y consultoría por videollamada, desde cualquier país: canto, composición, negocio de la música. También puedo acompañarte mientras grabás la voz."),
+    m2_x=P("Lessons and consulting by video call, from any country: singing, songwriting, the music business. I can also coach you while you record your vocals. [Read what my clients wrote](#reviews)",
+           "Lezioni e consulenza in videochiamata, da qualsiasi paese: canto, composizione, music business. Posso seguirti anche mentre registri la voce. [Leggi cosa hanno scritto i miei clienti](#reviews)",
+           "Clases y consultoría por videollamada, desde cualquier país: canto, composición, negocio de la música. También puedo acompañarte mientras grabás la voz. [Leé lo que escribieron mis clientes](#reviews)"),
     m3_t=P("Hybrid", "Ibrido", "Híbrido"),
     m3_x=P("You record the tracks in a partner studio near you, and I work remotely on the recorded material.",
            "Registri le tracce in uno studio partner vicino a te e io lavoro a distanza sul materiale registrato.",
@@ -140,7 +140,7 @@ def reviews(L):
         for n, lg, t in REVIEWS
     )
     return (
-        f'<div class="revs-wrap"><h3>{tr(S["rv_t"])}</h3>'
+        f'<div class="revs-wrap" id="reviews"><h3>{tr(S["rv_t"])}</h3>'
         f'<div class="revs" data-revs>{cards}</div>'
         f'<div class="btns"><button type="button" class="btn ghost rv-prev" aria-label="←">←</button>'
         f'<button type="button" class="btn ghost rv-next" aria-label="→">→</button>'
