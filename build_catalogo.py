@@ -75,7 +75,8 @@ const tag=v=>TAGS[v]?TAGS[v][li()]:v;
 const $=id=>document.getElementById(id);
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-let lang="it",data=[],limit=60;
+let lang="it",data=[],limit=60,first=new Map();
+const key=x=>norm(x.b)+"|"+x.p;
 const li=()=>["it","es","en"].indexOf(lang);
 const roles=x=>x.r.map(r=>ROLES[r]?ROLES[r][li()]:r).join(", ");
 const uniq=a=>[...new Set(a)];
@@ -85,7 +86,7 @@ function setup(){
  $("reset").textContent=t.reset;$("more").textContent=t.more;
  document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
  fill("c",t.c,Object.entries(t.cat));
- fill("y",t.y,uniq(data.map(x=>x.d.slice(0,4)).filter(Boolean)).sort().reverse().map(v=>[v,v]));
+ fill("y",t.y,uniq([...first.values()].map(d=>d.slice(0,4)).filter(Boolean)).sort().reverse().map(v=>[v,v]));
  fill("p",t.p,uniq(data.map(x=>x.p)).sort((a,b)=>a.localeCompare(b)).map(v=>[v,v]));
  fill("g",t.g,uniq(data.flatMap(tags)).sort().map(v=>[v,tag(v)]));
  $("g").hidden=!data.some(x=>x.g);
@@ -94,18 +95,18 @@ function setup(){
 function render(){
  const t=UI[lang],words=norm($("q").value).split(/\s+/).filter(Boolean),f={c:$("c").value,y:$("y").value,p:$("p").value,g:$("g").value};
  const hit=data.filter(x=>{
-  if(f.c&&x.c!==f.c||f.y&&!x.d.startsWith(f.y)||f.p&&x.p!==f.p||f.g&&!tags(x).includes(f.g))return false;
+  if(f.c&&x.c!==f.c||f.y&&!first.get(key(x)).startsWith(f.y)||f.p&&x.p!==f.p||f.g&&!tags(x).includes(f.g))return false;
   const s=norm([x.t,x.p,x.w.join(" "),roles(x),t.cat[x.c],tags(x).map(tag).join(" "),x.d].join(" "));
   return words.every(w=>s.includes(w))});
  const groups=new Map();
- hit.forEach(x=>{const k=norm(x.b)+"|"+x.p;(groups.get(k)||groups.set(k,[]).get(k)).push(x)});
- const list=[...groups.values()].map(v=>(v.sort((a,b)=>(a.d||"9").localeCompare(b.d||"9")),{v,title:v[0].b,date:v[v.length-1].d}));
+ hit.forEach(x=>{const k=key(x);(groups.get(k)||groups.set(k,[]).get(k)).push(x)});
+ const list=[...groups.values()].map(v=>(v.sort((a,b)=>(a.d||"9").localeCompare(b.d||"9")),{v,title:v[0].b,date:first.get(key(v[0]))}));
  list.sort($("o").value==="az"?(a,b)=>a.title.localeCompare(b.title):(a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));
  $("n").textContent=t.n(list.length,hit.length);
  $("more").hidden=list.length<=limit;
  $("list").replaceChildren(...list.slice(0,limit).map(g=>{
-  const d=el("details"),s=el("summary"),years=uniq(g.v.map(x=>x.d.slice(0,4)).filter(Boolean));
-  s.append(el("b",g.title),el("span",years.length>1?years[0]+"–"+years[years.length-1]:years[0]||"","y"),el("span",g.v[0].p+" · "+uniq(g.v.map(x=>t.cat[x.c])).join(", ")+(g.v.length>1?" · "+g.v.length+"×":""),"s"));
+  const d=el("details"),s=el("summary"),year=g.date.slice(0,4);
+  s.append(el("b",g.title),el("span",year,"y"),el("span",g.v[0].p+" · "+uniq(g.v.map(x=>t.cat[x.c])).join(", ")+(g.v.length>1?" · "+g.v.length+"×":""),"s"));
   d.append(s);
   g.v.forEach(x=>{const b=el("div",null,"ver"),dl=el("dl");b.append(el("b",x.t));
    [[t.date,x.d.split("-").reverse().join("/")],[t.prj,x.p],[t.with,x.w.join(", ")],[t.roles,roles(x)],[t.gen,tags(x).map(tag).join(", ")]].forEach(([k,v])=>{if(v)dl.append(el("dt",k),el("dd",v))});
@@ -120,7 +121,7 @@ $("reset").onclick=()=>{["q","c","y","p","g"].forEach(k=>$(k).value="");change()
 $("more").onclick=()=>{limit+=100;render()};
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lang=b.dataset.l;setup();render()});
 fetch("/catalogo/data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
- data=j;const h=new URLSearchParams(location.hash.slice(1)),n=(navigator.language||"en").slice(0,2);
+ data=j;j.forEach(x=>{const k=key(x),d=first.get(k);if(d===undefined||x.d&&(!d||x.d<d))first.set(k,x.d)});const h=new URLSearchParams(location.hash.slice(1)),n=(navigator.language||"en").slice(0,2);
  lang=UI[h.get("l")]?h.get("l"):UI[n]?n:"en";setup();
  ["q","c","y","p","g","o"].forEach(k=>{if(h.get(k))$(k).value=h.get(k)});render()
 }).catch(()=>{$("list").textContent=UI[lang].err});
