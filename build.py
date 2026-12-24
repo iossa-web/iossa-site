@@ -363,7 +363,7 @@ def contact_btn(kind, label, url):
 DSLIDES = [
     dict(k="dean", href="/JesusTheGreatIAM/",
          lab=dict(en="with Dean Mark Hilario Enoza", it="con Dean Mark Hilario Enoza", es="con Dean Mark Hilario Enoza"),
-         title="PROPHETIC ART\nAND TESTIMONY",
+         title=dict(en="PROPHETIC ART\nAND TESTIMONY", it="ARTE PROFETICA\nE TESTIMONIANZA", es="ARTE PROFÉTICO\nY TESTIMONIO"),
          txt=dict(en="Rock-Gospel infused Christian Music listening experience powered by original paintings", it="Esperienza d'ascolto di musica cristiana intrisa di Rock-Gospel, alimentata da dipinti originali", es="Experiencia de escucha de música cristiana con influencias de Rock-Gospel, impulsada por pinturas originales"),
          sub='<a href="/JesusTheGreatIAM/">Jesus The Great I AM</a> · <a href="/TrinityTrilogy/">Trinity Trilogy</a>'),
     dict(k="jon", href="/MusicaCatolicaArgentina/", lab=dict(en="For Evangelization", it="Per l'Evangelizzazione", es="Para la Evangelización"),
@@ -398,7 +398,7 @@ def disc_slide(s):
               '<source src="/assets/video/porta-loop.webm" type="video/webm"><source src="/assets/video/porta-loop.mp4" type="video/mp4"></video>')
     elif s.get("img"):
         bg = f'<div class="ds-img" style="background-image:url({s["img"]})" aria-hidden="true"></div>'
-    title_html = tr(s["title"], "span") if isinstance(s["title"], dict) else html.escape(s["title"]).replace(chr(10), "<br>")
+    title_html = tr({k: html.escape(v).replace(chr(10), "<br>") for k, v in s["title"].items()}, "span") if isinstance(s["title"], dict) else html.escape(s["title"]).replace(chr(10), "<br>")
     txt = (f'<div class="ds-txt"><span class="ds-lab">{tr(s["lab"])}</span><strong class="ds-title">{title_html}</strong>'
            f'<span class="ds-p">{tr(s["txt"])}</span>'
            + (f'<span class="ds-sub">{s["sub"]}</span>' if s.get("sub") else "")
