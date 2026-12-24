@@ -395,3 +395,4 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 .rev figcaption>span:last-child{font:600 .62rem var(--f-head);letter-spacing:.16em;color:#8a7358}
 .rv-prev,.rv-next{width:46px;height:46px;padding:0;border-radius:50%;display:inline-grid;place-items:center;font-size:1.1rem;line-height:1}
 @media (prefers-reduced-motion:reduce){.rev{transition:none}}
+.rev figcaption .rn,.rev figcaption .rn .l{color:#5a4636;font-weight:400}

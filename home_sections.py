@@ -135,20 +135,23 @@ SVC = [
 
 def reviews(L):
     import json, pathlib
+    from reviews_tr import TR
     here = pathlib.Path(__file__).parent
     D = json.load(open(here / "reviews.json", encoding="utf-8"))
     order = json.load(open(here / "reviews_order.json", encoding="utf-8"))
 
-    def times(n):
+    def done(n):
         if n == 1:
-            return tr(P("Worked with me once", "Ha lavorato con me una volta", "Trabajó conmigo una vez"))
-        return tr(P(f"Worked with me {n} times", f"Ha lavorato con me {n} volte", f"Trabajó conmigo {n} veces"))
+            return tr(P("1 project completed with me", "1 lavoro completato con me", "1 trabajo completado conmigo"))
+        return tr(P(f"{n} projects completed with me", f"{n} lavori completati con me", f"{n} trabajos completados conmigo"))
 
     cards = ""
     for o in order:
         n, lg, t = D[o["id"] - 1]
-        cards += (f'<figure class="rev"><blockquote lang="{lg}">{esc(t)}</blockquote>'
-                  f'<figcaption>{esc(n)}<span class="rn">{times(o["n"])}</span><span>SoundBetter</span></figcaption></figure>')
+        txt = dict(TR[o["id"]]); txt[lg] = t
+        q = "".join(f'<span class="l" lang="{x}">{esc(txt[x])}</span>' for x in LG)
+        cards += (f'<figure class="rev"><blockquote>{q}</blockquote>'
+                  f'<figcaption>{esc(n)}<span class="rn">{done(o["n"])}</span><span>SoundBetter</span></figcaption></figure>')
     return (
         f'<div class="revs-wrap" id="reviews"><h3>{tr(S["rv_t"])}</h3>'
         f'<div class="revs" data-revs>{cards}</div>'
