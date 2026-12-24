@@ -173,7 +173,7 @@ def blend(pic_html, cls=""):
 def services(L, pic, simg, V):
     logo = simg("mcn-logo.webp", 1000, 1265, "mcn-logo", "Madre del Canto Nuovo, Casa de Música Tandil")
     modes = "".join(
-        f'<div class="mode"><h3>{tr(S[t])}</h3><p>{tr(S[x])}</p><div class="btns">{b}</div></div>'
+        f'<div class="mode">{logo if t == "m1_t" else ""}<h3>{tr(S[t])}</h3><p>{tr(S[x])}</p><div class="btns">{b}</div></div>'
         for t, x, b in (
             ("m1_t", "m1_x", f'<a class="btn" href="{L["mcn_book"]}" target="_blank" rel="noopener">{tr(S["book"])} ↗</a>'
                               f'<a class="btn ghost" href="{L["mcn_site"]}" target="_blank" rel="noopener">{tr(S["site"])} ↗</a>'),
@@ -185,7 +185,7 @@ def services(L, pic, simg, V):
     return (
         '<section id="services" class="sec bl sv">'
         + blend(simg("mcn-studio.webp", 1600, 900, "", ""))
-        + f'<div class="wrap"><div class="sv-head">{logo}<div><h2>{tr(S["sv_t"])}</h2><p class="lead2">{tr(S["sv_x"])}</p></div></div>'
+        + f'<div class="wrap"><div class="sv-head"><h2>{tr(S["sv_t"])}</h2><p class="lead2">{tr(S["sv_x"])}</p></div>'
         f'<div class="modes">{modes}</div>'
         f'<div class="svl"><h3>{tr(S["list_t"])}</h3><ul class="chips">{items}</ul>'
         f'<div class="btns">{ask("songwriting")}</div></div>'

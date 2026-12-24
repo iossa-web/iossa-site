@@ -404,3 +404,6 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 .rev.cl:not(.open) .rmore{display:inline-block}
 .rev.cl.open .rless{display:inline-block}
 .rev.open:hover{transform:none}
+
+.sv-head{display:block}
+.mode .mcn-logo{display:block;width:min(150px,55%);height:auto;margin:0 0 16px}
