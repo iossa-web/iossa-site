@@ -69,12 +69,15 @@
 .po .dt{border-top:1px solid #e0b98f33}.po .dt summary{color:var(--cream)}.po .cr dt{color:#cdb8a4}
 /* store */
 .po-st{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
-.po-st a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);border:1px solid var(--gold);border-radius:99px;padding:9px 16px 9px 11px;font:800 .7rem var(--f-head);letter-spacing:.1em;text-transform:uppercase;transition:background .2s,color .2s}
+.po-st a{display:grid;place-items:center;width:48px;height:48px;text-decoration:none;color:var(--cream);border:1px solid var(--gold);border-radius:50%;transition:background .2s,color .2s}
 .po-st a:hover,.po-st a:focus-visible{background:var(--gold);color:#1b0f0c}
-.po-st svg{width:22px;height:22px;fill:currentColor;flex:0 0 auto}
-.po-st span{white-space:nowrap}
+.po-st svg{width:24px;height:24px;fill:currentColor;flex:0 0 auto}
+
 /* capitolo 2: centro brochure */
 .po-head2{grid-template-columns:1fr}
 .po-bro{aspect-ratio:auto;max-width:300px;object-fit:contain;box-shadow:none;border-radius:0}
 @media(min-width:860px){.po-head2{grid-template-columns:300px 1fr}}
 .po-head2 .ar-yt{max-width:560px}
+
+.ar-lg,.po .yv{color:#fff}
+@media(max-width:859px){.po-bro{margin:0 auto}.po-head2{justify-items:center}.po-head2>div{justify-self:stretch}}

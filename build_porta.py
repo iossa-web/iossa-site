@@ -28,7 +28,7 @@ T = dict(
     c2_lab=P("For the wedding", "Per il matrimonio", "Para el matrimonio"),
     c2_t=P("Ti farò mia sposa", "Ti farò mia sposa", "Ti farò mia sposa"),
     c2_x=P("An album on the sacrament of marriage, with songs recommended for each moment of the celebration according to the Catholic rite, inspired by the Scripture readings suggested by the Church for married couples.",
-           "Album sul sacramento del matrimonio, con canti consigliati per ogni momento della celebrazione secondo il rito cattolico, ispirati alle scritture suggerite dalla chiesa per gli sposi.",
+           "Album sul sacramento del matrimonio, con canti consigliati per ogni momento della celebrazione secondo il rito cattolico, ispirati alle scritture suggerite dalla Chiesa per gli sposi.",
            "Álbum sobre el sacramento del matrimonio, con cantos recomendados para cada momento de la celebración según el rito católico, inspirados en las lecturas de la Escritura que la Iglesia sugiere para los esposos."),
     guide=P("Guide for couples", "Guida per gli sposi", "Guía para los novios"),
     guide_x=P("How to choose the songs for the Catholic wedding rite.", "Come scegliere i canti per il Rito del Matrimonio cattolico.", "Cómo elegir los cantos para el rito del matrimonio católico."),
@@ -51,7 +51,7 @@ T = dict(
     f_city=P("Country and city", "Paese e città", "País y ciudad"),
     f_type=P("Type of event", "Tipo di evento", "Tipo de evento"),
     f_t1=P("Wedding", "Matrimonio", "Boda"),
-    f_t2=P("Concert in church", "Concerto in Chiesa", "Concierto en la iglesia"),
+    f_t2=P("Concert in Church", "Concerto in Chiesa", "Concierto en la Iglesia"),
     f_t3=P("Other", "Altro", "Otro"),
     f_date=P("Expected date", "Data prevista", "Fecha prevista"),
     f_place=P("Venue of the celebration", "Luogo della celebrazione", "Lugar de la celebración"),
@@ -147,7 +147,7 @@ def stores(sp, ap, q):
     import urllib.parse
     items = [("Spotify", "sp", SPOT + sp), ("Apple Music", "ap", ap), ("Amazon Music", "am", AMZ + urllib.parse.quote(q))]
     return '<div class="po-st">' + "".join(
-        f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[k]}"/></svg><span>{n}</span></a>' for n, k, u in items) + "</div>"
+        f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[k]}"/></svg></a>' for n, k, u in items) + "</div>"
 
 
 def track(i, name, lk, vid):
@@ -218,7 +218,6 @@ d.lang=l;d.className='js';}})();
    <img class="po-cov po-bro" src="/images/porta/brochure-center.webp" width="638" height="1400" alt="Ti farò mia sposa" loading="lazy">
    <div><p class="po-lab">{tr(T["c2_lab"])}</p><h2>{tr(T["c2_t"])}</h2><p class="po-tx">{tr(T["c2_x"])}</p>
     <h3 class="po-h3">{tr(T["guide"])}</h3>
-    <p class="po-tx">{tr(T["guide_x"])}</p>
     {tile("Jhm4BmY91Cs", "Guida per gli sposi")}</div>
   </div>
   <h3 class="po-h3">{tr(T["tracks"])}</h3>
@@ -274,8 +273,8 @@ f.addEventListener('submit',function(e){{e.preventDefault();
  if(f.website.value)return;
  if(!f.name.value.trim()||!/^\\S+@\\S+\\.\\S+$/.test(f.email.value)||!f.city.value.trim()||!f.ok.checked){{say('f_err',false);return}}
  if(!ENDPOINT){{say('f_err',false);return}}
- var d=new FormData(f);
- fetch(ENDPOINT,{{method:'POST',body:d}}).then(function(r){{if(!r.ok)throw 0;say('f_done',true);f.reset()}}).catch(function(){{say('f_err',false)}})}});
+ var o={{name:f.name.value,email:f.email.value,tel:f.tel.value,city:f.city.value,type:f.type.value,date:f.date.value,place:f.place.value,msg:f.msg.value,website:f.website.value,lang:document.documentElement.lang}};
+ fetch(ENDPOINT,{{method:'POST',headers:{{'Content-Type':'text/plain;charset=utf-8'}},body:JSON.stringify(o)}}).then(function(r){{return r.json()}}).then(function(j){{if(j&&j.ok){{say('f_done',true);f.reset()}}else say('f_err',false)}}).catch(function(){{say('f_err',false)}})}});
 }})();
 </script>
 </body>
