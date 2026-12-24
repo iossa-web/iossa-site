@@ -173,7 +173,6 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Una porta di speranza · Iossa</title>
-<meta name="robots" content="noindex">
 <meta name="description" content="Una porta di speranza: the live concert and the wedding album Ti farò mia sposa, by Iossa and Cantàmmo a Gesù!">
 <link rel="icon" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
