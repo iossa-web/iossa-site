@@ -20,21 +20,21 @@ T = dict(
     # capitolo 1
     c1_lab=P("Live", "Dal vivo", "En vivo"),
     c1_t=P("The concert", "Il concerto", "El concierto"),
-    c1_x=P("Live concert recorded on 7 January 2025 in the Basilica of San Mauro in Casoria (Naples), with band and string quartet. Sixteen songs from the repertoire. Keyboards and arrangements for band and strings: maestro Ciro Cino. Presented by Son Music Live.",
-           "Concerto dal vivo registrato il 7 gennaio 2025 nella Basilica di San Mauro a Casoria (Napoli), con band e quartetto d'archi. Sedici brani del repertorio. Tastiere e arrangiamenti per band e archi: maestro Ciro Cino. Presentato da Son Music Live.",
-           "Concierto en vivo grabado el 7 de enero de 2025 en la Basílica de San Mauro en Casoria (Nápoles), con banda y cuarteto de cuerdas. Dieciséis canciones del repertorio. Teclados y arreglos para banda y cuerdas: maestro Ciro Cino. Presentado por Son Music Live."),
+    c1_x=P("Live concert recorded on 7 January 2025 in the Basilica of San Mauro in Casoria (Naples), with Iossa's band, enriched by a string quartet and the voices of Cantàmmo a Gesù!, on the occasion of the Jubilee of Hope, with sixteen songs from the repertoire of the Neapolitan collective. Presented by Son Music Live.",
+           "Concerto dal vivo registrato il 7 gennaio 2025 nella Basilica di San Mauro a Casoria (Napoli), con la band di Iossa, arricchita da quartetto d'archi e le voci di Cantàmmo a Gesù! in occasione del Giubileo della Speranza, con sedici brani del repertorio del collettivo napoletano. Presentato da Son Music Live.",
+           "Concierto en vivo grabado el 7 de enero de 2025 en la Basílica de San Mauro en Casoria (Nápoles), con la banda de Iossa, enriquecida por un cuarteto de cuerdas y las voces de Cantàmmo a Gesù! con motivo del Jubileo de la Esperanza, con dieciséis canciones del repertorio del colectivo napolitano. Presentado por Son Music Live."),
     c1_v=P("The 16 songs", "I 16 brani", "Las 16 canciones"),
     # capitolo 2
     c2_lab=P("For the wedding", "Per il matrimonio", "Para el matrimonio"),
     c2_t=P("Ti farò mia sposa", "Ti farò mia sposa", "Ti farò mia sposa"),
-    c2_x=P("An album on the sacrament of marriage, with songs for the moments of the celebration. The title comes from Hosea 2:21. The Ave Maria on the album is the Latin version by Bach and Gounod, different from Iossa's original Ave Maria released as a single.",
-           "Album sul sacramento del matrimonio, con canti per i momenti della celebrazione. Il titolo viene da Os 2,21. L'Ave Maria dell'album è la versione di Bach e Gounod in latino, diversa dall'Ave Maria originale di Iossa uscita come singolo.",
-           "Álbum sobre el sacramento del matrimonio, con cantos para los momentos de la celebración. El título viene de Os 2,21. El Ave María del álbum es la versión en latín de Bach y Gounod, distinta del Ave María original de Iossa publicado como single."),
+    c2_x=P("An album on the sacrament of marriage, with songs recommended for each moment of the celebration according to the Catholic rite, inspired by the Scripture readings suggested by the Church for married couples.",
+           "Album sul sacramento del matrimonio, con canti consigliati per ogni momento della celebrazione secondo il rito cattolico, ispirati alle scritture suggerite dalla chiesa per gli sposi.",
+           "Álbum sobre el sacramento del matrimonio, con cantos recomendados para cada momento de la celebración según el rito católico, inspirados en las lecturas de la Escritura que la Iglesia sugiere para los esposos."),
     guide=P("Guide for couples", "Guida per gli sposi", "Guía para los novios"),
     guide_x=P("How to choose the songs for the Catholic wedding rite.", "Come scegliere i canti per il Rito del Matrimonio cattolico.", "Cómo elegir los cantos para el rito del matrimonio católico."),
     tracks=P("Tracklist", "Tracklist", "Lista de temas"),
     listen=P("Listen to the album", "Ascolta l'album", "Escucha el álbum"),
-    brochure=P("Brochure", "Brochure", "Folleto"),
+    brochure=P("Brochure", "Brochure", "Brochure"),
     chords=P("Lyrics and chords", "Testi e accordi", "Letras y acordes"),
     lyrics=P("Lyrics", "Testo", "Letra"),
     credits=P("Credits", "Crediti", "Créditos"),
@@ -139,23 +139,34 @@ def credits(rows):
     return f'<details class="dt"><summary>{tr(T["credits"])}</summary><dl class="cr">{body}</dl></details>'
 
 
-def track(name, lk, vid, role):
+ICONS = json.loads((ROOT / "porta_icons.json").read_text(encoding="utf-8"))
+AMZ = "https://music.amazon.com/search/"
+
+
+def stores(sp, ap, q):
+    import urllib.parse
+    items = [("Spotify", "sp", SPOT + sp), ("Apple Music", "ap", ap), ("Amazon Music", "am", AMZ + urllib.parse.quote(q))]
+    return '<div class="po-st">' + "".join(
+        f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[k]}"/></svg><span>{n}</span></a>' for n, k, u in items) + "</div>"
+
+
+def track(i, name, lk, vid):
     inner = ""
     if vid:
         inner += tile(vid, name)
     if lk and lk in LYR:
         inner += f'<pre class="ly" lang="it">{H.escape(LYR[lk]["text"])}</pre>'
-    head = f'<span class="po-tn">{H.escape(name)}</span><span class="po-tr">{tr(role)}</span>'
+    head = f'<span class="po-n">{i}</span><span class="po-tn">{H.escape(name)}</span>'
     if not inner:
         return f'<div class="po-trk po-nolist"><div class="po-sum">{head}</div></div>'
-    return f'<details class="po-trk"><summary class="po-sum">{head}<span class="po-pl" aria-hidden="true">▶</span></summary><div class="po-body">{inner}</div></details>'
+    return f'<details class="po-trk"><summary class="po-sum">{head}<span class="po-pl" aria-hidden="true">+</span></summary><div class="po-body">{inner}</div></details>'
 
 
 def build():
     OUT.parent.mkdir(exist_ok=True)
     lang_btns = "".join(f'<button type="button" data-lang="{l}" aria-pressed="false">{l.upper()}</button>' for l in LANGS)
     car = "".join(tile(v, n, n) for v, n in LIVE)
-    sposa = "".join(track(*s) for s in SPOSA)
+    sposa = "".join(track(i + 1, n, lk, v) for i, (n, lk, v, _r) in enumerate(SPOSA))
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -193,29 +204,29 @@ d.lang=l;d.className='js';}})();
  <div class="wrap">
   <div class="po-head">
    <img class="po-cov" src="/images/porta/porta-cover.webp" width="480" height="480" alt="Una Porta di Speranza (Live)" loading="lazy">
-   <div><p class="po-lab">{tr(T["c1_lab"])}</p><h2>{tr(T["c1_t"])}</h2><p class="po-tx">{tr(T["c1_x"])}</p>
-    <div class="ar-act"><a class="btn" href="{SPOT}03vYN2wANdQWDmhBCoMqvk" target="_blank" rel="noopener">{tr(T["listen"])} ↗</a></div></div>
+   <div><p class="po-lab">{tr(T["c1_lab"])}</p><h2>{tr(T["c1_t"])}</h2><p class="po-tx">{tr(T["c1_x"])}</p></div>
   </div>
   <h3 class="po-h3">{tr(T["c1_v"])}</h3>
   <div class="po-carw">{arrow("l")}<div class="po-car" id="car">{car}</div>{arrow("r")}</div>
+  {stores("03vYN2wANdQWDmhBCoMqvk", "https://music.apple.com/it/album/una-porta-di-speranza-live/1868626755", "Una Porta di Speranza (Live) Cantàmmo a Gesù")}
   <div class="dts">{credits(CR_LIVE)}</div>
  </div>
 </section>
 
 <section class="po-c2" id="sposa">
  <div class="wrap">
-  <div class="po-head">
-   <img class="po-cov" src="/images/porta/ti-faro-cover.webp" width="480" height="480" alt="Ti farò mia sposa" loading="lazy">
+  <div class="po-head po-head2">
+   <img class="po-cov po-bro" src="/images/porta/brochure-center.webp" width="638" height="1400" alt="Ti farò mia sposa" loading="lazy">
    <div><p class="po-lab">{tr(T["c2_lab"])}</p><h2>{tr(T["c2_t"])}</h2><p class="po-tx">{tr(T["c2_x"])}</p>
-    <div class="ar-act"><a class="btn" href="{SPOT}5Cq4RZ90ZeaHY23kMDH9wv" target="_blank" rel="noopener">{tr(T["listen"])} ↗</a>
-    <a class="btn ghost" href="{SCORES}ti-faro-mia-sposa-brochure.pdf" target="_blank" rel="noopener">{tr(T["brochure"])} PDF ↗</a>
-    <a class="btn ghost" href="{SCORES}ti-faro-mia-sposa-album-testi-accordi.pdf" target="_blank" rel="noopener">{tr(T["chords"])} PDF ↗</a></div></div>
+    <h3 class="po-h3">{tr(T["guide"])}</h3>
+    <p class="po-tx">{tr(T["guide_x"])}</p>
+    {tile("Jhm4BmY91Cs", "Guida per gli sposi")}</div>
   </div>
   <h3 class="po-h3">{tr(T["tracks"])}</h3>
   <div class="po-trks">{sposa}</div>
-  <h3 class="po-h3">{tr(T["guide"])}</h3>
-  <p class="po-tx">{tr(T["guide_x"])}</p>
-  {tile("Jhm4BmY91Cs", "Guida per gli sposi")}
+  {stores("5Cq4RZ90ZeaHY23kMDH9wv", "https://music.apple.com/it/album/ti-far%C3%B2-mia-sposa/1868680898", "Ti farò mia sposa Cantàmmo a Gesù")}
+  <div class="ar-act"><a class="btn ghost l" lang="it" href="{SCORES}ti-faro-mia-sposa-brochure.pdf" target="_blank" rel="noopener">{T["brochure"]["it"]} PDF ↗</a>
+  <a class="btn ghost" href="{SCORES}ti-faro-mia-sposa-album-testi-accordi.pdf" target="_blank" rel="noopener">{tr(T["chords"])} PDF ↗</a></div>
   <div class="dts">{credits(CR_SPOSA)}</div>
  </div>
 </section>
@@ -240,11 +251,6 @@ d.lang=l;d.className='js';}})();
 
 <section class="po-mus">
  <div class="wrap">
-  <h2>{tr(T["m_t"])}</h2>
-  <div class="po-mg">
-   <a class="po-mc" href="{CAT}" target="_blank" rel="noopener"><img src="/images/porta/rallegrati.webp" width="480" height="480" alt="Rallégrati!" loading="lazy"><div><h3>Rallégrati!</h3><p>{tr(T["m1"])}</p><span class="btn ghost">{tr(T["m_go"])} ↗</span></div></a>
-   <a class="po-mc" href="{CAT}" target="_blank" rel="noopener"><img src="/images/porta/mshalem-musical.webp" width="480" height="480" alt="M' Shalem" loading="lazy"><div><h3>M' Shalem</h3><p>{tr(T["m2"])}</p><span class="btn ghost">{tr(T["m_go"])} ↗</span></div></a>
-  </div>
   <a class="po-cat" href="{CAT}" target="_blank" rel="noopener">
    <img src="/images/porta/cg-logo.webp" width="900" height="553" alt="Cantàmmo a Gesù! · Musica cattolica Napoli" loading="lazy">
    <span class="q">{tr(T["k_q"])}</span><span class="x">{tr(T["k_x"])}</span><span class="go">{tr(T["k_go"])} →</span><small>cantammoagesu.com</small>
