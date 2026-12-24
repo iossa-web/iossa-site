@@ -363,3 +363,8 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 }
 
 .ct>.wrap{padding-top:72px}@media (min-width:860px){.ct>.wrap{padding-top:0}}
+
+.sv-head{display:grid;gap:18px;align-items:center;margin-bottom:34px}
+.sv-head .lead2{margin-bottom:0}
+.sv-head .mcn-logo{width:min(170px,50%);margin:0}
+@media (min-width:860px){.sv-head{grid-template-columns:200px 1fr;gap:44px}.sv-head .mcn-logo{width:200px}}
