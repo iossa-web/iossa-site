@@ -477,6 +477,8 @@ def build_index():
     footer = (
         '<footer class="foot">Angelo Iossa © 2026 · <a href="/privacy/">'
         + tr({"en": "Privacy and cookies", "it": "Privacy e cookie", "es": "Privacidad y cookies"}, "span", lambda s: s)
+        + "</a> · <a href=\"" + L["mcn_ig"] + "\" target=\"_blank\" rel=\"noopener\">"
+        + tr({"en": "Madre del Canto Nuovo on Instagram", "it": "Madre del Canto Nuovo su Instagram", "es": "Madre del Canto Nuovo en Instagram"}, "span", lambda s: s)
         + "</a></footer>"
     )
 
