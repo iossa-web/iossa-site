@@ -135,11 +135,20 @@ SVC = [
 
 def reviews(L):
     import json, pathlib
-    REVIEWS = json.load(open(pathlib.Path(__file__).parent / "reviews.json", encoding="utf-8"))
-    cards = "".join(
-        f'<figure class="rev"><blockquote lang="{lg}">{esc(t)}</blockquote><figcaption>{esc(n)}<span>SoundBetter</span></figcaption></figure>'
-        for n, lg, t in REVIEWS
-    )
+    here = pathlib.Path(__file__).parent
+    D = json.load(open(here / "reviews.json", encoding="utf-8"))
+    order = json.load(open(here / "reviews_order.json", encoding="utf-8"))
+
+    def times(n):
+        if n == 1:
+            return tr(P("Worked with me once", "Ha lavorato con me una volta", "Trabajó conmigo una vez"))
+        return tr(P(f"Worked with me {n} times", f"Ha lavorato con me {n} volte", f"Trabajó conmigo {n} veces"))
+
+    cards = ""
+    for o in order:
+        n, lg, t = D[o["id"] - 1]
+        cards += (f'<figure class="rev"><blockquote lang="{lg}">{esc(t)}</blockquote>'
+                  f'<figcaption>{esc(n)}<span class="rn">{times(o["n"])}</span><span>SoundBetter</span></figcaption></figure>')
     return (
         f'<div class="revs-wrap" id="reviews"><h3>{tr(S["rv_t"])}</h3>'
         f'<div class="revs" data-revs>{cards}</div>'
