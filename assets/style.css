@@ -438,3 +438,8 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 .mode .mcn-logo{margin-bottom:24px}
 .mode .mode-logo{display:block;height:170px;margin:0 0 24px}
 .mode .mode-logo img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:left center;margin:0}
+#services .mode{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease}
+@media (hover:hover){
+  #services .mode:hover,#services .mode:focus-within{transform:translateY(-4px);border-color:#d9985a;background:linear-gradient(160deg,#20243a,#2a1e14);box-shadow:0 16px 40px #00000066,0 0 0 1px #d9985a55,0 0 36px #d9985a26}
+}
+@media (prefers-reduced-motion:reduce){#services .mode{transition:none}#services .mode:hover{transform:none}}
