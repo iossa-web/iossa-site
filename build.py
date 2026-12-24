@@ -369,7 +369,7 @@ DSLIDES = [
     dict(k="jon", href="/MusicaCatolicaArgentina/", lab=dict(en="For Evangelization", it="Per l'Evangelizzazione", es="Para la Evangelización"),
          title=dict(en="Catholic Music in Argentina", it="Musica Cattolica in Argentina", es="Música Católica en Argentina"),
          txt=dict(en="Enjoy the session recorded live in Rosario with Jonatan Narváez, and much more.", it="Goditi la sessione registrata dal vivo a Rosario con Jonatan Narváez e tanto altro.", es="Disfruta la sesión grabada en vivo en Rosario con Jonatan Narváez y mucho más.")),
-    dict(k="porta",
+    dict(k="porta", href="/UnaPortaDiSperanza/",
          lab=dict(en="For Evangelization", it="Per l'Evangelizzazione", es="Para la Evangelización"), title="Una porta di speranza",
          txt=dict(en="All the inspirations born from the Cantàmmo a Gesù! project!", it="Tutte le ispirazioni nate dal progetto Cantàmmo a Gesù!", es="¡Todas las inspiraciones nacidas del proyecto Cantàmmo a Gesù!")),
     dict(k="film", img="/images/film-mobile.webp", lab=dict(en="Cinema and theatre", it="Cinema e teatro", es="Cine y teatro"), title="Io voglio di più",
