@@ -239,10 +239,14 @@ body.menu-open{overflow:hidden}
 .st-grid a:hover,.st-grid a:focus-visible{border-color:var(--c);background:#ffffff0d}
 .st-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--fg);font:400 1.8rem/1 var(--f-body);cursor:pointer}
 
-.ds-main{position:absolute;inset:0;z-index:2}
+.ds-main{position:absolute;inset:0;z-index:4}
+.ds-lnk .ds-txt{pointer-events:none}
+.ds-lnk .ds-sub a{pointer-events:auto;z-index:5}
+.ds-lnk .ds-cta{display:inline-block;align-self:flex-start;margin-top:10px;padding:10px 18px;border:1px solid #d9a98a;border-radius:999px;transition:background .2s,color .2s}
+.ds-lnk:hover .ds-cta{background:#d9a98a;color:#0a0504}
+.ds-lnk{cursor:pointer}
 .ds-sub a{position:relative;z-index:3;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b8b2ac66}
 .ds-sub a:hover,.ds-sub a:focus-visible{color:#fff;text-decoration-color:currentColor}
-.ds-lnk:hover .ds-cta{color:#fff}
 
 /* pagina Musica Cattolica in Argentina */
 .ar-hero{position:relative;overflow:hidden;min-height:min(70svh,520px);display:flex;align-items:flex-end;background:#0a0504;padding-top:var(--hdr)}
