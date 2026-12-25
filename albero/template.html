@@ -83,7 +83,7 @@ const draws=[['mic',0,null,430,5],['platea',0,null,520,3]].map(([n,x,_,w,ch])=>{
 /* testi */
 const txt=D.txt.map(t=>{const d=document.createElement('div');d.className='tx';d.style.cssText=`left:${t.x}px;top:${t.y}px;width:${t.w}px;--k:${col[t.c]}`;d.innerHTML=`<div class="y">${t.yr}</div><h2>${t.t}</h2><p>${t.p}</p>`;d.dataset.v=t.y+t.h/2;world.append(d);return d});
 /* frutti */
-const fr=D.f.map((f,i)=>{const b=document.createElement('button');b.className='fr';b.ariaLabel=b.title=f.t+' · '+f.s+' · '+f.y.toFixed(0);
+const fr=D.f.map((f,i)=>{const b=document.createElement('button');b.className='fr';b.ariaLabel=b.title=f.t+' · '+f.s+' · '+f.d.slice(0,4);
   b.style.cssText=`left:${f.x-f.r}px;top:${f.yw-f.r}px;width:${f.r*2}px;height:${f.r*2}px;--k:${col[f.c]};--k2:${f.c2?col[f.c2]:'transparent'}`;
   if(f.img)b.style.backgroundImage=`url("${f.img}")`;b.dataset.i=i;b.dataset.v=f.yw;world.append(b);
   let l=null;if(f.z>1){l=document.createElement('div');l.className='lab';l.textContent=f.t;l.style.left=f.x+'px';l.style.top=(f.yw+f.r+10)+'px';l.dataset.v=f.yw;world.append(l)}

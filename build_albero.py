@@ -60,6 +60,7 @@ for k,v in G.items():
     if s=='surrender' and not x['p'].startswith('Mindshake'): size=0
     img=x.get('a') or ''
     if x['b'] in("Figlio di Re",): img=img or '/images/cg/figlio-di-re.webp'
+    if size==3 and any(f['id']==s for f in F): size=0
     au=''
     if os.path.exists(f'{ROOT}/albero/audio/{s}.mp3'): au=f'/albero/audio/{s}.mp3'
     elif s in DEAN and os.path.exists(f'{ROOT}/JesusTheGreatIAM/audio/{s}.mp3'): au=f'/JesusTheGreatIAM/audio/{s}.mp3'
