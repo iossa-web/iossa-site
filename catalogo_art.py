@@ -25,6 +25,7 @@ def find(x):
     if x['p']=='Cantàmmo a Gesù!':
         for a,ts in ALB.items():
             if x.get('d','')[:4]==('2023' if a.startswith('4XG') else '2025' if a.startswith('0zr') else '2024') and n(x['b']) in [n(t) for t in ts]: return a
+    if x['p']=='Jimmy Sax' and n(x['b'])==n('Chill'): return '68sL1X5evERjgqOwNPHy57'
     c=[i for (a,t),i in A.items() if x['p']==a and n(x['b'])==n(t)]
     if c:
         c.sort(key=lambda i:('remix' in byid[i]['title'].lower())!=('remix' in x['t'].lower()))
