@@ -99,15 +99,39 @@ TXT=[
  ('cat',2025.2,2280,'2025','Una Porta di Speranza',"“Una Porta di Speranza” è l’album dal vivo di Cantàmmo a Gesù!."),
  ('chr',2026.3,1060,'Oggi','Le ultime cose belle',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias e Jonatan Narváez."),
 ]
+# traduzioni del fogliame: stesso ordine di TXT, (etichetta, titolo, testo)
+TR={'en':[
+ ('2010','The first record',"I recorded my first record while taking part in “Amici”: the song had been written for Paolo Nutini, but it fell to me to sing it, and it ended up on the compilation."),
+ ('2010 · 2011','The theatre',"Then from television I ended up in the theatre, and by joining the musical “C’era una volta... Scugnizzi” I recorded in Neapolitan for the first time. I didn’t know it would mark me, while I was already dreaming of taking other roads."),
+ ('2012 · 2015','The pop dream and dance',"I wanted to become an international pop star, and at that time a lot of EDM (electronic dance music) had the character and structure of radio pop. So I started writing little pop songs in English that various DJ producers turned into uplifting records that made the rounds of radios and clubs. Surrender is certainly the best known."),
+ ('2015 · 2017','Looking for an identity',"While I was trying to build an artistic identity not necessarily tied to electronic music (republishing some of my songs acoustically and releasing a few original ones, such as Here I Am, in a pop guise), I kept receiving requests for features. I accepted some, but it was also a time of rediscovering faith for me, and I didn’t always want the spotlight of a collaboration. In some cases I brought in other vocal talents, and a very beautiful strand began: songs written by me, for which I directed and produced vocals performed by other voices."),
+ ('For others','Songs for other voices',"I have written songs and produced tracks for other singers, both pop projects and Christian music. Here are some interesting ones."),
+ ('2018','Cantàmmo a Gesù!',"In 2018 the first songs of the Cantàmmo a Gesù! project began to be released: strongly rooted in my land and explicitly Catholic, where, although behind the scenes, I experimented again with Italian and Neapolitan. An inspiration born in those years ended up on the rapper J-One’s record, where I sang in Neapolitan a chorus inspired by Isaiah."),
+ ('2019','Life Will Always Shine',"In 2019, the solo studio album Life Will Always Shine and several later releases, although produced by electronic music producers, sound less and less dance-oriented and have increasingly Christian lyrics. The direction I want to take is clear. And this light can also be seen in the content of the dance collaborations I wrote or sang. In this period I meet Roger Ryan: the record label man who releases these works with his Aftertouch Music, and a musician and producer involved in many Cantàmmo a Gesù! productions and in the album with Dean."),
+ ('2022 · 2023','The musicals',"“Rallégrati” and “M’ Shalem”. In 2023 I move to Argentina."),
+ ('2025','Una Porta di Speranza',"“Una Porta di Speranza” is the live album by Cantàmmo a Gesù!."),
+ ('Today','The latest beautiful things',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias and Jonatan Narváez."),
+],'es':[
+ ('2010','El primer disco',"Grabé mi primer disco durante mi participación en “Amici”: la canción había sido escrita para Paolo Nutini, pero me tocó a mí cantarla y terminó en la compilación."),
+ ('2010 · 2011','El teatro',"Después, de la televisión pasé al teatro, y al participar en el musical “C’era una volta... Scugnizzi” grabé por primera vez un disco en napolitano. No sabía que me iba a marcar, mientras ya soñaba con tomar otros caminos."),
+ ('2012 · 2015','El sueño pop y la dance',"Quería ser una estrella del pop internacional, y en aquella época mucha música EDM (música dance electrónica) tenía el carácter y la estructura del pop radial. Así que empecé a escribir cancioncitas pop en inglés que varios DJ productores transformaron en temas uplifting que recorrieron las radios y las discotecas. Surrender es sin duda la más conocida."),
+ ('2015 · 2017','En busca de una identidad',"Mientras intentaba crearme una identidad artística no necesariamente ligada a la música electrónica (volviendo a publicar en acústico algunas de mis canciones y publicando temas originales, como Here I Am, en versión pop), seguí recibiendo pedidos de featuring. Acepté algunos, pero era también un período de redescubrimiento de la fe para mí, y no siempre deseaba el protagonismo de la colaboración. En algunos casos sumé otros talentos vocales y nació una línea muy linda de canciones escritas por mí, para las que dirigí y produje las voces interpretadas por otros cantantes."),
+ ('Para otros','Canciones para otras voces',"Escribí canciones y produje temas para otros cantantes, tanto de proyectos pop como de música cristiana. Estos son algunos interesantes."),
+ ('2018','Cantàmmo a Gesù!',"En 2018 empezaron a publicarse las primeras canciones del proyecto Cantàmmo a Gesù!, muy ligado a mi tierra y explícitamente católico, donde, aunque detrás de escena, volví a experimentar con el italiano y el napolitano. Una inspiración nacida en esos años terminó en el disco del rapero J-One, donde canté en napolitano un estribillo inspirado en Isaías."),
+ ('2019','Life Will Always Shine',"En 2019, el álbum de estudio como solista Life Will Always Shine y varias publicaciones posteriores, aunque producidas por productores de música electrónica, tienen un sonido cada vez menos dance y letras cada vez más cristianas. La dirección que quiero tomar es clara. Y esta luz se ve también en el contenido de las colaboraciones dance que escribí o canté. En este período conozco a Roger Ryan: discográfico, que publica estos trabajos con su Aftertouch Music, y músico productor, involucrado en muchas producciones de Cantàmmo a Gesù! y en el álbum con Dean."),
+ ('2022 · 2023','Los musicales',"“Rallégrati” y “M’ Shalem”. En 2023 me mudo a Argentina."),
+ ('2025','Una Porta di Speranza',"“Una Porta di Speranza” es el álbum en vivo de Cantàmmo a Gesù!."),
+ ('Hoy','Las últimas cosas lindas',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias y Jonatan Narváez."),
+]}
 boxes=[];T=[]
 TW=430
 DX=[-560,120,-560,90,-540,160,-560,90,120,-540]
 for n,(c,t,x,yr,title,text) in enumerate(TXT):
-    lines=math.ceil(len(text)/36); h=110+lines*33
+    lines=math.ceil(max(len(text),len(TR['en'][n][2]),len(TR['es'][n][2]))/36); h=110+lines*33
     y=max(40,min(yy(t)-h/2,HW-h-60))
     x=max(40,min(W-TW-40,bx(c,yy(t))+DX[n]))
     while any(x<b[2]+20 and x+TW>b[0]-20 and y<b[3]+20 and y+h>b[1]-20 for b in boxes): y-=30
-    boxes.append((x,y,x+TW,y+h)); T.append(dict(c=c,x=round(x),y=round(y),w=TW,h=h,yr=yr,t=title,p=text))
+    boxes.append((x,y,x+TW,y+h)); T.append(dict(c=c,x=round(x),y=round(y),w=TW,h=h,yr={'it':yr,'en':TR['en'][n][0],'es':TR['es'][n][0]},t={'it':title,'en':TR['en'][n][1],'es':TR['es'][n][1]},p={'it':text,'en':TR['en'][n][2],'es':TR['es'][n][2]}))
 def free(x,y,r,placed):
     if not (r+10<x<W-r-10 and r+10<y<HW-200): return False
     for bx0,by0,bx1,by1 in boxes:
@@ -145,7 +169,7 @@ for lab,ti,ids,upto in [('2010',0,['why-can-t-i'],2010.6),('2010–11',1,['c-era
   ('per altri',4,['spero'],2022.0),('2022–23',7,['m-shalem-il-musical-sulla-passione-di-gesu','rallegrati-il-musical-sulla-sacra-famiglia-di-nazaret'],2025.0),
   ('2025',8,['una-porta-di-speranza-live'],2026.0),('oggi',9,['come-to-my-table','al-figlio-di-davide','i-stand-alone','dime-solo-una-palabra'],2028)]:
     idx=[n for n in map(find,ids) if n is not None]
-    CH.append(dict(l=lab,t=ti,f=idx,y=round(yy(min(upto,2026.999))) if upto<2028 else 0))
+    CH.append(dict(l={'per altri':{'it':'per altri','en':'for others','es':'para otros'},'oggi':{'it':'oggi','en':'today','es':'hoy'}}.get(lab,lab),t=ti,f=idx,y=round(yy(min(upto,2026.999))) if upto<2028 else 0))
     if len(idx)<len(ids): print('manca in',lab,ids)
 data=dict(W=W,H=round(HW),cats=CATS,br=br,f=F,txt=T,ch=CH,years=[[y,round(yy(y))] for y in range(Y0,Y1)])
 html=open(ROOT+'/albero/template.html').read().replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('</','<\\/'))
