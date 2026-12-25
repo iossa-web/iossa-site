@@ -90,13 +90,16 @@ function setup(){
 }
 function render(){
  const t=UI[lang],words=norm($("q").value).split(/\s+/).filter(Boolean),f={c:$("c").value,y:$("y").value,p:$("p").value,g:$("g").value};
+ const own=new Map();
+ if(f.p)data.filter(x=>x.p===f.p).forEach(x=>{const k=key(x),d=own.get(k);if(d===undefined||x.d&&(!d||x.d<d))own.set(k,x.d)});
+ const when=x=>(f.p?own.get(key(x)):first.get(key(x)))||"";
  const hit=data.filter(x=>{
-  if(f.c&&x.c!==f.c||f.y&&!first.get(key(x)).startsWith(f.y)||f.p&&x.p!==f.p||f.g&&!tags(x).includes(f.g))return false;
+  if(f.c&&x.c!==f.c||f.p&&x.p!==f.p||f.y&&!when(x).startsWith(f.y)||f.g&&!tags(x).includes(f.g))return false;
   const s=norm([x.t,x.p,x.w.join(" "),roles(x),t.cat[x.c],tags(x).map(tag).join(" "),x.d].join(" "));
   return words.every(w=>s.includes(w))});
  const groups=new Map();
  hit.forEach(x=>{const k=key(x);(groups.get(k)||groups.set(k,[]).get(k)).push(x)});
- const list=[...groups.values()].map(v=>(v.sort((a,b)=>(a.d||"9").localeCompare(b.d||"9")),{v,title:v[0].b,date:first.get(key(v[0]))}));
+ const list=[...groups.values()].map(v=>(v.sort((a,b)=>(a.d||"9").localeCompare(b.d||"9")),{v,title:v[0].b,date:when(v[0])}));
  list.sort($("o").value==="az"?(a,b)=>a.title.localeCompare(b.title):(a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));
  $("n").textContent=t.n(list.length,hit.length);
  $("more").hidden=list.length<=limit;
