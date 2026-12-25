@@ -12,10 +12,11 @@ def n(s):
     return re.sub(r'[^a-z0-9]','',s)
 byid={r['id']:r for r in ALL}
 LOCAL={'A Fede \'e Maria':'/images/cg/a-fede.webp','Figlio di Re':'/images/cg/figlio-di-re.webp'}
-proj=[("M' Shalem (musical)",'5WTmWhtwnK5K3tdLN7NPFB'),('Rallégrati','5g0YirorJ8Xim0iDc3fJMq'),('Una Porta di Speranza','03vYN2wANdQWDmhBCoMqvk'),('Cambia in grazia','5P7BmHDRAOHMybEejbj2MS'),('Life Will Always Shine','09txk377745dz94BluZzsm'),('Unplugged Live','2VEusUH98kl8c4E0omZcny'),('Ecce Homo','4Qv9phZbiRQ1Yl2Q1SxdgK')]
+proj=[("M' Shalem (musical)",'5WTmWhtwnK5K3tdLN7NPFB'),('Rallégrati','5g0YirorJ8Xim0iDc3fJMq'),('Una Porta di Speranza','03vYN2wANdQWDmhBCoMqvk'),('Cambia in grazia','5P7BmHDRAOHMybEejbj2MS'),('Life Will Always Shine','09txk377745dz94BluZzsm'),('Unplugged Live','2VEusUH98kl8c4E0omZcny'),('Ecce Homo','4Qv9phZbiRQ1Yl2Q1SxdgK'),("C'era una volta scugnizzi (musical)",'6q1dCahsqc6eMLlxsV48Lj')]
 def find(x):
     for k,i in proj:
         if k in x['p']: return i
+    if x['p']=='Diacho' and n(x['b']) in (n('Light Blue'),n('Never Say Never')): return '4fgpxAEyq4H2Gy5YcgegbF'
     c=[i for (a,t),i in A.items() if x['p']==a and n(x['b'])==n(t)]
     if c:
         c.sort(key=lambda i:('remix' in byid[i]['title'].lower())!=('remix' in x['t'].lower()))
