@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>IOSSA · L'albero</title>
+<title>IOSSA · La mia storia</title>
 <meta name="description" content="La mia storia discografica, ramo per ramo.">
 <link rel="icon" href="/images/favicon.png">
 <script>
@@ -30,6 +30,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font
 button,a.b{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:40px;cursor:pointer;text-decoration:none}
 .fr{position:absolute;border:0;border-radius:50%;background:var(--k) center/cover;box-shadow:0 0 0 3px var(--k),0 0 0 6px var(--k2),0 8px 20px var(--shadow);cursor:pointer;transition:opacity .8s,transform .8s cubic-bezier(.3,1.5,.5,1)}
 .fr.off{opacity:0;transform:scale(.2);pointer-events:none}
+.fr.nc{background:radial-gradient(circle at 35% 30%,var(--card),var(--wood));color:var(--ink);border-radius:50%}
 .fr.on{box-shadow:0 0 0 5px var(--k),0 0 50px 8px var(--k)}
 .lab{position:absolute;width:220px;margin-left:-110px;text-align:center;font-size:21px;line-height:1.05;pointer-events:none;text-shadow:0 0 6px var(--bg),0 0 6px var(--bg),0 0 4px var(--bg);transition:opacity .8s}
 .tx{position:absolute;font-size:25px;line-height:1.3;transition:opacity 1s;pointer-events:none;text-shadow:0 0 10px var(--bg),0 0 6px var(--bg)}
@@ -40,13 +41,16 @@ button,a.b{font:inherit;color:var(--ink);background:var(--panel);border:1px soli
 #prefs{position:fixed;right:8px;top:8px;z-index:6;display:flex;gap:4px}
 #prefs button{font-size:14px;min-width:34px;height:28px;padding:0 8px;border-color:var(--soft)}
 #prefs button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
-#intro h1{font-weight:400;font-size:clamp(40px,8vw,70px);line-height:1}
-#intro p{font-style:italic;color:var(--dim);font-size:20px;margin:6px 0 16px}
+#intro h1{font-weight:400;font-style:italic;font-size:clamp(28px,5vw,46px);line-height:1.15;max-width:18em;margin:0 auto 16px}
 #intro button{font-size:19px;padding:9px 22px;margin:4px}
 #legend{position:fixed;left:8px;right:8px;top:44px;display:none;gap:4px;z-index:3;overflow-x:auto;scrollbar-width:none}
 #legend button{white-space:nowrap;flex:none}#legend button:first-child{margin-left:auto}#legend button:last-child{margin-right:auto}
-#legend button{font-size:14px;padding:2px 10px;border-color:var(--soft)}
-#legend i{display:inline-block;width:14px;height:3px;border-radius:3px;margin-right:6px;vertical-align:middle;background:var(--k)}
+#legend button{font-size:17px;padding:3px 14px;border-color:var(--line)}
+#legend button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fr.dim{filter:grayscale(1) brightness(.4);opacity:.45;box-shadow:0 0 0 2px var(--line)}.lab.dim{opacity:.25}
+:root[data-theme=day] .fr.dim{filter:grayscale(1) brightness(1.25);opacity:.3}
+.tip{position:absolute;width:420px;margin-left:-210px;text-align:center;font-style:italic;font-size:38px;pointer-events:none;text-shadow:0 0 10px var(--bg),0 0 8px var(--bg);transition:opacity 1s}.tip.off{opacity:0}
+#fol{position:absolute;left:0;top:0;pointer-events:none}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--soft);display:none}
 #ctl{display:flex;align-items:center;gap:5px;max-width:900px;margin:0 auto}
 #ctl>button{font-size:19px;line-height:1;width:38px;height:36px;flex:none}
@@ -66,18 +70,18 @@ body{user-select:none;-webkit-user-select:none}
 <body>
 <div id="view"><div id="world"></div></div>
 <div id="prefs"><button data-l="it">IT</button><button data-l="en">EN</button><button data-l="es">ES</button><button id="theme"></button></div>
-<div id="intro"><h1></h1><p></p><button id="go"></button><button id="all"></button></div>
+<div id="intro"><h1></h1><button id="go"></button><button id="all"></button></div>
 <div id="legend"></div>
 <div id="card"><img alt=""><div></div><button aria-label="Chiudi">×</button></div>
 <div id="dock"><nav id="ctl"><button id="prev" aria-label="Indietro">‹</button><button id="pp" aria-label="Pausa">❚❚</button><button id="next" aria-label="Avanti">›</button><div id="years"></div><button id="zo" aria-label="Allontana">−</button><button id="zi" aria-label="Avvicina">+</button><button id="snd" class="on" aria-label="Audio">♪</button></nav></div>
 <script>
 const D=__DATA__, $=s=>document.querySelector(s), view=$('#view'), world=$('#world');
 const col=Object.fromEntries(D.cats.map(c=>[c[0],`var(--c-${c[0]})`]));
-const UI={it:{title:'L’albero',sub:'La mia storia, ramo per ramo.',go:'Percorri l’albero',all:'Guardalo tutto',back:'Indietro',pause:'Pausa',resume:'Riprendi',fwd:'Avanti',out:'Allontana',in:'Avvicina',close:'Chiudi',open:'Apri il disco',audio:'Audio',playing:'Audio in riproduzione',whole:'Tutto',day:'Vista giorno',night:'Vista notte',
+const UI={it:{title:'La mia storia, ramo per ramo, con tutti i suoi frutti.',short:'La mia storia',sang:'Ho cantato',wrote:'Ho scritto',made:'Ho prodotto',go:'Percorri l’albero',all:'Guardalo tutto',back:'Indietro',pause:'Pausa',resume:'Riprendi',fwd:'Avanti',out:'Allontana',in:'Avvicina',close:'Chiudi',open:'Apri il disco',audio:'Audio',playing:'Audio in riproduzione',whole:'Tutto',day:'Vista giorno',night:'Vista notte',
   cats:{}},
- en:{title:'The tree',sub:'My story, branch by branch.',go:'Walk the tree',all:'See it all',back:'Back',pause:'Pause',resume:'Resume',fwd:'Forward',out:'Zoom out',in:'Zoom in',close:'Close',open:'Open the record',audio:'Audio',playing:'Audio playing',whole:'All',day:'Day view',night:'Night view',
+ en:{title:'My story, branch by branch, with all its fruits.',short:'My story',sang:'I sang',wrote:'I wrote',made:'I produced',go:'Walk the tree',all:'See it all',back:'Back',pause:'Pause',resume:'Resume',fwd:'Forward',out:'Zoom out',in:'Zoom in',close:'Close',open:'Open the record',audio:'Audio',playing:'Audio playing',whole:'All',day:'Day view',night:'Night view',
   cats:{terzi:'For other singers',dance:'Dance / EDM',pop:'Pop in English',chr:'Christian music',cat:'Catholic music',nap:'Neapolitan song',mus:'Musical'}},
- es:{title:'El árbol',sub:'Mi historia, rama por rama.',go:'Recorrer el árbol',all:'Verlo entero',back:'Atrás',pause:'Pausa',resume:'Continuar',fwd:'Adelante',out:'Alejar',in:'Acercar',close:'Cerrar',open:'Abrir el disco',audio:'Audio',playing:'Audio sonando',whole:'Todo',day:'Vista de día',night:'Vista de noche',
+ es:{title:'Mi historia, rama por rama, con todos sus frutos.',short:'Mi historia',sang:'He cantado',wrote:'He escrito',made:'He producido',go:'Recorrer el árbol',all:'Verlo entero',back:'Atrás',pause:'Pausa',resume:'Continuar',fwd:'Adelante',out:'Alejar',in:'Acercar',close:'Cerrar',open:'Abrir el disco',audio:'Audio',playing:'Audio sonando',whole:'Todo',day:'Vista de día',night:'Vista de noche',
   cats:{terzi:'Para otros cantantes',dance:'Dance / EDM',pop:'Pop en inglés',chr:'Música cristiana',cat:'Música católica',nap:'Canción napolitana',mus:'Musical'}}};
 let lang=UI[document.documentElement.lang]?document.documentElement.lang:'en',T_=UI[lang];
 const NS='http://www.w3.org/2000/svg';
@@ -91,31 +95,55 @@ let s=`<svg xmlns="${NS}" width="${D.W}" height="${D.H}"><defs><clipPath id="cl"
 s+=`<path d="M${M-270},${B} C${M-100},${B-40} ${M-85},${B-200} ${M-75},${B-600} L${M+75},${B-600} C${M+85},${B-200} ${M+100},${B-40} ${M+270},${B} Z" style="fill:var(--wood)"/><g clip-path="url(#cl)">`;
 /* corteccia che si assottiglia, poi il filo colorato */
 const smooth=p=>{let d=`M${p[0]}`;for(let i=1;i<p.length-1;i++)d+=` Q${p[i]} ${(p[i][0]+p[i+1][0])/2},${(p[i][1]+p[i+1][1])/2}`;return d+` L${p[p.length-1]}`};
-D.br.forEach(b=>{const p=b.p,n=p.length,L=[],Rr=[];p.forEach((q,i)=>{const w=5+34*Math.pow(1-i/(n-1),1.3),a=p[Math.max(0,i-1)],z=p[Math.min(n-1,i+1)],dx=z[0]-a[0],dy=z[1]-a[1],l=Math.hypot(dx,dy)||1;
+D.br.forEach(b=>{const p=b.p,n=p.length,L=[],Rr=[];p.forEach((q,i)=>{const w=7+46*Math.pow(1-i/(n-1),1.2),a=p[Math.max(0,i-1)],z=p[Math.min(n-1,i+1)],dx=z[0]-a[0],dy=z[1]-a[1],l=Math.hypot(dx,dy)||1;
   L.push([q[0]-dy/l*w,q[1]+dx/l*w]);Rr.unshift([q[0]+dy/l*w,q[1]-dx/l*w])});s+=`<path d="M${L.concat(Rr).join(' L')} Z" style="fill:var(--wood)"/>`});
 D.br.forEach(b=>s+=`<path d="${smooth(b.p)}" fill="none" style="stroke:${col[b.c]}" stroke-width="8" stroke-linecap="round"/>`);
-D.txt.forEach(t=>s+=leaves(t.x+t.w/2,t.y+t.h/2,110,t.w*.68,t.h*.66,col[t.c]));
-D.f.forEach(f=>{s+=`<path d="${f.tw}" fill="none" style="stroke:${col[f.c]}" stroke-width="${f.z>1?4:2.5}" opacity=".75"/>`;s+=leaves(f.x,f.yw,f.z+2,f.r+26,f.r+22,col[f.c])});
-D.br.forEach(b=>{const e=b.p[b.p.length-1];s+=leaves(e[0],e[1]-20,90,190,120,col[b.c])});
+D.f.forEach(f=>{s+=`<path d="${f.tw}" fill="none" style="stroke:${col[f.c]}" stroke-width="${f.z>1?4:2.5}" opacity=".75"/>`});
 s+='</g>';
-D.years.forEach(([y,v])=>{s+=`<text x="${M-200}" y="${v}" text-anchor="middle" font-size="40" font-style="italic" style="fill:var(--year);paint-order:stroke;stroke:var(--bg);stroke-width:10px" class="yr" data-v="${v}">${y}</text>`});
+D.years.forEach(([y,v])=>{s+=`<text x="${Math.max(120,M-Math.max(420,1750*Math.min(1,(D.H-v)/D.H*1.75+.04)**.85+230))}" y="${v}" text-anchor="middle" font-size="40" font-style="italic" style="fill:var(--year);paint-order:stroke;stroke:var(--bg);stroke-width:10px" class="yr" data-v="${v}">${y}</text>`});
 {const b=(()=>{const xs=D.f.flatMap(f=>[f.x-f.r,f.x+f.r]).concat(D.txt.flatMap(t=>[t.x,t.x+t.w]),D.br.map(b=>b.p[b.p.length-1][0]));return[Math.min(...xs)-140,Math.min(...D.br.map(b=>b.last))-250,Math.max(...xs)+140,D.H+10]})();
   s+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" rx="60" fill="none" style="stroke:var(--line)" stroke-width="5" vector-effect="non-scaling-stroke"/>`}
-world.innerHTML=s+'</svg>';
+world.innerHTML=s+'</svg>';world.querySelector('svg').style.position='absolute';
 /* testi */
 const txt=D.txt.map(t=>{const d=document.createElement('div');d.className='tx';d.style.cssText=`left:${t.x}px;top:${t.y}px;width:${t.w}px;--k:${col[t.c]}`;d.innerHTML='<div class="y"></div><h2></h2><p></p>';d.dataset.v=t.y+t.h/2;world.append(d);return d});
 /* frutti */
+const labs=[],flt=new Set();
 const fr=D.f.map((f,i)=>{const b=document.createElement('button');b.className='fr';b.ariaLabel=b.title=f.t+' · '+f.s+' · '+f.d.slice(0,4);
   b.style.cssText=`left:${f.x-f.r}px;top:${f.yw-f.r}px;width:${f.r*2}px;height:${f.r*2}px;--k:${col[f.c]};--k2:${f.c2?col[f.c2]:'transparent'}`;
-  if(f.img)b.style.backgroundImage=`url("${f.img}")`;b.dataset.i=i;b.dataset.v=f.yw;world.append(b);
-  let l=null;if(f.z>1){l=document.createElement('div');l.className='lab';l.textContent=f.t;l.style.left=f.x+'px';l.style.top=(f.yw+f.r+10)+'px';l.dataset.v=f.yw;world.append(l)}
+  if(f.img)b.style.backgroundImage=`url("${f.img}")`;else{b.classList.add('nc');b.style.fontSize=f.r+'px';b.textContent='♪'}b.dataset.i=i;b.dataset.v=f.yw;world.append(b);
+  let l=null;if(f.z>1){l=document.createElement('div');l.className='lab';l.textContent=f.t;l.style.left=f.x+'px';l.style.top=(f.yw+f.r+10)+'px';l.dataset.v=f.yw;world.append(l);labs[i]=l}
   return b});
+const tips=D.br.map(b=>{const d=document.createElement('div'),e=b.p[b.p.length-1];d.className='tip';d.style.cssText=`left:${e[0]}px;top:${e[1]-150}px;color:${col[b.c]}`;d.dataset.v=e[1];world.append(d);return d});
+/* chioma: disegnata una volta su tela a metà risoluzione (leggera anche sul telefono) */
+const fol=document.createElement('canvas'),Q=.4;fol.id='fol';fol.width=D.W*Q;fol.height=D.H*Q;fol.style.width=D.W+'px';fol.style.height=D.H+'px';world.prepend(fol);
+function foliage(){const g=fol.getContext('2d'),day=document.documentElement.dataset.theme==='day',css=getComputedStyle(document.documentElement);
+  g.setTransform(Q,0,0,Q,0,0);g.clearRect(0,0,D.W,D.H);rnd=23;
+  const green=day?['#7f9b5a','#96ae66','#5f8350','#b0bd74','#6d8f48']:['#2f4a2b','#40602f','#52732f','#27422c','#64803a'],wood=css.getPropertyValue('--wood');
+  const inText=(x,y)=>D.txt.some(t=>x>t.x-25&&x<t.x+t.w+25&&y>t.y-20&&y<t.y+t.h+20);
+  const leaf=(x,y,l,a,c,o)=>{g.save();g.translate(x,y);g.rotate(a);g.globalAlpha=o;g.fillStyle=c;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(l/2,-l/2.1,l,0);g.quadraticCurveTo(l/2,l/2.1,0,0);g.fill();g.restore()};
+  const clump=(x,y,n,rx,ry,tint)=>{for(let i=0;i<n;i++){const a=R()*6.283,r=Math.sqrt(R()),px=x+Math.cos(a)*r*rx,py=y+Math.sin(a)*r*ry;
+    leaf(px,py,24+R()*30,R()*6.283,R()<.2?tint:green[R()*5|0],(inText(px,py)?.12:(day?.5:.62)+R()*.3))}};
+  const twig=(x0,y0,x1,y1,w)=>{g.globalAlpha=.9;g.strokeStyle=wood;g.lineCap='round';g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(x0+(x1-x0)*.25,y1+(y0-y1)*.25,x1,y1);g.stroke()};
+  const pts=[];D.br.forEach(b=>b.p.forEach(q=>{if(q[1]<b.fork-250)pts.push([q[0],q[1],col[b.c],b.c])}));
+  const tint=c=>css.getPropertyValue('--c-'+c).trim();
+  const clumps=[];
+  pts.forEach((q,i)=>{if(i%2)return;const side=R()<.5?-1:1;[side,-side].forEach(d=>{const x=q[0]+d*(80+R()*200),y=q[1]-30-R()*130;clumps.push([x,y,q,q[3]])})});
+  /* riempie la chioma: ogni ciuffo è attaccato al ramo più vicino */
+  const top=Math.min(...D.br.map(b=>b.last));
+  for(let y=top-60;y<D.H-900;y+=150){const u=(D.H-y)/D.H,hw=1750*Math.min(1,u*1.75+.04)**.85*(1-Math.max(0,u-.84)*1.7);
+    for(let x=D.W/2-hw;x<=D.W/2+hw;x+=165){const cx=x+R()*110-55,cy=y+R()*110-55;let best,bd=1e9;
+      for(const q of pts){if(q[1]<cy+30)continue;const d=(q[0]-cx)**2+(q[1]-cy)**2;if(d<bd){bd=d;best=q}}
+      if(best&&bd<620**2)clumps.push([cx,cy,best,best[3]])}}
+  clumps.forEach(([x,y,q])=>twig(q[0],q[1],x,y,4+R()*5));
+  clumps.forEach(([x,y,q,c])=>clump(x,y,17,105,85,tint(c)));
+  D.f.forEach(f=>clump(f.x,f.yw,6,f.r+40,f.r+32,tint(f.c)));
+  g.globalAlpha=1}
 /* crescita: visibile tutto ciò che sta sotto la quota raggiunta */
 let level=0,levelNow=D.H,lraf;
 function grow(y){level=y;cancelAnimationFrame(lraf);
   world.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('off',+e.dataset.v<y-60));
   const from=levelNow,t0=performance.now(),c=$('#clr');
-  const step=t=>{const k=Math.min(1,(t-t0)/1800);levelNow=from+(Math.max(0,y-90)-from)*k;c.setAttribute('y',levelNow);c.setAttribute('height',D.H+200-levelNow);if(k<1)lraf=requestAnimationFrame(step)};
+  const step=t=>{const k=Math.min(1,(t-t0)/1800);levelNow=from+(Math.max(0,y-90)-from)*k;fol.style.clipPath=`inset(${Math.max(0,levelNow-200)}px 0 0 0)`;c.setAttribute('y',levelNow);c.setAttribute('height',D.H+200-levelNow);if(k<1)lraf=requestAnimationFrame(step)};
   lraf=requestAnimationFrame(step)}
 /* camera */
 let cam={x:M,y:D.H-500,k:.5},craf;
@@ -161,7 +189,7 @@ function light(i){fr.forEach((b,j)=>b.classList.toggle('on',i.includes(j)))}
 /* percorso */
 let idx=0,auto=false,tmr;
 $('#years').innerHTML=D.ch.map((c,i)=>`<button data-i="${i}"></button>`).join('');
-function setAuto(v){auto=v;$('#pp').textContent=v?'❚❚':'▶';$('#pp').ariaLabel=v?T_.pause:T_.resume;clearTimeout(tmr)}
+function setAuto(v){auto=v;$('#pp').textContent=v?'❚❚':'▶\uFE0E';$('#pp').ariaLabel=v?T_.pause:T_.resume;clearTimeout(tmr)}
 function open(){$('#intro').style.display='none';$('#dock').style.display='block';$('#legend').style.display='flex'}
 function chapterRect(c){
   const t=D.txt[c.t],main=c.f.map(i=>D.f[i]),phone=innerWidth<700;
@@ -191,22 +219,24 @@ function zoom(f,px=innerWidth/2,py=innerHeight/2){const k=Math.max(.08,Math.min(
   cam={x:wx-(px-innerWidth/2)/k,y:wy-(py-innerHeight/2)/k,k};apply()}
 const free=()=>{explore();grow(0)};
 $('#zi').onclick=()=>{free();zoom(1.4)};$('#zo').onclick=()=>{free();zoom(1/1.4)};
-function words(){T_=UI[lang];document.documentElement.lang=lang;document.title='IOSSA · '+T_.title;
-  $('#intro h1').textContent=T_.title;$('#intro p').textContent=T_.sub;$('#go').textContent=T_.go;$('#all').textContent=T_.all;
+function words(){T_=UI[lang];document.documentElement.lang=lang;document.title='IOSSA · '+T_.short;
+  $('#intro h1').textContent=T_.title;$('#go').textContent=T_.go;$('#all').textContent=T_.all;
   for(const[id,k]of[['prev','back'],['next','fwd'],['zo','out'],['zi','in'],['snd','audio']])$('#'+id).ariaLabel=T_[k];
   $('#pp').ariaLabel=auto?T_.pause:T_.resume;$('#card button').ariaLabel=T_.close;
   txt.forEach((d,i)=>{const t=D.txt[i];d.querySelector('.y').textContent=t.yr[lang];d.querySelector('h2').textContent=t.t[lang];d.querySelector('p').textContent=t.p[lang]});
   [...$('#years').children].forEach((b,i)=>{const l=D.ch[i].l;b.textContent=l[lang]||l});
-  $('#legend').innerHTML=D.cats.map(c=>`<button data-c="${c[0]}" style="--k:${col[c[0]]}"><i></i>${T_.cats[c[0]]||c[1]}</button>`).join('')+`<button data-c=""><i style="background:var(--year)"></i>${T_.whole}</button>`;
+  $('#legend').innerHTML=[['v',T_.sang],['w',T_.wrote],['p',T_.made]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${flt.has(k)}">${l}</button>`).join('');
+  tips.forEach((d,i)=>{const c=D.br[i].c;d.textContent=T_.cats[c]||D.cats.find(q=>q[0]===c)[1]});
   document.querySelectorAll('#prefs [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));theme(document.documentElement.dataset.theme)}
-function theme(v){document.documentElement.dataset.theme=v;const b=$('#theme');b.textContent=v==='day'?'☾':'☀';b.ariaLabel=b.title=v==='day'?T_.night:T_.day}
+function theme(v){document.documentElement.dataset.theme=v;const b=$('#theme');b.textContent=v==='day'?'☾\uFE0E':'☀\uFE0E';foliage();b.ariaLabel=b.title=v==='day'?T_.night:T_.day}
 const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 $('#prefs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='theme'){const v=document.documentElement.dataset.theme==='day'?'night':'day';theme(v);keep('albero-theme',v)}
   else{lang=b.dataset.l;keep('lang',lang);closeCard();words()}};
 words();
-$('#legend').onclick=e=>{const b=e.target.closest('button');if(!b)return;free();const c=b.dataset.c;if(!c){light([]);fly(overview());return}
-  const fs=D.f.filter(f=>f.c===c);fly(fit(Math.min(...fs.map(f=>f.x))-80,Math.min(...fs.map(f=>f.yw))-120,Math.max(...fs.map(f=>f.x))+80,Math.max(...fs.map(f=>f.yw))+120,1))};
+$('#legend').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.f;flt.has(k)?flt.delete(k):flt.add(k);
+  b.setAttribute('aria-pressed',flt.has(k));filter();if(auto)setAuto(false);if(level){grow(0)}};
+function filter(){D.f.forEach((f,i)=>{const no=[...flt].some(k=>!f.k.includes(k));fr[i].classList.toggle('dim',no);if(labs[i])labs[i].classList.toggle('dim',no)})}
 /* scheda */
 function closeCard(){$('#card').style.display='none'}
 $('#card button').onclick=()=>{closeCard();quiet();light([])};

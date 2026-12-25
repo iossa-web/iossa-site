@@ -5,10 +5,11 @@ ROOT=os.path.dirname(os.path.abspath(__file__))
 L=json.load(open(ROOT+'/catalogo/data.json'))
 REL={r['id']:r for r in json.load(open(ROOT+'/catalogo/releases.json'))}
 random.seed(7)
-W=3900; MID=W/2
+W=4000; MID=W/2; HALF=1750
 # rami da sinistra a destra: chiave, nome, colore, ascissa
-CATS=[('terzi','Per altri cantanti','#6fbf73',640),('dance','Dance / EDM','#35c4d7',1060),('pop','Pop in inglese','#e9b44c',1530),
-      ('chr','Christian music','#9a90f5',2150),('cat','Musica cattolica','#f3efe4',2720),('nap','Canzone napoletana','#e4572e',3140),('mus','Musical','#c45ab3',3420)]
+# chiave, nome, colore, posizione nella chioma (-1 sinistra, 1 destra)
+CATS=[('terzi','Per altri cantanti','#6fbf73',-.84),('dance','Dance / EDM','#35c4d7',-.53),('pop','Pop in inglese','#e9b44c',-.23),
+      ('chr','Christian music','#9a90f5',.07),('cat','Musica cattolica','#f3efe4',.40),('nap','Canzone napoletana','#e4572e',.66),('mus','Musical','#c45ab3',.86)]
 CX={c[0]:c[3] for c in CATS}
 def slug(s):
     s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
@@ -56,27 +57,34 @@ for k,v in G.items():
     if os.path.exists(f'{ROOT}/albero/audio/{s}.mp3'): au=f'/albero/audio/{s}.mp3'
     elif s.startswith('why-can'): au='sc:https://soundcloud.com/iossaofficial/01-amici-9-angelo-why-cant-i'
     elif s in DEAN and os.path.exists(f'{ROOT}/JesusTheGreatIAM/audio/{s}.mp3'): au=f'/JesusTheGreatIAM/audio/{s}.mp3'
-    F.append(dict(t=title,s=who,d=x['d'],y=frac(x['d']),c=ln[0],c2=ln[1] if len(ln)>1 else '',z=size,img=img,u=x.get('u') or '',au=au,id=s))
+    rr={q for y in v for q in y['r']}
+    k=('v' if rr&{'V','BV','Choir'} else '')+('w' if rr&{'C','L','CW'} else '')+('p' if rr&{'Pr','CoPr','VP'} else '')
+    F.append(dict(k=k,t=title,s=who,d=x['d'],y=frac(x['d']),c=ln[0],c2=ln[1] if len(ln)>1 else '',z=size,img=img,u=x.get('u') or '',au=au,id=s))
 R=[24,31,50,84]
 # altezza degli anni secondo l'affollamento
 Y0,Y1=2010,2027
 dens=collections.Counter((int(f['y']),f['c']) for f in F)
 H={}
 for y in range(Y0,Y1):
-    H[y]=max(240,max([dens[(y,c)] for c,*_ in CATS])*31+140)
+    H[y]=max(250,max([dens[(y,c)] for c,*_ in CATS])*24+150)
     if y==2010: H[y]=480
     if y==2011: H[y]=400
-TOP=200; TOT=sum(H.values()); HW=TOT+TOP+420
+TOP=480; TOT=sum(H.values()); HW=TOT+TOP+420
 def yy(t):
     a=int(t); base=HW-420-sum(H[y] for y in range(Y0,min(a,Y1)))
     return base-(t-a)*H.get(a,0)
 # i rami lasciano il tronco quando nasce il genere e si aprono salendo
 OFF={c[0]:(i-3)*15 for i,c in enumerate(CATS)}
 FORK={c:min(HW-330,max(yy(f['y']) for f in F if f['c']==c)+520) for c,*_ in CATS}
+LANE={c[0]:c[3] for c in CATS}
+PH={'terzi':0.0,'dance':2.6,'pop':5.0,'chr':1.3,'cat':3.9,'nap':.6,'mus':3.2}
+def env(y):
+    u=max(0,min(1,(HW-y)/HW))
+    return HALF*min(1,u*1.75+.04)**.85*(1-max(0,u-.84)*1.7)
 def bx(c,y):
-    a=max(0,min(1,(FORK[c]-y)/1700))
-    e=math.sin(a*math.pi/2)**1.25
-    return MID+OFF[c]+(CX[c]-MID-OFF[c])*e+math.sin(y/230+OFF[c])*26*a
+    a=max(0,min(1,(FORK[c]-y)/1500))
+    e=math.sin(a*math.pi/2)**1.2
+    return MID+OFF[c]*(1-e)+(LANE[c]*env(y)+math.sin(y/390+PH[c])*270+math.sin(y/170+PH[c]*2)*45)*e
 # fogliame: testi (categoria, anno, x, titolo, testo)
 TXT=[
  ('pop',2010.2,880,'2010','Il primo disco',"Il mio primo disco l’ho inciso durante la mia partecipazione ad “Amici”: la canzone era stata scritta per Paolo Nutini, ma toccò a me cantarla e finì nella compilation."),
@@ -120,16 +128,17 @@ DX=[-560,120,-560,90,-540,160,-560,90,120,-540]
 for n,(c,t,x,yr,title,text) in enumerate(TXT):
     lines=math.ceil(max(len(text),len(TR['en'][n][2]),len(TR['es'][n][2]))/36); h=110+lines*33
     y=max(40,min(yy(t)-h/2,HW-h-60))
-    x=max(40,min(W-TW-40,bx(c,yy(t))+DX[n]))
+    x=max(40,min(W-TW-40,bx(c,yy(t))+(DX[n]*.6 if n else -520)))
     while any(x<b[2]+20 and x+TW>b[0]-20 and y<b[3]+20 and y+h>b[1]-20 for b in boxes): y-=30
     boxes.append((x,y,x+TW,y+h)); T.append(dict(c=c,x=round(x),y=round(y),w=TW,h=h,yr={'it':yr,'en':TR['en'][n][0],'es':TR['es'][n][0]},t={'it':title,'en':TR['en'][n][1],'es':TR['es'][n][1]},p={'it':text,'en':TR['en'][n][2],'es':TR['es'][n][2]}))
 def free(x,y,r,placed):
     if not (r+10<x<W-r-10 and r+10<y<HW-200): return False
+    if abs(x-MID)>env(y)+260: return False
     for bx0,by0,bx1,by1 in boxes:
         if bx0-r-8<x<bx1+r+8 and by0-r-8<y<by1+r+8: return False
     return all((x-a)**2+(y-b)**2>(r+s+12)**2 and not (r>40 and s>40 and abs((y+r)-(b+s))<50 and abs(x-a)<215) for a,b,s in placed)
 placed=[]
-cand=sorted(((dx,dy) for dx in range(-700,701,16) for dy in range(-520,521,16)),key=lambda p:(abs(p[0])+1.7*abs(p[1])))
+cand=sorted(((dx,dy) for dx in range(-800,801,16) for dy in range(-640,641,16)),key=lambda p:(abs(p[0])+1.7*abs(p[1])))
 for f in sorted(F,key=lambda f:(-f['z'],f['y'])):
     r=R[f['z']]; side=random.choice((-1,1)); y0=yy(f['y']); x0=bx(f['c'],y0)+side*(r+24)
     for dx,dy in cand:

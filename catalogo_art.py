@@ -43,6 +43,22 @@ def find(x):
             return min(c,key=lambda r:abs(int(r['year'] or y)-int(y)))['id']
     return None
 
+# copertine trovate una per una (Deezer, e tracce verificate dentro l'album Spotify)
+DZ='https://cdn-images.dzcdn.net/images/cover/%s/500x500-000000-80-0-0.jpg'
+EXTRA={('Mindshake','myrisemyfall'):'20c1bad7167c403b02d9c3d3eab99e6c',('Roby Montano','outofmyway'):'52ae42b32d233f9f40825a952000aff8',
+ ('Danilo Secli','aboutme'):'c0ac4ec407de68217f89b7f0febd004d',('NRD1','listenforoncenow'):'e2c43b1d46119de4d554d962a6b49e99',
+ ('Samuele Sartini','itwillshine'):'2f606569798e80468180daea22d3ae8b',('Raiju','partyneverstops'):'f12b2078f752c0246b5087c0ef842f58',
+ ('BORDERLESS','serena'):'a952032759c8ab0b4d49871a74ea8d1e',('BORDERLESS','northtosouth'):'5fc1b0a77a262d6624aa5dcb20239efa',
+ ('Sara Russo','cestlavie'):'53e13b91f7b2618daef7f59f44853e11',('Ciara Lawless','halftheman'):'799b8cc982b0d88db22f82fa9e8cffc2',
+ ('la capella','westillhope'):'772aff12072dbaeee35ff81a9a0dcb89',('Cris 88 Keys','hotairballoon'):'99fe87d9dbae39dd7d49a448c4aabf5b'}
+TRACCE={'orahosceltote':'3Tdjeq9cY8IASbqQH7XlOy','aleluya':'0dlmLBMxEHIasJZStbnnDL','nonavropauramai':'3V1FUhN1xI7SHxymCIl71a','ilmondononefattoperte':'3V1FUhN1xI7SHxymCIl71a'}
+def extra(x):
+    who=x['p'].split(' · ')[0].replace("'",'').replace('ì','i')
+    for (a,t),h in EXTRA.items():
+        if who.startswith(a) and n(x['b'])==t: return DZ%h
+ref={}
+for y in D:
+    if y.get('a') and y.get('u'): ref[y['u'].split('/')[-1]]=(y['a'],y['u'])
 for x in D:
     x.pop('a',None); x.pop('u',None)
     i=find(x)
@@ -53,6 +69,11 @@ for x in D:
     else:
         for t,path in LOCAL.items():
             if x['p'].startswith('Cantàmmo') and n(x['b'])==n(t): x['a']=path
+for x in D:
+    if x.get('a'): continue
+    k=TRACCE.get(n(x['b'])) if x['p'].startswith('Cantàmmo') else None
+    if k and k in ref: x['a'],x['u']=ref[k]
+    elif extra(x): x['a']=extra(x)
 json.dump(D,open(ROOT+'/catalogo/data.json','w'),ensure_ascii=False,separators=(',',':'))
 w={(n(x['b']),x['p']) for x in D}; g={(n(x['b']),x['p']) for x in D if x.get('a')}
 print('crediti con copertina',sum(1 for x in D if x.get('a')),len(D),'| titoli',len(g),len(w))
