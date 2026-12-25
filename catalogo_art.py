@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Aggiunge le copertine (a=immagine, u=link Spotify) a catalogo/data.json."""
+import json,re,unicodedata,collections,os
+ROOT=os.path.dirname(os.path.abspath(__file__))
+D=json.load(open(ROOT+'/catalogo/data.json'))
+ALL=json.load(open(ROOT+'/catalogo/releases.json'))
+R=[r for r in ALL if not r.get('artist')]
+A={(r['artist'],n0):r['id'] for r in ALL if r.get('artist') for n0 in [r['title']]}
+def n(s):
+    s=unicodedata.normalize('NFD',s.lower())
+    s=re.sub(r'\(.*?\)|\[.*?\]| - .*$| feat\..*$','',s)
+    return re.sub(r'[^a-z0-9]','',s)
+byid={r['id']:r for r in ALL}
+LOCAL={'A Fede \'e Maria':'/images/cg/a-fede.webp','Figlio di Re':'/images/cg/figlio-di-re.webp'}
+proj=[("M' Shalem (musical)",'5WTmWhtwnK5K3tdLN7NPFB'),('Rallégrati','5g0YirorJ8Xim0iDc3fJMq'),('Una Porta di Speranza','03vYN2wANdQWDmhBCoMqvk'),('Cambia in grazia','5P7BmHDRAOHMybEejbj2MS'),('Life Will Always Shine','09txk377745dz94BluZzsm'),('Unplugged Live','2VEusUH98kl8c4E0omZcny')]
+def find(x):
+    for k,i in proj:
+        if k in x['p']: return i
+    for (a,t),i in A.items():
+        if x['p']==a and n(x['b'])==n(t): return i
+    own=x['p'].startswith(('Cantàmmo','Iossa','Ecce Homo'))
+    y=x['d'][:4]
+    for key in (x['t'],x['b']):
+        c=[r for r in R if n(r['title'])==n(key)]
+        if x.get('p','').startswith('Ecce'): c=[r for r in c if r['year']==y]
+        same=[r for r in c if r['year']==y]
+        if same:
+            ex=[r for r in same if r['title'].lower()==key.lower()]
+            return (ex or same)[0]['id']
+        if own and c:
+            return min(c,key=lambda r:abs(int(r['year'] or y)-int(y)))['id']
+    return None
+
+for x in D:
+    x.pop('a',None); x.pop('u',None)
+    i=find(x)
+    if i:
+        x['a']='https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02'+byid[i]['h']
+        x['u']='https://open.spotify.com/album/'+i
+    else:
+        for t,path in LOCAL.items():
+            if x['p'].startswith('Cantàmmo') and n(x['b'])==n(t): x['a']=path
+json.dump(D,open(ROOT+'/catalogo/data.json','w'),ensure_ascii=False,separators=(',',':'))
+w={(n(x['b']),x['p']) for x in D}; g={(n(x['b']),x['p']) for x in D if x.get('a')}
+print('crediti con copertina',sum(1 for x in D if x.get('a')),len(D),'| titoli',len(g),len(w))
