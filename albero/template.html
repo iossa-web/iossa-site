@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IOSSA · L'albero</title>
+<meta name="description" content="La mia storia discografica, ramo per ramo.">
+<link rel="icon" href="/images/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#14100f;--ink:#f3efe4;--dim:#a99f93;--dock:104px}
+html{background:var(--bg)}
+body{color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;overflow-x:hidden;padding-bottom:calc(var(--dock) + 40px)}
+header{text-align:center;padding:70px 20px 30px}
+h1{font-weight:400;font-size:clamp(44px,9vw,84px);line-height:1}
+header p{font-style:italic;color:var(--dim);font-size:21px;margin-top:12px}
+#go{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+button{font:inherit;font-size:19px;color:var(--ink);background:none;border:1px solid #6b5f55;border-radius:40px;padding:10px 24px;cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+#legend{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:30px auto 0;max-width:760px;font-size:17px;color:var(--dim)}
+#legend i{display:inline-block;width:22px;height:3px;border-radius:3px;margin-right:7px;vertical-align:middle}
+#tree{position:relative;max-width:1100px;margin:0 auto}
+#lines{position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;pointer-events:none}
+#lines path{fill:none;stroke-width:2.5;stroke-linecap:round;opacity:.85}
+section{position:relative;min-height:520px;padding:70px 0}
+.txt{position:relative;width:290px;margin-left:20px;opacity:0;transform:translateY(24px);transition:.9s}
+section:nth-child(even) .txt{margin-left:auto;margin-right:20px}
+section.in .txt{opacity:1;transform:none}
+.yr{font-style:italic;font-size:22px;color:var(--dim)}
+h2{font-weight:500;font-size:36px;line-height:1.1;margin:4px 0 14px}
+.txt p{font-size:21px;line-height:1.45}
+.node{position:absolute;z-index:2;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;padding:0;border:2px solid var(--bg);box-shadow:0 0 0 2px var(--ring),0 8px 24px #0009;background:#2a2320 center/cover;transform:scale(.6);opacity:0;transition:.6s}
+.node.big{width:112px;height:112px;margin:-56px 0 0 -56px}
+section.in .node{transform:scale(1);opacity:1}
+.node.playing{box-shadow:0 0 0 3px var(--ring),0 0 34px var(--ring)}
+.node span{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:150px;font-size:15px;line-height:1.1;text-align:center;color:var(--ink);text-shadow:0 0 6px var(--bg),0 0 6px var(--bg),0 0 3px var(--bg)}
+.draw{display:block;width:100%;margin-top:22px;opacity:.75;-webkit-mask:linear-gradient(100deg,#000 45%,#0000 55%) 100% 0/230% 100%;mask:linear-gradient(100deg,#000 45%,#0000 55%) 100% 0/230% 100%;transition:-webkit-mask-position 2.6s ease,mask-position 2.6s ease}
+section.in .draw{-webkit-mask-position:0 0;mask-position:0 0}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#1d1715f2;border-top:1px solid #3a302b;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:none}
+#dock.show{display:block}
+#dock .w{max-width:620px;margin:0 auto}
+#now{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px;margin-bottom:5px}
+#now b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#now button{font-size:15px;padding:2px 14px;white-space:nowrap}
+#sp,#scw{height:80px}#scw{display:none}#dock iframe{width:100%;height:80px;border:0;display:block}
+footer{text-align:center;color:var(--dim);font-size:19px;padding:40px 20px}
+footer a{color:var(--ink)}
+@media(max-width:960px){
+ section{padding:46px 0;min-height:0}
+ .txt,section:nth-child(even) .txt{margin:0 14px 0 132px;width:auto}
+ h2{font-size:29px}.txt p{font-size:19px}
+ .node{width:52px;height:52px;margin:-26px 0 0 -26px}.node.big{width:66px;height:66px;margin:-33px 0 0 -33px}
+ .node span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>L'albero</h1>
+<p>La mia storia, ramo per ramo.</p>
+<div id="go"><button id="with">Inizia con la musica</button><button id="without">Esplora in silenzio</button></div>
+<div id="legend"></div>
+</header>
+<main id="tree"><svg id="lines"></svg></main>
+<footer><a href="/catalogo/">Tutto il catalogo</a> · <a href="/">iossa.me</a></footer>
+<div id="dock"><div class="w"><div id="now"><b id="title"></b><button id="mute">Ferma la musica</button></div><div id="sp"><div></div></div><div id="scw"></div></div></div>
+<script>
+const D=__DATA__, $=s=>document.querySelector(s), tree=$('#tree'), svg=$('#lines');
+const color=Object.fromEntries(D.cats.map(c=>[c[0],c[2]]));
+$('#legend').innerHTML=D.cats.map(c=>`<span><i style="background:${c[2]}"></i>${c[1]}</span>`).join('');
+const secs=D.ch.map((c,i)=>{
+  const s=document.createElement('section');
+  s.innerHTML=`<div class="txt"><div class="yr">${c.y}</div><h2>${c.title}</h2><p>${c.text}</p>${c.draw?`<img class="draw" loading="lazy" alt="" src="/albero/${c.draw}.webp">`:''}</div>`;
+  c.n.forEach(n=>{
+    const b=document.createElement('button');b.className='node'+(n.big?' big':'');b.style.setProperty('--ring',color[n.c[0]]);
+    b.style.backgroundImage=`url("${n.img}")`;b.title=b.ariaLabel=n.title+' · '+n.sub;b.innerHTML=`<span>${n.title}</span>`;
+    b.onclick=()=>{sound=true;play(n,true)};s.append(b);n.el=b;
+  });
+  tree.append(s);c.el=s;return s;
+});
+function layout(){
+  const W=tree.clientWidth, mob=innerWidth<=960, K=D.cats.map(c=>c[0]);
+  const gap=mob?16:50, x0=mob?16:W/2-gap*3, lane=k=>x0+K.indexOf(k)*gap;
+  D.ch.forEach(c=>{
+    const txt=c.el.querySelector('.txt'), step=mob?96:150;
+    c.el.style.minHeight=Math.max(txt.offsetHeight+(mob?92:140), c.n.length*step+(mob?60:100))+'px';
+    const H=c.el.offsetHeight;
+    c.n.forEach((n,j)=>{
+      let x=lane(n.c[0]);
+      if(mob)x=Math.min(Math.max(x,36),96);
+      const y=H*(j+.6)/(c.n.length+.2);
+      n.el.style.left=x+'px';n.el.style.top=y+'px';n.px=x;n.py=c.el.offsetTop+y;
+    });
+  });
+  const H=tree.offsetHeight, curve=(a,b)=>`C${a[0]},${(a[1]+b[1])/2} ${b[0]},${(a[1]+b[1])/2} ${b[0]},${b[1]} `;
+  let h='';
+  K.forEach(k=>{
+    const pts=D.ch.flatMap(c=>c.n).filter(n=>n.c.includes(k)).map(n=>[n.px,n.py]).sort((a,b)=>a[1]-b[1]);
+    if(!pts.length)return;
+    const root=[mob?56:W/2, Math.max(0,pts[0][1]-230)];
+    let d=`M${root[0]},0 L${root} `, last=root;
+    pts.forEach(p=>{
+      if(p[1]-last[1]>340){const a=[lane(k),last[1]+150],b=[lane(k),p[1]-150];d+=curve(last,a)+`L${b} `;last=b}
+      d+=curve(last,p);last=p;
+    });
+    const end=[lane(k),H];if(H-last[1]>180){const a=[lane(k),last[1]+150];d+=curve(last,a)+`L${end}`}else d+=curve(last,end);
+    h+=`<path d="${d}" stroke="${color[k]}"/>`;
+  });
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;svg.setAttribute('preserveAspectRatio','xMinYMin slice');grow();
+}
+let grown=0;
+function grow(){
+  const top=tree.getBoundingClientRect().top, y=Math.min(tree.offsetHeight,Math.max(0,innerHeight*.72-top));
+  grown=Math.max(grown,y);svg.style.height=grown+'px';svg.setAttribute('viewBox',`0 0 ${tree.clientWidth} ${grown||1}`);
+  let act=null;
+  D.ch.forEach(c=>{const r=c.el.getBoundingClientRect();if(r.top<innerHeight*.8)c.el.classList.add('in');if(r.top<innerHeight*.5&&r.bottom>innerHeight*.4)act=c});
+  if(act!==cur){cur=act;clearTimeout(wait);if(act&&sound)wait=setTimeout(()=>chapter(act),600)}
+}
+/* musica */
+let sound=false,cur=null,wait,stopT,ctrl=null,api=null,pending=null,scWidget=null;
+function load(src,cb){const s=document.createElement('script');s.src=src;s.async=true;if(cb)s.onload=cb;document.head.append(s)}
+window.onSpotifyIframeApiReady=a=>{api=a;if(pending){const p=pending;pending=null;spotify(p)}};
+load('https://open.spotify.com/embed/iframe-api/v1');
+load('https://w.soundcloud.com/player/api.js');
+function spotify(uri){
+  if(!api){pending=uri;return}
+  if(ctrl){ctrl.loadUri(uri);ctrl.play();return}
+  if(ctrl===undefined){pending=uri;return}
+  ctrl=undefined;
+  api.createController($('#sp>div'),{uri,height:80,width:'100%'},c=>{
+    ctrl=c;c.addListener('ready',()=>{if(sound)c.play()});
+    if(pending){const p=pending;pending=null;spotify(p)}
+  });
+}
+function soundcloud(url){
+  $('#scw').innerHTML=`<iframe allow="autoplay" title="SoundCloud" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&auto_play=true&show_artwork=true&show_comments=false"></iframe>`;
+}
+function stopAll(){clearTimeout(stopT);if(ctrl)ctrl.pause();$('#scw').innerHTML=''}
+function mark(n){document.querySelectorAll('.node.playing').forEach(e=>e.classList.remove('playing'));if(n)n.el.classList.add('playing')}
+function play(n,manual){
+  stopAll();$('#dock').classList.add('show');mark(n);$('#mute').textContent='Ferma la musica';
+  $('#sp').style.display=n.sc?'none':'block';$('#scw').style.display=n.sc?'block':'none';
+  if(n.sc){$('#title').textContent=n.title+' · '+n.sub;soundcloud(n.sc);return}
+  if(n.tracks){let i=0;const next=()=>{const t=n.tracks[i++%n.tracks.length];$('#title').textContent=t[1]+' · Scugnizzi';spotify(t[0]);if(i<n.tracks.length)stopT=setTimeout(next,14000);else stopT=setTimeout(()=>ctrl&&ctrl.pause(),14000)};next();return}
+  $('#title').textContent=n.title+' · '+n.sub;spotify(n.uri);
+  if(!manual)stopT=setTimeout(()=>ctrl&&ctrl.pause(),25000);
+}
+function chapter(c){play(c.n[c.q[0]])}
+function start(on){sound=on;$('#with').classList.toggle('on',on);$('#without').classList.toggle('on',!on);
+  if(on){const c=cur||D.ch[0];chapter(c);if(!cur)secs[0].scrollIntoView({behavior:'smooth'})}else{stopAll();mark();$('#dock').classList.remove('show');secs[0].scrollIntoView({behavior:'smooth'})}}
+$('#with').onclick=()=>start(true);$('#without').onclick=()=>start(false);
+$('#mute').onclick=()=>{sound=false;stopAll();mark();$('#dock').classList.remove('show');$('#with').classList.remove('on')};
+addEventListener('scroll',grow,{passive:true});
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;grown=0;layout()}else grow()});
+layout();addEventListener('load',layout);document.fonts&&document.fonts.ready.then(layout);
+document.addEventListener('load',e=>{if(e.target.classList&&e.target.classList.contains('draw'))layout()},true);
+</script>
+</body>
+</html>
