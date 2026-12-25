@@ -17,6 +17,14 @@ def find(x):
     for k,i in proj:
         if k in x['p']: return i
     if x['p']=='Diacho' and n(x['b']) in (n('Light Blue'),n('Never Say Never')): return '4fgpxAEyq4H2Gy5YcgegbF'
+    if x['p']=='Claudia Lorelle' and n(x['b']) in (n('Llego la Navidad'),n('Venid Fieles Todos')): return '1Pnv5tPuhqoAjfynDzr5Ga'
+    if x['p']=='Claudia Lorelle' and n(x['b'])==n('Perdóname'): return '6ojqWvE6RfddRqGYlPLVWu'
+    ALB={'4XGKXdvSeOVU9xjAjdJ52S':["'A gente 'e Dio","Gesù è la mia felicità","Grido sì","Il disegno perfetto di Dio","Figlio di Re","Vieni e vedi","Vieni Signor Gesù","Ho scoperto che ci sei"],
+         '0zrIBydhGzKKRCKTtOc1rY':["Signore Pietà","Padre Nostro","Agnello di Dio"],
+         '5Cq4RZ90ZeaHY23kMDH9wv':["Io accolgo te"]}
+    if x['p']=='Cantàmmo a Gesù!':
+        for a,ts in ALB.items():
+            if x.get('d','')[:4]==('2023' if a.startswith('4XG') else '2025' if a.startswith('0zr') else '2024') and n(x['b']) in [n(t) for t in ts]: return a
     c=[i for (a,t),i in A.items() if x['p']==a and n(x['b'])==n(t)]
     if c:
         c.sort(key=lambda i:('remix' in byid[i]['title'].lower())!=('remix' in x['t'].lower()))
