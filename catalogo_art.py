@@ -12,12 +12,14 @@ def n(s):
     return re.sub(r'[^a-z0-9]','',s)
 byid={r['id']:r for r in ALL}
 LOCAL={'A Fede \'e Maria':'/images/cg/a-fede.webp','Figlio di Re':'/images/cg/figlio-di-re.webp'}
-proj=[("M' Shalem (musical)",'5WTmWhtwnK5K3tdLN7NPFB'),('Rallégrati','5g0YirorJ8Xim0iDc3fJMq'),('Una Porta di Speranza','03vYN2wANdQWDmhBCoMqvk'),('Cambia in grazia','5P7BmHDRAOHMybEejbj2MS'),('Life Will Always Shine','09txk377745dz94BluZzsm'),('Unplugged Live','2VEusUH98kl8c4E0omZcny')]
+proj=[("M' Shalem (musical)",'5WTmWhtwnK5K3tdLN7NPFB'),('Rallégrati','5g0YirorJ8Xim0iDc3fJMq'),('Una Porta di Speranza','03vYN2wANdQWDmhBCoMqvk'),('Cambia in grazia','5P7BmHDRAOHMybEejbj2MS'),('Life Will Always Shine','09txk377745dz94BluZzsm'),('Unplugged Live','2VEusUH98kl8c4E0omZcny'),('Ecce Homo','4Qv9phZbiRQ1Yl2Q1SxdgK')]
 def find(x):
     for k,i in proj:
         if k in x['p']: return i
-    for (a,t),i in A.items():
-        if x['p']==a and n(x['b'])==n(t): return i
+    c=[i for (a,t),i in A.items() if x['p']==a and n(x['b'])==n(t)]
+    if c:
+        c.sort(key=lambda i:('remix' in byid[i]['title'].lower())!=('remix' in x['t'].lower()))
+        return c[0]
     own=x['p'].startswith(('Cantàmmo','Iossa','Ecce Homo'))
     y=x['d'][:4]
     for key in (x['t'],x['b']):
