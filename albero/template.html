@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#14100f;--ink:#f3efe4;--dim:#a99f93;--dock:104px}
+:root{--bg:#14100f;--ink:#f3efe4;--dim:#a99f93;--dock:180px}
 html{background:var(--bg)}
 body{color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;overflow-x:hidden;padding-bottom:calc(var(--dock) + 40px)}
 header{text-align:center;padding:70px 20px 30px}
@@ -41,9 +41,15 @@ section.in .draw{-webkit-mask-position:0 0;mask-position:0 0}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#1d1715f2;border-top:1px solid #3a302b;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:none}
 #dock.show{display:block}
 #dock .w{max-width:620px;margin:0 auto}
-#now{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px;margin-bottom:5px}
+#now{font-size:17px;margin-bottom:5px;display:flex;min-width:0}
 #now b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#now button{font-size:15px;padding:2px 14px;white-space:nowrap}
+#ctl{display:flex;align-items:center;gap:6px;margin-top:6px}
+#ctl>button{font-size:18px;line-height:1;width:40px;height:34px;padding:0;flex:none}
+#mute:not(.on){opacity:.45;text-decoration:line-through}
+#years{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+#years button{font-size:15px;padding:4px 9px;white-space:nowrap;border-color:transparent;color:var(--dim)}
+#years button.on{border-color:#6b5f55;color:var(--ink);background:none}
+#player{display:none}#dock.sound #player{display:block}
 #sp,#scw{height:80px}#scw{display:none}#dock iframe{width:100%;height:80px;border:0;display:block}
 footer{text-align:center;color:var(--dim);font-size:19px;padding:40px 20px}
 footer a{color:var(--ink)}
@@ -61,12 +67,13 @@ footer a{color:var(--ink)}
 <header>
 <h1>L'albero</h1>
 <p>La mia storia, ramo per ramo.</p>
-<div id="go"><button id="with">Inizia con la musica</button><button id="without">Esplora in silenzio</button></div>
+<div id="go"><button id="with">Percorri con la musica</button><button id="without">Percorri in silenzio</button></div>
 <div id="legend"></div>
 </header>
 <main id="tree"><svg id="lines"></svg></main>
 <footer><a href="/catalogo/">Tutto il catalogo</a> · <a href="/">iossa.me</a></footer>
-<div id="dock"><div class="w"><div id="now"><b id="title"></b><button id="mute">Ferma la musica</button></div><div id="sp"><div></div></div><div id="scw"></div></div></div>
+<div id="dock"><div class="w"><div id="player"><div id="now"><b id="title"></b></div><div id="sp"><div></div></div><div id="scw"></div></div>
+<nav id="ctl"><button id="prev" aria-label="Capitolo precedente">‹</button><button id="pp" aria-label="Pausa">❚❚</button><button id="next" aria-label="Capitolo successivo">›</button><div id="years"></div><button id="mute" aria-label="Musica">♪</button></nav></div></div>
 <script>
 const D=__DATA__, $=s=>document.querySelector(s), tree=$('#tree'), svg=$('#lines');
 const color=Object.fromEntries(D.cats.map(c=>[c[0],c[2]]));
@@ -77,7 +84,7 @@ const secs=D.ch.map((c,i)=>{
   c.n.forEach(n=>{
     const b=document.createElement('button');b.className='node'+(n.big?' big':'');b.style.setProperty('--ring',color[n.c[0]]);
     b.style.backgroundImage=`url("${n.img}")`;b.title=b.ariaLabel=n.title+' · '+n.sub;b.innerHTML=`<span>${n.title}</span>`;
-    b.onclick=()=>{sound=true;play(n,true)};s.append(b);n.el=b;
+    b.onclick=()=>{setAuto(false);$('#dock').classList.add('show');setSound(true);play(n,true)};s.append(b);n.el=b;
   });
   tree.append(s);c.el=s;return s;
 });
@@ -117,7 +124,7 @@ function grow(){
   grown=Math.max(grown,y);svg.style.height=grown+'px';svg.setAttribute('viewBox',`0 0 ${tree.clientWidth} ${grown||1}`);
   let act=null;
   D.ch.forEach(c=>{const r=c.el.getBoundingClientRect();if(r.top<innerHeight*.8)c.el.classList.add('in');if(r.top<innerHeight*.5&&r.bottom>innerHeight*.4)act=c});
-  if(act!==cur){cur=act;clearTimeout(wait);if(act&&sound)wait=setTimeout(()=>chapter(act),600)}
+  if(!auto&&act&&act!==cur&&$('#dock').classList.contains('show')){cur=act;setIdx(D.ch.indexOf(act));clearTimeout(wait);if(sound)wait=setTimeout(()=>chapter(act),600)}
 }
 /* musica */
 let sound=false,cur=null,wait,stopT,ctrl=null,api=null,pending=null,scWidget=null;
@@ -141,18 +148,53 @@ function soundcloud(url){
 function stopAll(){clearTimeout(stopT);if(ctrl)ctrl.pause();$('#scw').innerHTML=''}
 function mark(n){document.querySelectorAll('.node.playing').forEach(e=>e.classList.remove('playing'));if(n)n.el.classList.add('playing')}
 function play(n,manual){
-  stopAll();$('#dock').classList.add('show');mark(n);$('#mute').textContent='Ferma la musica';
+  stopAll();mark(n);
   $('#sp').style.display=n.sc?'none':'block';$('#scw').style.display=n.sc?'block':'none';
   if(n.sc){$('#title').textContent=n.title+' · '+n.sub;soundcloud(n.sc);return}
-  if(n.tracks){let i=0;const next=()=>{const t=n.tracks[i++%n.tracks.length];$('#title').textContent=t[1]+' · Scugnizzi';spotify(t[0]);if(i<n.tracks.length)stopT=setTimeout(next,14000);else stopT=setTimeout(()=>ctrl&&ctrl.pause(),14000)};next();return}
+  if(n.tracks){let i=0;const next=()=>{const t=n.tracks[i++%n.tracks.length];$('#title').textContent=t[1]+' · Scugnizzi';spotify(t[0]);if(i<n.tracks.length)stopT=setTimeout(next,9000);else stopT=setTimeout(()=>ctrl&&ctrl.pause(),9000)};next();return}
   $('#title').textContent=n.title+' · '+n.sub;spotify(n.uri);
   if(!manual)stopT=setTimeout(()=>ctrl&&ctrl.pause(),25000);
 }
 function chapter(c){play(c.n[c.q[0]])}
-function start(on){sound=on;$('#with').classList.toggle('on',on);$('#without').classList.toggle('on',!on);
-  if(on){const c=cur||D.ch[0];chapter(c);if(!cur)secs[0].scrollIntoView({behavior:'smooth'})}else{stopAll();mark();$('#dock').classList.remove('show');secs[0].scrollIntoView({behavior:'smooth'})}}
+/* percorso cronologico */
+let auto=false,idx=0,raf=0,tmr=0;
+$('#years').innerHTML=D.ch.map((c,i)=>`<button data-i="${i}">${c.y.replace(' · ','–')}</button>`).join('');
+function setIdx(i){idx=i;document.querySelectorAll('#years button').forEach((b,j)=>b.classList.toggle('on',i===j));
+  const b=$('#years').children[i];$('#years').scrollTo({left:b.offsetLeft-$('#years').offsetLeft-60,behavior:'smooth'})}
+function halt(){cancelAnimationFrame(raf);clearTimeout(tmr)}
+function setAuto(v){auto=v;$('#pp').textContent=v?'❚❚':'▶';$('#pp').ariaLabel=v?'Pausa':'Riprendi';if(!v)halt()}
+function duration(c){ // tempo di lettura, o dei brani se si ascolta
+  const read=6+c.text.split(' ').length/2.8, n=c.n[c.q[0]];
+  return 1000*Math.max(read, sound?(n.tracks?n.tracks.length*9+2:26):10)}
+function glide(to,ms,done){
+  const from=scrollY,t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/ms);scrollTo(0,from+(to-from)*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2));if(k<1)raf=requestAnimationFrame(step);else done&&done()};
+  raf=requestAnimationFrame(step);
+}
+function walk(i){
+  halt();i=Math.max(0,Math.min(D.ch.length-1,i));setIdx(i);const c=D.ch[i];cur=c;
+  const top=c.el.getBoundingClientRect().top+scrollY, view=innerHeight-$('#dock').offsetHeight;
+  c.el.classList.add('in');if(sound)chapter(c);else{stopAll();mark()}
+  glide(Math.max(0,top-20),1400,()=>{
+    if(!auto)return;
+    const ms=duration(c), rest=Math.max(0,c.el.offsetHeight+20-view);
+    tmr=setTimeout(()=>{if(rest)glide(top-20+rest,ms*.55)},ms*.3);
+    const t2=setTimeout(()=>{if(i<D.ch.length-1)walk(i+1);else setAuto(false)},ms);
+    const t1=tmr;tmr=t2;walk.t1=t1;
+  });
+}
+const halt0=halt;halt=()=>{halt0();clearTimeout(walk.t1)};
+function setSound(v){sound=v;$('#mute').classList.toggle('on',v);$('#dock').classList.toggle('sound',v);if(!v){stopAll();mark()}}
+function start(on){setSound(on);$('#dock').classList.add('show');setAuto(true);walk(0)}
 $('#with').onclick=()=>start(true);$('#without').onclick=()=>start(false);
-$('#mute').onclick=()=>{sound=false;stopAll();mark();$('#dock').classList.remove('show');$('#with').classList.remove('on')};
+$('#prev').onclick=()=>walk(idx-1);$('#next').onclick=()=>walk(idx+1);
+$('#pp').onclick=()=>{if(auto){setAuto(false);if(ctrl)ctrl.pause();clearTimeout(stopT)}else{setAuto(true);walk(idx)}};
+$('#years').onclick=e=>{const b=e.target.closest('button');if(b)walk(+b.dataset.i)};
+$('#mute').onclick=()=>{setSound(!sound);if(sound)chapter(D.ch[idx])};
+// se la persona scorre da sé, il percorso si ferma e la lascia libera
+const free=e=>{if(e.target.closest&&e.target.closest('#dock'))return;if(auto)setAuto(false);else cancelAnimationFrame(raf)};
+addEventListener('wheel',free,{passive:true});addEventListener('touchmove',free,{passive:true});
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown',' ','Home','End'].includes(e.key))free(e)});
 addEventListener('scroll',grow,{passive:true});
 let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;grown=0;layout()}else grow()});
 layout();addEventListener('load',layout);document.fonts&&document.fonts.ready.then(layout);
