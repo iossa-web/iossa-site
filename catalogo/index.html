@@ -107,7 +107,7 @@ function render(){
   d.append(s);
   g.v.forEach(x=>{const b=el("div",null,"ver"),dl=el("dl");b.append(el("b",x.t));
    [[t.date,x.d.split("-").reverse().join("/")],[t.prj,x.p],[t.with,x.w.join(", ")],[t.roles,roles(x)],[t.gen,tags(x).map(tag).join(", ")]].forEach(([k,v])=>{if(v)dl.append(el("dt",k),el("dd",v))});
-   b.append(dl);if(x.u){const a=el("a","Spotify ↗");a.href=x.u;a.target="_blank";a.rel="noopener";b.append(a)}d.append(b)});
+   b.append(dl);if(x.u){const a=el("a",(x.u.includes("apple.com")?"Apple Music":x.u.includes("youtube.com")?"YouTube":"Spotify")+" ↗");a.href=x.u;a.target="_blank";a.rel="noopener";b.append(a)}d.append(b)});
   return d}));
  const h=new URLSearchParams();["q","c","y","p","g"].forEach(k=>$(k).value&&h.set(k,$(k).value));if($("o").value==="az")h.set("o","az");h.set("l",lang);
  history.replaceState(null,"","#"+h);

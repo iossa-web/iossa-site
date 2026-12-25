@@ -47,8 +47,9 @@ for x in D:
     x.pop('a',None); x.pop('u',None)
     i=find(x)
     if i:
-        x['a']='https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02'+byid[i]['h']
-        x['u']='https://open.spotify.com/album/'+i
+        r=byid[i]
+        x['a']=r.get('img') or 'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02'+r['h']
+        x['u']=r.get('url') or 'https://open.spotify.com/album/'+i
     else:
         for t,path in LOCAL.items():
             if x['p'].startswith('Cantàmmo') and n(x['b'])==n(t): x['a']=path

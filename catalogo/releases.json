@@ -942,5 +942,149 @@
 "year": "",
 "h": "c4ce33837b33bb9402f4f82f",
 "artist": "Tiziana Capasso"
+},
+{
+"id": "am1609943765-Aniello Misto",
+"title": "Spero",
+"year": "",
+"h": "",
+"artist": "Aniello Misto",
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/30/01/44/30014417-a1da-20d3-bd75-7fdddc0a5b5b/cover.jpg/300x300bb.jpg",
+"url": "https://music.apple.com/it/album/spero-single/1609943765"
+},
+{
+"id": "am1609943765-Turiddu",
+"title": "Spero",
+"year": "",
+"h": "",
+"artist": "Turiddu",
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/30/01/44/30014417-a1da-20d3-bd75-7fdddc0a5b5b/cover.jpg/300x300bb.jpg",
+"url": "https://music.apple.com/it/album/spero-single/1609943765"
+},
+{
+"id": "am1656598239",
+"title": "M'ASHALEM",
+"year": "",
+"h": "",
+"artist": "Nino Forte",
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/4d/bf/c3/4dbfc350-838f-a5ba-d8eb-cba640249f14/artwork.jpg/300x300bb.jpg",
+"url": "https://music.apple.com/us/album/mashalem/1656598239"
+},
+{
+"id": "am1601100075",
+"title": "Shalom",
+"year": "",
+"h": "",
+"artist": "Nino Forte",
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/be/c4/68/bec46847-c97c-7357-46d6-7f87ff461168/artwork.jpg/300x300bb.jpg",
+"url": "https://music.apple.com/in/album/shalom-single/1601100075"
+},
+{
+"id": "am1798680702",
+"title": "The Loss of You",
+"year": "",
+"h": "",
+"artist": "Cookie",
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ca/bb/ab/cabbab19-deed-a403-a0a3-ff42d174d136/7321170831991.png/300x300bb.jpg",
+"url": "https://music.apple.com/jm/album/the-loss-of-you-single/1798680702"
+},
+{
+"id": "am6772758877",
+"title": "My Father's Eyes",
+"year": "",
+"h": "",
+"artist": "Cookie",
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/90/1e/03/901e03a4-ff65-6afa-c85a-2c5322aa5b12/536123.jpg/300x300bb.jpg",
+"url": "https://music.apple.com/jm/album/my-fathers-eyes-single/6772758877"
+},
+{
+"id": "am1831328111",
+"title": "ARDSC",
+"year": "",
+"h": "",
+"artist": "Cantàmmo a Gesù!",
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7b/6d/c5/7b6dc591-1f8c-ff5d-8ac7-70874bb45f83/artwork.jpg/300x300bb.jpg",
+"url": "https://music.apple.com/us/album/ardsc-mi-dios-es-fiel-single/1831328111"
+},
+{
+"id": "am1855867424",
+"title": "La fede di Maria",
+"year": "",
+"h": "",
+"artist": "Cantàmmo a Gesù!",
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/34/62/29/34622949-295e-f5d4-5bb3-7ce06dd5fa8e/cover.jpg/300x300bb.jpg",
+"url": "https://music.apple.com/it/album/la-fede-di-maria/1855867424"
+},
+{
+"id": "am1866894840",
+"title": "Un cuore nuovo",
+"year": "",
+"h": "",
+"artist": "Cantàmmo a Gesù!",
+"img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/38/d2/68/38d2686c-95b5-8e2a-4dbb-a52dcbd3fcda/cover.jpg/300x300bb.jpg",
+"url": "https://music.apple.com/us/album/un-cuore-nuovo-feat-dylan-antonio-agata-single/1866894840"
+},
+{
+"id": "yt9aaf1_ewZBQ-Affacciati",
+"title": "Affacciati",
+"year": "",
+"h": "",
+"artist": "Denise",
+"img": "https://i.ytimg.com/vi/9aaf1_ewZBQ/mqdefault.jpg",
+"url": "https://www.youtube.com/watch?v=9aaf1_ewZBQ"
+},
+{
+"id": "yt9aaf1_ewZBQ-Argento",
+"title": "Argento",
+"year": "",
+"h": "",
+"artist": "Denise",
+"img": "https://i.ytimg.com/vi/9aaf1_ewZBQ/mqdefault.jpg",
+"url": "https://music.apple.com/us/album/il-suono-dei-pensieri/1601823881"
+},
+{
+"id": "yt9aaf1_ewZBQ-Estranei",
+"title": "Estranei",
+"year": "",
+"h": "",
+"artist": "Denise",
+"img": "https://i.ytimg.com/vi/9aaf1_ewZBQ/mqdefault.jpg",
+"url": "https://music.apple.com/us/album/il-suono-dei-pensieri/1601823881"
+},
+{
+"id": "yt9aaf1_ewZBQ-Eterni sconosciuti",
+"title": "Eterni sconosciuti",
+"year": "",
+"h": "",
+"artist": "Denise",
+"img": "https://i.ytimg.com/vi/9aaf1_ewZBQ/mqdefault.jpg",
+"url": "https://music.apple.com/us/album/il-suono-dei-pensieri/1601823881"
+},
+{
+"id": "yt9aaf1_ewZBQ-Fotografia",
+"title": "Fotografia",
+"year": "",
+"h": "",
+"artist": "Denise",
+"img": "https://i.ytimg.com/vi/9aaf1_ewZBQ/mqdefault.jpg",
+"url": "https://music.apple.com/us/album/il-suono-dei-pensieri/1601823881"
+},
+{
+"id": "yt9aaf1_ewZBQ-Giuda",
+"title": "Giuda",
+"year": "",
+"h": "",
+"artist": "Denise",
+"img": "https://i.ytimg.com/vi/9aaf1_ewZBQ/mqdefault.jpg",
+"url": "https://music.apple.com/us/album/il-suono-dei-pensieri/1601823881"
+},
+{
+"id": "yt9aaf1_ewZBQ-Ma ne vale davvero la pena",
+"title": "Ma ne vale davvero la pena",
+"year": "",
+"h": "",
+"artist": "Denise",
+"img": "https://i.ytimg.com/vi/9aaf1_ewZBQ/mqdefault.jpg",
+"url": "https://music.apple.com/us/album/il-suono-dei-pensieri/1601823881"
 }
 ]
