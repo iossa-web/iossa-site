@@ -29,18 +29,13 @@ def lanes(x):
     if x['p'].startswith('J-One'): out=['nap']
     if x['p'].startswith(('Amici','Tiberio')): out=['pop']
     return out
-# produzioni marginali: restano solo nel catalogo
-FUORI=('Mario Ciardullo','Chris McFadden')
-# per altri cantanti: solo una scelta
-SCELTA=['Good Friends','Spero','Tempo ne avrai','Meraviglia','The Kingdom Is You',"C'est la vie",'Wonderful World','Hold a Light','Living Fear','Australia','Party Never Stops','Eden']
 G=collections.OrderedDict()
 for x in sorted(L,key=lambda x:x['d']):
-    if any(f in x['p'] for f in FUORI) or re.search(r'(?i)karaoke|instrumental',x['t']): continue
     G.setdefault(x.get('a') or 'no:'+x['p']+'|'+x['b'],[]).append(x)
 XL=("why-can-t-i","c-era-una-volta-scugnizzi","surrender","life-will-always-shine","m-shalem-il-musical-sulla-passione-di-gesu","una-porta-di-speranza-live")
 BIG=("here-i-am","unplugged-live","rallegrati-il-musical-sulla-sacra-famiglia-di-nazaret","m-shalem","criature","come-to-my-table","il-capolavoro","al-figlio-di-davide","al-hijo-de-david","dime-solo-una-palabra","i-stand-alone","spero","n-appoco","god-is-at-work","give-a-voice")
 DEAN={'come-to-my-table','as-my-body-breaks','born-to-you','do-you-want-to-be-healed'}
-F=[];viste=set()
+F=[]
 for k,v in G.items():
     x=v[0]; m=re.search(r'/album/(\w+)',x.get('u') or ''); rel=REL.get(m.group(1) if m else '',{})
     bs={y['b'] for y in v}
@@ -49,10 +44,6 @@ for k,v in G.items():
     if x['p'].startswith('Iossa · Unplugged'): title='Unplugged Live'
     if x['p'].startswith('Iossa · Life'): title='Life Will Always Shine'
     ln=lanes(x); s=slug(title)
-    if ln[0]=='terzi':
-        hit=next((t for t in SCELTA if any(slug(y['b']).startswith(slug(t)) for y in v)),None)
-        if not hit or hit in viste: continue
-        viste.add(hit)
     who=x['p'].split(' · ')[0]
     w=[n for y in v for n in y['w']]
     if any('Vivencias' in n for n in w): who='Vivencias · Cantàmmo a Gesù!'
@@ -97,7 +88,7 @@ TXT=[
  ('chr',2019.5,1150,'2019','Life Will Always Shine',"Nel 2019 l’album in studio da solista Life Will Always Shine e varie pubblicazioni a seguire, seppure prodotte da produttori di musica elettronica, hanno sonorità sempre meno dance-oriented e testi sempre più cristiani. È chiara la direzione in cui voglio andare. E anche nelle collaborazioni scritte o cantate per la dance è visibile questa luce nei contenuti. In questo periodo incontro Roger Ryan: discografico, che pubblica queste uscite con la sua Aftertouch Music, e musicista produttore, coinvolto in molte produzioni di Cantàmmo a Gesù! e nell’album con Dean."),
  ('mus',2022.8,2420,'2022 · 2023','I musical',"“Rallégrati” e “M’ Shalem”. Nel 2023 mi trasferisco in Argentina."),
  ('cat',2025.2,2280,'2025','Una Porta di Speranza',"“Una Porta di Speranza” è l’album dal vivo di Cantàmmo a Gesù!."),
- ('chr',2026.3,1060,'Oggi','Le ultime cose belle',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias e Jonatan Narváez."),
+ ('chr',2026.3,1060,'Oggi','Gli ultimi progetti',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias e Jonatan Narváez."),
 ]
 # traduzioni del fogliame: stesso ordine di TXT, (etichetta, titolo, testo)
 TR={'en':[
@@ -110,7 +101,7 @@ TR={'en':[
  ('2019','Life Will Always Shine',"In 2019, the solo studio album Life Will Always Shine and several later releases, although produced by electronic music producers, sound less and less dance-oriented and have increasingly Christian lyrics. The direction I want to take is clear. And this light can also be seen in the content of the dance collaborations I wrote or sang. In this period I meet Roger Ryan: the record label man who releases these works with his Aftertouch Music, and a musician and producer involved in many Cantàmmo a Gesù! productions and in the album with Dean."),
  ('2022 · 2023','The musicals',"“Rallégrati” and “M’ Shalem”. In 2023 I move to Argentina."),
  ('2025','Una Porta di Speranza',"“Una Porta di Speranza” is the live album by Cantàmmo a Gesù!."),
- ('Today','The latest beautiful things',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias and Jonatan Narváez."),
+ ('Today','The latest projects',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias and Jonatan Narváez."),
 ],'es':[
  ('2010','El primer disco',"Grabé mi primer disco durante mi participación en “Amici”: la canción había sido escrita para Paolo Nutini, pero me tocó a mí cantarla y terminó en la compilación."),
  ('2010 · 2011','El teatro',"Después, de la televisión pasé al teatro, y al participar en el musical “C’era una volta... Scugnizzi” grabé por primera vez un disco en napolitano. No sabía que me iba a marcar, mientras ya soñaba con tomar otros caminos."),
@@ -121,7 +112,7 @@ TR={'en':[
  ('2019','Life Will Always Shine',"En 2019, el álbum de estudio como solista Life Will Always Shine y varias publicaciones posteriores, aunque producidas por productores de música electrónica, tienen un sonido cada vez menos dance y letras cada vez más cristianas. La dirección que quiero tomar es clara. Y esta luz se ve también en el contenido de las colaboraciones dance que escribí o canté. En este período conozco a Roger Ryan: discográfico, que publica estos trabajos con su Aftertouch Music, y músico productor, involucrado en muchas producciones de Cantàmmo a Gesù! y en el álbum con Dean."),
  ('2022 · 2023','Los musicales',"“Rallégrati” y “M’ Shalem”. En 2023 me mudo a Argentina."),
  ('2025','Una Porta di Speranza',"“Una Porta di Speranza” es el álbum en vivo de Cantàmmo a Gesù!."),
- ('Hoy','Las últimas cosas lindas',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias y Jonatan Narváez."),
+ ('Hoy','Los últimos proyectos',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias y Jonatan Narváez."),
 ]}
 boxes=[];T=[]
 TW=430
@@ -171,6 +162,8 @@ for lab,ti,ids,upto in [('2010',0,['why-can-t-i'],2010.6),('2010–11',1,['c-era
     idx=[n for n in map(find,ids) if n is not None]
     CH.append(dict(l={'per altri':{'it':'per altri','en':'for others','es':'para otros'},'oggi':{'it':'oggi','en':'today','es':'hoy'}}.get(lab,lab),t=ti,f=idx,y=round(yy(min(upto,2026.999))) if upto<2028 else 0))
     if len(idx)<len(ids): print('manca in',lab,ids)
+assert sum(len(v) for v in G.values())==len(L)
+print('catalogo',len(L),'voci, tutte nell’albero in',len(F),'frutti')
 data=dict(W=W,H=round(HW),cats=CATS,br=br,f=F,txt=T,ch=CH,years=[[y,round(yy(y))] for y in range(Y0,Y1)])
 html=open(ROOT+'/albero/template.html').read().replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('</','<\\/'))
 open(ROOT+'/albero/index.html','w').write(html)
