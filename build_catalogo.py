@@ -105,7 +105,7 @@ function render(){
   return words.every(w=>s.includes(w))});
  const groups=new Map();
  hit.forEach(x=>{const k=key(x);(groups.get(k)||groups.set(k,[]).get(k)).push(x)});
- const list=[...groups.values()].map(v=>(v.sort((a,b)=>(a.d||"9").localeCompare(b.d||"9")),{v,title:v[0].b,date:when(v[0])}));
+ const list=[...groups.values()].map(v=>(v.sort((a,b)=>(a.d||"9").localeCompare(b.d||"9")),{v,title:v[0].tt||v[0].b,date:when(v[0])}));
  list.sort($("o").value==="az"?(a,b)=>a.title.localeCompare(b.title):(a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));
  $("n").textContent=t.n(list.length,hit.length);
  $("more").hidden=list.length<=limit;
@@ -116,7 +116,7 @@ function render(){
   d.append(s);
   g.v.forEach(x=>{const b=el("div",null,"ver"),dl=el("dl");b.append(el("b",x.t));
    [[t.date,x.d.split("-").reverse().join("/")],[t.prj,x.p],[t.with,x.w.join(", ")],[t.roles,roles(x)],[t.gen,tags(x).map(tag).join(", ")]].forEach(([k,v])=>{if(v)dl.append(el("dt",k),el("dd",v))});
-   b.append(dl);if(x.u){const a=el("a",(x.u.includes("apple.com")?"Apple Music":x.u.includes("youtube.com")?"YouTube":"Spotify")+" ↗");a.href=x.u;a.target="_blank";a.rel="noopener";b.append(a)}d.append(b)});
+   b.append(dl);if(x.u){const a=el("a",(x.u.includes("apple.com")?"Apple Music":x.u.includes("youtube.com")?"YouTube":x.u.includes("soundcloud.com")?"SoundCloud":"Spotify")+" ↗");a.href=x.u;a.target="_blank";a.rel="noopener";b.append(a)}d.append(b)});
   return d}));
  const h=new URLSearchParams();["q","c","y","p","g"].forEach(k=>$(k).value&&h.set(k,$(k).value));if($("o").value==="az")h.set("o","az");h.set("l",lang);
  history.replaceState(null,"","#"+h);
