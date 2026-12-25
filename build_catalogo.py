@@ -42,7 +42,7 @@ summary .s{grid-column:2/-1}
 .ver dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0}
 .ver dt{color:var(--mute)}
 .ver dd{margin:0;overflow-wrap:anywhere}
-#more{display:block;margin:16px auto}
+#more{display:block;margin:16px auto}#more[hidden]{display:none}
 footer{color:var(--mute);font-size:13px;padding:24px 0}
 </style>
 </head>
