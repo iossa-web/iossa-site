@@ -138,14 +138,9 @@ function foliage(){const g=fol.getContext('2d'),day=document.documentElement.dat
   clumps.forEach(([x,y,q,c])=>clump(x,y,17,105,85,tint(c)));
   D.f.forEach(f=>clump(f.x,f.yw,6,f.r+40,f.r+32,tint(f.c)));
   g.globalAlpha=1}
-/* crescita: visibile tutto ciò che sta sotto la quota raggiunta */
-let level=0,levelNow=D.H,lraf;
-function grow(y){level=y;cancelAnimationFrame(lraf);
-  world.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('off',+e.dataset.v<y-60));
-  const from=levelNow,t0=performance.now(),c=$('#clr');
-  const step=t=>{const k=Math.min(1,(t-t0)/1800);levelNow=from+(Math.max(0,y-90)-from)*k;fol.style.clipPath=`inset(${Math.max(0,levelNow-200)}px 0 0 0)`;c.setAttribute('y',levelNow);c.setAttribute('height',D.H+200-levelNow);if(k<1)lraf=requestAnimationFrame(step)};
-  lraf=requestAnimationFrame(step)}
-/* camera */
+/* albero sempre intero: il percorso lo fa la camera */
+let level=0;
+function grow(y){level=y}
 let cam={x:M,y:D.H-500,k:.5},craf;
 let BD;
 function bounds(){if(!BD){const xs=D.f.flatMap(f=>[f.x-f.r,f.x+f.r]).concat(D.txt.flatMap(t=>[t.x,t.x+t.w]),D.br.map(b=>b.p[b.p.length-1][0]));
@@ -257,7 +252,7 @@ view.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=e.target.closest
 view.addEventListener('wheel',e=>{e.preventDefault();open();free();zoom(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')walk(idx+1);if(e.key==='ArrowLeft')walk(idx-1)});
 addEventListener('resize',apply);
-levelNow=0;cam=overview();apply();
+cam=overview();apply();
 </script>
 </body>
 </html>
