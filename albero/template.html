@@ -47,6 +47,7 @@ button,a.b{font:inherit;color:var(--ink);background:#1d1715e6;border:1px solid #
 #card b{font-size:21px;font-weight:600;display:block}
 #card a{display:inline-block;margin-top:6px;padding:3px 14px;font-size:16px}
 #card>button{align-self:flex-start;width:28px;height:28px}
+body{user-select:none;-webkit-user-select:none}
 </style>
 </head>
 <body>
@@ -77,6 +78,8 @@ D.f.forEach(f=>{s+=`<path d="${f.tw}" fill="none" stroke="${col[f.c]}" stroke-wi
 D.br.forEach(b=>{const e=b.p[b.p.length-1];s+=leaves(e[0],e[1]-20,90,190,120,col[b.c])});
 s+='</g>';
 D.years.forEach(([y,v])=>{s+=`<text x="${M-200}" y="${v}" text-anchor="middle" font-size="40" font-style="italic" fill="#8a7a6c" style="paint-order:stroke;stroke:#14100f;stroke-width:10px" class="yr" data-v="${v}">${y}</text>`});
+{const b=(()=>{const xs=D.f.flatMap(f=>[f.x-f.r,f.x+f.r]).concat(D.txt.flatMap(t=>[t.x,t.x+t.w]),D.br.map(b=>b.p[b.p.length-1][0]));return[Math.min(...xs)-140,Math.min(...D.br.map(b=>b.last))-250,Math.max(...xs)+140,D.H+10]})();
+  s+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" rx="60" fill="none" stroke="#6b5f55" stroke-width="5" vector-effect="non-scaling-stroke"/>`}
 world.innerHTML=s+'</svg>';
 const draws=[['mic',0,null,430,5],['platea',0,null,520,3]].map(([n,x,_,w,ch])=>{const i=new Image();i.className='draw';i.src=`/albero/${n}.webp`;i.alt='';i.style.width=w+'px';
   const t=D.txt[D.ch[ch].t];i.style.left=(n==='mic'?t.x-20:t.x-30)+'px';i.style.top=(t.y+t.h+30)+'px';i.dataset.v=t.y+t.h;world.append(i);return i});
@@ -97,17 +100,44 @@ function grow(y){level=y;cancelAnimationFrame(lraf);
   lraf=requestAnimationFrame(step)}
 /* camera */
 let cam={x:M,y:D.H-500,k:.5},craf;
-function apply(){world.style.transform=`translate(${innerWidth/2-cam.x*cam.k}px,${innerHeight/2-cam.y*cam.k}px) scale(${cam.k})`}
+let BD;
+function bounds(){if(!BD){const xs=D.f.flatMap(f=>[f.x-f.r,f.x+f.r]).concat(D.txt.flatMap(t=>[t.x,t.x+t.w]),D.br.map(b=>b.p[b.p.length-1][0]));
+  BD={x0:Math.min(...xs)-150,x1:Math.max(...xs)+150,y0:Math.min(...D.br.map(b=>b.last))-260,y1:D.H+20}}return BD}
+function clamp(){const b=bounds(),top=innerWidth<700?84:50,bot=64;
+  const kmin=Math.min((innerWidth-16)/(b.x1-b.x0),(innerHeight-top-bot)/(b.y1-b.y0));cam.k=Math.max(kmin,Math.min(2,cam.k));
+  const lim=(v,lo,hi,a,z)=>{const min=lo+a/cam.k,max=hi-z/cam.k;return min>max?(min+max)/2:Math.max(min,Math.min(max,v))};
+  cam.x=lim(cam.x,b.x0,b.x1,innerWidth/2,innerWidth/2);cam.y=lim(cam.y,b.y0,b.y1,innerHeight/2-top,innerHeight/2-bot)}
+function apply(){clamp();world.style.transform=`translate(${innerWidth/2-cam.x*cam.k}px,${innerHeight/2-cam.y*cam.k}px) scale(${cam.k})`}
 function fly(to,ms=1800){cancelAnimationFrame(craf);const a={...cam},t0=performance.now();
   const step=t=>{const p=Math.min(1,(t-t0)/ms),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;cam={x:a.x+(to.x-a.x)*e,y:a.y+(to.y-a.y)*e,k:a.k*Math.pow(to.k/a.k,e)};apply();if(p<1)craf=requestAnimationFrame(step)};
   craf=requestAnimationFrame(step)}
 function fit(x0,y0,x1,y1,max=1.1){const top=innerWidth<700?84:50,bot=64,h=innerHeight-top-bot,k=Math.min(max,(innerWidth-24)/(x1-x0),h/(y1-y0));
   return{x:(x0+x1)/2,y:(y0+y1)/2+(bot-top)/2/k,k}}
-function overview(){const xs=D.f.map(f=>f.x).concat(D.txt.map(t=>t.x),D.txt.map(t=>t.x+t.w));return fit(Math.min(...xs)-80,Math.min(...D.br.map(b=>b.last))-200,Math.max(...xs)+80,D.H,1)}
+function overview(){const b=bounds();return fit(b.x0,b.y0,b.x1,b.y1,1)}
 /* suono: solo gli mp3 disponibili, senza player in vista */
 const audio=new Audio();let sound=true,stopT;
-function quiet(){audio.pause();clearTimeout(stopT)}
-function hear(f){quiet();if(!sound||!f.au)return false;audio.src=f.au;audio.volume=1;audio.play().catch(()=>{});stopT=setTimeout(()=>audio.pause(),28000);return true}
+let unlocked=false;
+function unlock(){if(unlocked)return;unlocked=true;
+  const n=400,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+  audio.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));audio.play().catch(()=>{unlocked=false})}
+scSetup();
+addEventListener('click',unlock,true);addEventListener('pointerup',unlock,true);
+// brani presi dal SoundCloud di Angelo: lettore nascosto, senza widget visibile
+let sc,scReady=false,scWant=false;
+const mark=on=>$('#snd').setAttribute('aria-label',on?'Audio in riproduzione':'Audio');
+function scSetup(){const f=D.f.find(f=>f.au&&f.au.startsWith('sc:'));if(!f)return;
+  const fr=document.createElement('iframe');fr.allow='autoplay';fr.title='audio';fr.tabIndex=-1;fr.setAttribute('aria-hidden','true');
+  fr.style.cssText='position:fixed;left:-9999px;top:0;width:300px;height:120px;border:0';
+  fr.src='https://w.soundcloud.com/player/?auto_play=false&url='+encodeURIComponent(f.au.slice(3));
+  const js=document.createElement('script');js.src='https://w.soundcloud.com/player/api.js';
+  js.onload=()=>{sc=SC.Widget(fr);sc.bind(SC.Widget.Events.READY,()=>{scReady=true;if(scWant)sc.play()});
+    sc.bind(SC.Widget.Events.PLAY_PROGRESS,()=>{if(scWant)mark(true);else sc.pause()})};
+  document.body.append(fr,js)}
+function quiet(){audio.pause();scWant=false;if(scReady)sc.pause();mark(false);clearTimeout(stopT)}
+function hear(f){quiet();if(!sound||!f.au)return false;
+  if(f.au.startsWith('sc:')){scWant=true;if(scReady){sc.seekTo(0);sc.play()}}else{audio.src=f.au;audio.volume=1;audio.play().then(()=>mark(true)).catch(()=>{})}
+  stopT=setTimeout(quiet,28000);return true}
 function light(i){fr.forEach((b,j)=>b.classList.toggle('on',i.includes(j)))}
 /* percorso */
 let idx=0,auto=false,tmr;

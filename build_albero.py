@@ -5,10 +5,10 @@ ROOT=os.path.dirname(os.path.abspath(__file__))
 L=json.load(open(ROOT+'/catalogo/data.json'))
 REL={r['id']:r for r in json.load(open(ROOT+'/catalogo/releases.json'))}
 random.seed(7)
-W=5400; MID=W/2
+W=3900; MID=W/2
 # rami da sinistra a destra: chiave, nome, colore, ascissa
-CATS=[('terzi','Per altri cantanti','#6fbf73',520),('dance','Dance / EDM','#35c4d7',1250),('pop','Pop in inglese','#e9b44c',2080),
-      ('chr','Christian music','#9a90f5',3040),('cat','Musica cattolica','#f3efe4',3880),('nap','Canzone napoletana','#e4572e',4560),('mus','Musical','#c45ab3',5000)]
+CATS=[('terzi','Per altri cantanti','#6fbf73',640),('dance','Dance / EDM','#35c4d7',1060),('pop','Pop in inglese','#e9b44c',1530),
+      ('chr','Christian music','#9a90f5',2150),('cat','Musica cattolica','#f3efe4',2720),('nap','Canzone napoletana','#e4572e',3140),('mus','Musical','#c45ab3',3420)]
 CX={c[0]:c[3] for c in CATS}
 def slug(s):
     s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
@@ -63,6 +63,7 @@ for k,v in G.items():
     if size==3 and any(f['id']==s for f in F): size=0
     au=''
     if os.path.exists(f'{ROOT}/albero/audio/{s}.mp3'): au=f'/albero/audio/{s}.mp3'
+    elif s.startswith('why-can'): au='sc:https://soundcloud.com/iossaofficial/01-amici-9-angelo-why-cant-i'
     elif s in DEAN and os.path.exists(f'{ROOT}/JesusTheGreatIAM/audio/{s}.mp3'): au=f'/JesusTheGreatIAM/audio/{s}.mp3'
     F.append(dict(t=title,s=who,d=x['d'],y=frac(x['d']),c=ln[0],c2=ln[1] if len(ln)>1 else '',z=size,img=img,u=x.get('u') or '',au=au,id=s))
 R=[24,31,50,84]
@@ -71,7 +72,7 @@ Y0,Y1=2010,2027
 dens=collections.Counter((int(f['y']),f['c']) for f in F)
 H={}
 for y in range(Y0,Y1):
-    H[y]=max(240,max([dens[(y,c)] for c,*_ in CATS])*23+130)
+    H[y]=max(240,max([dens[(y,c)] for c,*_ in CATS])*31+140)
     if y==2010: H[y]=480
     if y==2011: H[y]=400
 TOP=200; TOT=sum(H.values()); HW=TOT+TOP+420
@@ -93,14 +94,14 @@ TXT=[
  ('pop',2015.6,1560,'2015 · 2017','Cercando un’identità',"Mentre cercavo di crearmi un’identità artistica non necessariamente legata alla musica elettronica (ripubblicando in acustico alcuni dei miei brani e pubblicando alcuni brani originali, come Here I Am, in una veste pop), ho continuato a ricevere richieste di featuring. Ne ho accettate alcune, ma era anche un periodo di riscoperta della fede per me, e non sempre desideravo lo spotlight della collaborazione. In alcuni casi ho coinvolto altri talenti vocali ed è partito un filone molto bello di brani scritti da me, ma per i quali ho curato e prodotto i vocal interpretati da altre voci."),
  ('terzi',2018.2,120,'Per altri','Canzoni per altre voci',"Ho scritto canzoni e prodotto tracce per altri cantanti, sia di progetti pop che di musica cristiana. Ecco alcuni interessanti."),
  ('cat',2018.0,2250,'2018','Cantàmmo a Gesù!',"Nel 2018 è iniziata la pubblicazione dei primi brani del progetto Cantàmmo a Gesù!, fortemente territoriale ed esplicitamente cattolico, dove, seppur dietro le quinte, ho sperimentato di nuovo con l’italiano e con il napoletano. Un’ispirazione nata in quegli anni è finita nel disco del rapper J-One, dove ho cantato in napoletano un ritornello ispirato a Isaia."),
- ('chr',2019.5,1150,'2019','Life Will Always Shine',"Nel 2019 l’album in studio da solista Life Will Always Shine e varie pubblicazioni a seguire, seppure prodotte da produttori di musica elettronica, hanno sonorità sempre meno dance-oriented e testi sempre più cristiani. È chiara la direzione in cui voglio andare. E anche nelle collaborazioni scritte o cantate per la dance è visibile questa luce nei contenuti."),
+ ('chr',2019.5,1150,'2019','Life Will Always Shine',"Nel 2019 l’album in studio da solista Life Will Always Shine e varie pubblicazioni a seguire, seppure prodotte da produttori di musica elettronica, hanno sonorità sempre meno dance-oriented e testi sempre più cristiani. È chiara la direzione in cui voglio andare. E anche nelle collaborazioni scritte o cantate per la dance è visibile questa luce nei contenuti. In questo periodo incontro Roger Ryan: discografico, che pubblica queste uscite con la sua Aftertouch Music, e musicista produttore, coinvolto in molte produzioni di Cantàmmo a Gesù! e nell’album con Dean."),
  ('mus',2022.8,2420,'2022 · 2023','I musical',"“Rallégrati” e “M’ Shalem”. Nel 2023 mi trasferisco in Argentina."),
  ('cat',2025.2,2280,'2025','Una Porta di Speranza',"“Una Porta di Speranza” è l’album dal vivo di Cantàmmo a Gesù!."),
  ('chr',2026.3,1060,'Oggi','Le ultime cose belle',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias e Jonatan Narváez."),
 ]
 boxes=[];T=[]
 TW=430
-DX=[-640,200,-650,150,-660,260,-640,150,200,-640]
+DX=[-560,120,-560,90,-540,160,-560,90,120,-540]
 for n,(c,t,x,yr,title,text) in enumerate(TXT):
     lines=math.ceil(len(text)/36); h=110+lines*33
     y=max(40,min(yy(t)-h/2,HW-h-60))
