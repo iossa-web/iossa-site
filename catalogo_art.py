@@ -86,6 +86,8 @@ for x in D:
         if not x.get('a') and x['p'].startswith(p_) and n(x['b'])==t_: x['a'],x['u']=DZ%h_,'https://www.deezer.com/album/%d'%i_
 EXTRA={('Cantàmmo','ilmiracolopiugrande'):(DZ%'76c9fa3431d1e860dbe68a94d9fe626d','https://www.deezer.com/album/737988271'),
  ('Flatdisk','bestofme'):('https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02943ecac0ecccb7585119570d','https://open.spotify.com/album/2fpLxRxBqPjzVp8WmZmxG1'),
+ ('Robert Malka','renaissance'):('/catalogo/art/renaissance-malka.jpg','https://linktr.ee/rjmalka'),
+ ('Robert Malka','omniaamoreascendunt'):('/catalogo/art/renaissance-malka.jpg','https://linktr.ee/rjmalka'),
  ('Ken Holland','eden'):('/catalogo/art/eden-ken-holland.jpg','https://soundcloud.com/jangorecords/ken-holland-eden-radio-edit')}
 for x in D:
     for (p_,t_),(a_,u_) in EXTRA.items():
