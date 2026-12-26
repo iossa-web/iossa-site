@@ -527,16 +527,16 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 #services .revs-wrap .btns{padding:0 0 22px}
 #services .svl .chap .btns{padding:0 0 22px}
 
-/* ===== striscia di clip (band): altezza fissa, larghezza dal formato ===== */
-.reel{position:relative;margin:0 0 22px}
-.reel-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}
-.reel-track::-webkit-scrollbar{display:none}
-.rt{flex:0 0 auto;height:320px;margin:0;border-radius:8px;overflow:hidden;background:#0a0a0a;border:1px solid var(--line);scroll-snap-align:start}
+/* ===== sfondo band: clip senza audio che scorrono in loop ===== */
+#live-band .reelbg{height:min(88vw,330px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.reel-track{display:flex;width:max-content;height:100%;animation:reelmove 110s linear infinite}
+.rt{flex:0 0 auto;height:100%;margin:0 10px 0 0}
 .rt.v{aspect-ratio:9/16}
 .rt.h{aspect-ratio:16/9}
-.rt video{display:block;width:100%;height:100%;object-fit:cover}
-.rv{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:#0d0d0ecc;color:var(--gold);font-size:1.6rem;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0 0 3px}
-.rp{left:8px}.rn{right:8px}
-.rv:hover{background:#1d1812}
-@media (hover:hover) and (min-width:860px){.rv{display:flex}}
-@media (min-width:860px){.rt{height:440px}}
+.rt video{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(.9);border-radius:6px}
+@keyframes reelmove{to{transform:translateX(-50%)}}
+@media (min-width:860px){
+  #live-band .reelbg{height:620px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%),linear-gradient(#000 72%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 40%),linear-gradient(#000 72%,transparent);mask-composite:intersect}
+  .reel-track{animation-duration:170s}
+}
+@media (prefers-reduced-motion:reduce){.reel-track{animation:none}}
