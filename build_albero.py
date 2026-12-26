@@ -34,7 +34,7 @@ G=collections.OrderedDict()
 for x in sorted(L,key=lambda x:x['d']):
     G.setdefault(x.get('a') or 'no:'+x['p']+'|'+x['b'],[]).append(x)
 XL=("why-can-t-i","c-era-una-volta-scugnizzi","surrender","life-will-always-shine","m-shalem-il-musical-sulla-passione-di-gesu","una-porta-di-speranza-live")
-BIG=("here-i-am","unplugged-live","rallegrati-il-musical-sulla-sacra-famiglia-di-nazaret","m-shalem","criature","come-to-my-table","il-capolavoro","al-figlio-di-davide","al-hijo-de-david","dime-solo-una-palabra","i-stand-alone","spero","n-appoco","god-is-at-work","give-a-voice")
+BIG=("here-i-am","unplugged-live","rallegrati-il-musical-sulla-sacra-famiglia-di-nazaret","m-shalem","criature","come-to-my-table","il-capolavoro","al-figlio-di-davide","al-hijo-de-david","dime-solo-una-palabra","i-stand-alone","eden-in-the-beginning","spero","n-appoco","god-is-at-work","give-a-voice")
 DEAN={'come-to-my-table','as-my-body-breaks','born-to-you','do-you-want-to-be-healed'}
 F=[]
 for k,v in G.items():
@@ -44,6 +44,7 @@ for k,v in G.items():
     if 'scugnizzi' in x['p'].lower(): title="C'era una volta... Scugnizzi"
     if x['p'].startswith('Iossa · Unplugged'): title='Unplugged Live'
     if x['p'].startswith('Iossa · Life'): title='Life Will Always Shine'
+    if x['p']=='Tiberio Gracco': title=x['t']
     ln=lanes(x); s=slug(title)
     who=x['p'].split(' · ')[0]
     w=[n for y in v for n in y['w']]
@@ -85,52 +86,16 @@ def bx(c,y):
     a=max(0,min(1,(FORK[c]-y)/1500))
     e=math.sin(a*math.pi/2)**1.2
     return MID+OFF[c]*(1-e)+(LANE[c]*env(y)+math.sin(y/390+PH[c])*270+math.sin(y/170+PH[c]*2)*45)*e
-# fogliame: testi (categoria, anno, x, titolo, testo)
-TXT=[
- ('pop',2010.2,880,'2010','Il primo disco',"Il mio primo disco l’ho inciso durante la mia partecipazione ad “Amici”: la canzone era stata scritta per Paolo Nutini, ma toccò a me cantarla e finì nella compilation."),
- ('mus',2011.3,2250,'2010 · 2011','Il teatro',"Poi dalla televisione sono finito a teatro, e partecipando al musical “C’era una volta... Scugnizzi” ho inciso per la prima volta un disco in napoletano. Non sapevo che mi avrebbe segnato, mentre già sognavo di prendere altre strade."),
- ('dance',2013.0,190,'2012 · 2015','Il sogno pop e la dance',"Volevo diventare una star del pop internazionale, e in quell’epoca molta musica EDM (musica dance elettronica) aveva carattere e struttura pop radiofonica. Quindi ho iniziato a scrivere canzoncine pop in inglese che vari DJ producer hanno trasformato in dischi dance che hanno girato le radio e le discoteche. Surrender è certamente la più famosa."),
- ('pop',2015.6,1560,'2015 · 2017','Cercando un’identità',"Mentre cercavo di crearmi un’identità artistica non necessariamente legata alla musica elettronica (ripubblicando in acustico alcuni dei miei brani e pubblicando alcuni brani originali, come Here I Am, in una veste pop), ho continuato a ricevere richieste di featuring. Ne ho accettate alcune, ma era anche un periodo di riscoperta della fede per me, e non sempre desideravo lo spotlight della collaborazione. In alcuni casi ho coinvolto altri talenti vocali ed è partito un filone molto bello di brani scritti da me, ma per i quali ho curato e prodotto i vocal interpretati da altre voci."),
- ('terzi',2018.2,120,'Per altri','Canzoni per altre voci',"Ho scritto canzoni e prodotto tracce per altri cantanti, sia di progetti pop che di musica cristiana. Ecco alcuni interessanti."),
- ('cat',2018.0,2250,'2018','Cantàmmo a Gesù!',"Nel 2018 è iniziata la pubblicazione dei primi brani del progetto Cantàmmo a Gesù!, fortemente territoriale ed esplicitamente cattolico, dove, seppur dietro le quinte, ho sperimentato di nuovo con l’italiano e con il napoletano. Un’ispirazione nata in quegli anni è finita nel disco del rapper J-One, dove ho cantato in napoletano un ritornello ispirato a Isaia."),
- ('chr',2019.5,1150,'2019','Life Will Always Shine',"Nel 2019 l’album in studio da solista Life Will Always Shine e varie pubblicazioni a seguire, seppure prodotte da produttori di musica elettronica, hanno sonorità sempre meno dance-oriented e testi sempre più cristiani. È chiara la direzione in cui voglio andare. E anche nelle collaborazioni scritte o cantate per la dance è visibile questa luce nei contenuti. In questo periodo incontro Roger Ryan: discografico, che pubblica queste uscite con la sua Aftertouch Music, e musicista produttore, coinvolto in molte produzioni di Cantàmmo a Gesù! e nell’album con Dean."),
- ('mus',2022.8,2420,'2022 · 2023','I musical',"“Rallégrati” e “M’ Shalem”. Nel 2023 mi trasferisco in Argentina."),
- ('cat',2025.2,2280,'2025','Una Porta di Speranza',"“Una Porta di Speranza” è l’album dal vivo di Cantàmmo a Gesù!."),
- ('chr',2026.3,1060,'Oggi','Gli ultimi progetti',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias e Jonatan Narváez."),
-]
-# traduzioni del fogliame: stesso ordine di TXT, (etichetta, titolo, testo)
-TR={'en':[
- ('2010','The first record',"I recorded my first record while taking part in “Amici”: the song had been written for Paolo Nutini, but it fell to me to sing it, and it ended up on the compilation."),
- ('2010 · 2011','The theatre',"Then from television I ended up in the theatre, and by joining the musical “C’era una volta... Scugnizzi” I recorded in Neapolitan for the first time. I didn’t know it would mark me, while I was already dreaming of taking other roads."),
- ('2012 · 2015','The pop dream and dance',"I wanted to become an international pop star, and at that time a lot of EDM (electronic dance music) had the character and structure of radio pop. So I started writing little pop songs in English that various DJ producers turned into dance records that made the rounds of radios and clubs. Surrender is certainly the best known."),
- ('2015 · 2017','Looking for an identity',"While I was trying to build an artistic identity not necessarily tied to electronic music (republishing some of my songs acoustically and releasing a few original ones, such as Here I Am, in a pop guise), I kept receiving requests for features. I accepted some, but it was also a time of rediscovering faith for me, and I didn’t always want the spotlight of a collaboration. In some cases I brought in other vocal talents, and a very beautiful strand began: songs written by me, for which I directed and produced vocals performed by other voices."),
- ('For others','Songs for other voices',"I have written songs and produced tracks for other singers, both pop projects and Christian music. Here are some interesting ones."),
- ('2018','Cantàmmo a Gesù!',"In 2018 the first songs of the Cantàmmo a Gesù! project began to be released: strongly rooted in my land and explicitly Catholic, where, although behind the scenes, I experimented again with Italian and Neapolitan. An inspiration born in those years ended up on the rapper J-One’s record, where I sang in Neapolitan a chorus inspired by Isaiah."),
- ('2019','Life Will Always Shine',"In 2019, the solo studio album Life Will Always Shine and several later releases, although produced by electronic music producers, sound less and less dance-oriented and have increasingly Christian lyrics. The direction I want to take is clear. And this light can also be seen in the content of the dance collaborations I wrote or sang. In this period I meet Roger Ryan: the record label man who releases these works with his Aftertouch Music, and a musician and producer involved in many Cantàmmo a Gesù! productions and in the album with Dean."),
- ('2022 · 2023','The musicals',"“Rallégrati” and “M’ Shalem”. In 2023 I move to Argentina."),
- ('2025','Una Porta di Speranza',"“Una Porta di Speranza” is the live album by Cantàmmo a Gesù!."),
- ('Today','The latest projects',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias and Jonatan Narváez."),
-],'es':[
- ('2010','El primer disco',"Grabé mi primer disco durante mi participación en “Amici”: la canción había sido escrita para Paolo Nutini, pero me tocó a mí cantarla y terminó en la compilación."),
- ('2010 · 2011','El teatro',"Después, de la televisión pasé al teatro, y al participar en el musical “C’era una volta... Scugnizzi” grabé por primera vez un disco en napolitano. No sabía que me iba a marcar, mientras ya soñaba con tomar otros caminos."),
- ('2012 · 2015','El sueño pop y la dance',"Quería ser una estrella del pop internacional, y en aquella época mucha música EDM (música dance electrónica) tenía el carácter y la estructura del pop radial. Así que empecé a escribir cancioncitas pop en inglés que varios DJ productores transformaron en temas dance que recorrieron las radios y las discotecas. Surrender es sin duda la más conocida."),
- ('2015 · 2017','En busca de una identidad',"Mientras intentaba crearme una identidad artística no necesariamente ligada a la música electrónica (volviendo a publicar en acústico algunas de mis canciones y publicando temas originales, como Here I Am, en versión pop), seguí recibiendo pedidos de featuring. Acepté algunos, pero era también un período de redescubrimiento de la fe para mí, y no siempre deseaba el protagonismo de la colaboración. En algunos casos sumé otros talentos vocales y nació una línea muy linda de canciones escritas por mí, para las que dirigí y produje las voces interpretadas por otros cantantes."),
- ('Para otros','Canciones para otras voces',"Escribí canciones y produje temas para otros cantantes, tanto de proyectos pop como de música cristiana. Estos son algunos interesantes."),
- ('2018','Cantàmmo a Gesù!',"En 2018 empezaron a publicarse las primeras canciones del proyecto Cantàmmo a Gesù!, muy ligado a mi tierra y explícitamente católico, donde, aunque detrás de escena, volví a experimentar con el italiano y el napolitano. Una inspiración nacida en esos años terminó en el disco del rapero J-One, donde canté en napolitano un estribillo inspirado en Isaías."),
- ('2019','Life Will Always Shine',"En 2019, el álbum de estudio como solista Life Will Always Shine y varias publicaciones posteriores, aunque producidas por productores de música electrónica, tienen un sonido cada vez menos dance y letras cada vez más cristianas. La dirección que quiero tomar es clara. Y esta luz se ve también en el contenido de las colaboraciones dance que escribí o canté. En este período conozco a Roger Ryan: discográfico, que publica estos trabajos con su Aftertouch Music, y músico productor, involucrado en muchas producciones de Cantàmmo a Gesù! y en el álbum con Dean."),
- ('2022 · 2023','Los musicales',"“Rallégrati” y “M’ Shalem”. En 2023 me mudo a Argentina."),
- ('2025','Una Porta di Speranza',"“Una Porta di Speranza” es el álbum en vivo de Cantàmmo a Gesù!."),
- ('Hoy','Los últimos proyectos',"Dean Mark Hilario Enoza, Tiberio Gracco, Vivencias y Jonatan Narváez."),
-]}
+# testi (foglie) da albero/testi.py
+exec(open(ROOT+'/albero/testi.py').read())
 boxes=[];T=[]
 TW=430
-DX=[-560,120,-560,90,-540,160,-560,90,120,-540]
-for n,(c,t,x,yr,title,text) in enumerate(TXT):
-    lines=math.ceil(max(len(text),len(TR['en'][n][2]),len(TR['es'][n][2]))/36); h=110+lines*33
+for n,(tid,c,t,dx,ids,nav,it,en,es) in enumerate(TESTI):
+    lines=sum(math.ceil(max(len(v[2]) for v in (it,en,es))/36) for _ in [0]); h=(110 if it[1] else 50)+lines*33
     y=max(40,min(yy(t)-h/2,HW-h-60))
-    x=max(40,min(W-TW-40,bx(c,yy(t))+(DX[n]*.6 if n else -520)))
+    x=max(40,min(W-TW-40,bx(c,yy(t))+(dx*.6 if n else dx)))
     while any(x<b[2]+20 and x+TW>b[0]-20 and y<b[3]+20 and y+h>b[1]-20 for b in boxes): y-=30
-    boxes.append((x,y,x+TW,y+h)); T.append(dict(c=c,x=round(x),y=round(y),w=TW,h=h,yr={'it':yr,'en':TR['en'][n][0],'es':TR['es'][n][0]},t={'it':title,'en':TR['en'][n][1],'es':TR['es'][n][1]},p={'it':text,'en':TR['en'][n][2],'es':TR['es'][n][2]}))
+    boxes.append((x,y,x+TW,y+h)); T.append(dict(c=c,x=round(x),y=round(y),w=TW,h=h,yr={'it':it[0],'en':en[0],'es':es[0]},t={'it':it[1],'en':en[1],'es':es[1]},p={'it':it[2],'en':en[2],'es':es[2]}))
 def free(x,y,r,placed):
     if not (r+10<x<W-r-10 and r+10<y<HW-200): return False
     if abs(x-MID)>env(y)+260: return False
@@ -164,16 +129,18 @@ for f in F:
 # capitoli: anno raggiunto, testo, copertina da far sentire
 def find(i): return next((n for n,f in enumerate(F) if f['id']==i),None)
 CH=[]
-for lab,ti,ids,upto in [('2010',0,['why-can-t-i'],2010.6),('2010–11',1,['c-era-una-volta-scugnizzi'],2012.0),('2012–15',2,['surrender'],2015.0),
-  ('2015–17',3,['here-i-am','unplugged-live'],2018.0),('2018',5,['criature'],2019.0),('2019',6,['life-will-always-shine'],2020.0),
-  ('per altri',4,['spero'],2022.0),('2022–23',7,['m-shalem-il-musical-sulla-passione-di-gesu','rallegrati-il-musical-sulla-sacra-famiglia-di-nazaret'],2025.0),
-  ('2025',8,['una-porta-di-speranza-live'],2026.0),('oggi',9,['come-to-my-table','al-figlio-di-davide','i-stand-alone','dime-solo-una-palabra'],2028)]:
-    idx=[n for n in map(find,ids) if n is not None]
-    CH.append(dict(l={'per altri':{'it':'per altri','en':'for others','es':'para otros'},'oggi':{'it':'oggi','en':'today','es':'hoy'}}.get(lab,lab),t=ti,f=idx,y=round(yy(min(upto,2026.999))) if upto<2028 else 0))
-    if len(idx)<len(ids): print('manca in',lab,ids)
+NAV={'per altri':{'it':'per altri','en':'for others','es':'para otros'},'oggi':{'it':'oggi','en':'today','es':'hoy'}}
+for n,(tid,c,t,dx,ids,nav,*_) in sorted(enumerate(TESTI),key=lambda e:e[1][2]):
+    idx=[i for i in map(find,ids) if i is not None]
+    CH.append(dict(l=NAV.get(nav,nav),t=n,f=idx,y=round(yy(t))))
+    if len(idx)<len(ids): print('manca in',tid,ids)
+vine=[]
+for a,b,t in INTRECCI:
+    y0=min(yy(t)+260,FORK[a]-200,FORK[b]-200); y1=yy(t)-240
+    vine.append(dict(a=a,b=b,x0=round(bx(a,y0)),y0=round(y0),x1=round(bx(b,y1)),y1=round(y1)))
 assert sum(len(v) for v in G.values())==len(L)
 print('catalogo',len(L),'voci, tutte nell’albero in',len(F),'frutti')
-data=dict(W=W,H=round(HW),cats=CATS,br=br,f=F,txt=T,ch=CH,years=[[y,round(yy(y))] for y in range(Y0,Y1)])
+data=dict(vine=vine,W=W,H=round(HW),cats=CATS,br=br,f=F,txt=T,ch=CH,years=[[y,round(yy(y))] for y in range(Y0,Y1)])
 html=open(ROOT+'/albero/template.html').read().replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('</','<\\/'))
 open(ROOT+'/albero/index.html','w').write(html)
 print(len(F),'frutti',collections.Counter(f['c'] for f in F),'mondo',W,round(HW),'audio',sum(1 for f in F if f['au']))

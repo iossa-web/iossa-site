@@ -35,6 +35,8 @@ button,a.b{font:inherit;color:var(--ink);background:var(--panel);border:1px soli
 .lab{position:absolute;width:220px;margin-left:-110px;text-align:center;font-size:21px;line-height:1.05;pointer-events:none;text-shadow:0 0 6px var(--bg),0 0 6px var(--bg),0 0 4px var(--bg);transition:opacity .8s}
 .tx{position:absolute;font-size:25px;line-height:1.3;transition:opacity 1s;pointer-events:none;text-shadow:0 0 10px var(--bg),0 0 6px var(--bg)}
 .tx .y{font-style:italic;color:var(--k);font-size:27px}
+.tx h2:empty{display:none}
+#years button[hidden]{display:none}
 .tx h2{font-weight:500;font-size:44px;line-height:1.05;margin:2px 0 10px}
 .off.tx,.off.lab{opacity:0}
 #intro{position:fixed;left:0;right:0;top:0;text-align:center;padding:58px 16px 60px;background:linear-gradient(var(--bg) 55%,var(--bg0));z-index:3}
@@ -98,6 +100,8 @@ const smooth=p=>{let d=`M${p[0]}`;for(let i=1;i<p.length-1;i++)d+=` Q${p[i]} ${(
 D.br.forEach(b=>{const p=b.p,n=p.length,L=[],Rr=[];p.forEach((q,i)=>{const w=7+46*Math.pow(1-i/(n-1),1.2),a=p[Math.max(0,i-1)],z=p[Math.min(n-1,i+1)],dx=z[0]-a[0],dy=z[1]-a[1],l=Math.hypot(dx,dy)||1;
   L.push([q[0]-dy/l*w,q[1]+dx/l*w]);Rr.unshift([q[0]+dy/l*w,q[1]-dx/l*w])});s+=`<path d="M${L.concat(Rr).join(' L')} Z" style="fill:var(--wood)"/>`});
 D.br.forEach(b=>s+=`<path d="${smooth(b.p)}" fill="none" style="stroke:${col[b.c]}" stroke-width="8" stroke-linecap="round"/>`);
+D.vine.forEach(v=>{const m=(v.y0+v.y1)/2,d=o=>`M${v.x0+o},${v.y0} C${v.x0+o},${m} ${v.x1+o},${m} ${v.x1+o},${v.y1}`;
+  s+=`<path d="${d(0)}" fill="none" style="stroke:var(--wood)" stroke-width="26" stroke-linecap="round"/><path d="${d(-5)}" fill="none" style="stroke:${col[v.a]}" stroke-width="6" stroke-linecap="round"/><path d="${d(5)}" fill="none" style="stroke:${col[v.b]}" stroke-width="6" stroke-linecap="round"/>`});
 D.f.forEach(f=>{s+=`<path d="${f.tw}" fill="none" style="stroke:${col[f.c]}" stroke-width="${f.z>1?4:2.5}" opacity=".75"/>`});
 s+='</g>';
 D.years.forEach(([y,v])=>{s+=`<text x="${Math.max(120,M-Math.max(420,1750*Math.min(1,(D.H-v)/D.H*1.75+.04)**.85+230))}" y="${v}" text-anchor="middle" font-size="40" font-style="italic" style="fill:var(--year);paint-order:stroke;stroke:var(--bg);stroke-width:10px" class="yr" data-v="${v}">${y}</text>`});
@@ -195,8 +199,9 @@ function chapterRect(c){
   return[r,null]}
 function walk(i){
   open();idx=Math.max(0,Math.min(D.ch.length-1,i));const c=D.ch[idx];clearTimeout(tmr);closeCard();
-  [...$('#years').children].forEach((b,j)=>b.classList.toggle('on',j===idx));
-  const b=$('#years').children[idx];$('#years').scrollTo({left:b.offsetLeft-$('#years').offsetLeft-50,behavior:'smooth'});
+  const all=[...$('#years').children],name=all[idx].textContent,b=all.find(q=>q.textContent===name);
+  all.forEach(q=>q.classList.toggle('on',q===b));
+  $('#years').scrollTo({left:b.offsetLeft-$('#years').offsetLeft-50,behavior:'smooth'});
   grow(c.y);const[a,z]=chapterRect(c);fly(a);light(c.f);
   const played=c.f.length?hear(D.f[c.f[0]]):(quiet(),false);
   if(!auto)return;
@@ -219,7 +224,7 @@ function words(){T_=UI[lang];document.documentElement.lang=lang;document.title='
   for(const[id,k]of[['prev','back'],['next','fwd'],['zo','out'],['zi','in'],['snd','audio']])$('#'+id).ariaLabel=T_[k];
   $('#pp').ariaLabel=auto?T_.pause:T_.resume;$('#card button').ariaLabel=T_.close;
   txt.forEach((d,i)=>{const t=D.txt[i];d.querySelector('.y').textContent=t.yr[lang];d.querySelector('h2').textContent=t.t[lang];d.querySelector('p').textContent=t.p[lang]});
-  [...$('#years').children].forEach((b,i)=>{const l=D.ch[i].l;b.textContent=l[lang]||l});
+  [...$('#years').children].forEach((b,i)=>{const l=D.ch[i].l;b.textContent=l[lang]||l;b.hidden=D.ch.findIndex(q=>(q.l[lang]||q.l)===(l[lang]||l))<i});
   $('#legend').innerHTML=[['v',T_.sang],['w',T_.wrote],['p',T_.made]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${flt.has(k)}">${l}</button>`).join('');
   tips.forEach((d,i)=>{const c=D.br[i].c;d.textContent=T_.cats[c]||D.cats.find(q=>q[0]===c)[1]});
   document.querySelectorAll('#prefs [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));theme(document.documentElement.dataset.theme)}
