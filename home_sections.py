@@ -28,6 +28,8 @@ def pp(d):
     return tr(d, "div", lambda s: "".join(f"<p>{link(x)}</p>" for x in s.split("\n\n")))
 
 
+TREE_LINK = P("My story, branch by branch", "La mia storia, ramo per ramo", "Mi historia, rama por rama")
+
 S = dict(
     nav_services=P("Services", "Servizi", "Servicios"),
     nav_christian=P("Christian content", "Contenuti cristiani", "Contenidos cristianos"),
@@ -308,7 +310,7 @@ def bio(text, pic):
     return (
         '<section id="biography" class="sec bl bio2">'
         + blend(pic("bio"), "bl-r")
-        + f'<div class="wrap"><h2>{tr(S["bio_t"])}</h2><div class="chaps">{"".join(chs)}</div></div></section>'
+        + f'<div class="wrap"><h2>{tr(S["bio_t"])}</h2><p><a class="btn" href="/albero/">{tr(TREE_LINK)}</a></p><div class="chaps">{"".join(chs)}</div></div></section>'
     )
 
 

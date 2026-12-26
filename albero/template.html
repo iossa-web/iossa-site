@@ -49,6 +49,7 @@ button,a.b{font:inherit;color:var(--ink);background:var(--panel);border:1px soli
 .tx h2{font-weight:500;font-size:44px;line-height:1.05;margin:2px 0 10px}
 .off.tx,.off.lab{opacity:0}
 #intro{position:fixed;left:0;right:0;top:0;text-align:center;padding:58px 16px 60px;background:linear-gradient(var(--bg) 55%,var(--bg0));z-index:3}
+#home{position:fixed;left:8px;top:8px;z-index:6;font-size:15px;line-height:26px;height:28px;padding:0 12px;border-color:var(--line)}
 #prefs{position:fixed;right:8px;top:8px;z-index:6;display:flex;gap:4px}
 #prefs button{font-size:14px;min-width:34px;height:28px;padding:0 8px;border-color:var(--soft)}
 #prefs button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
@@ -81,6 +82,7 @@ body{user-select:none;-webkit-user-select:none}
 </head>
 <body>
 <div id="view"><div id="world"></div></div>
+<a id="home" class="b" href="/">← iossa.me</a>
 <div id="prefs"><button data-l="it">IT</button><button data-l="en">EN</button><button data-l="es">ES</button><button id="theme"></button></div>
 <div id="intro"><h1></h1><button id="go"></button><button id="all"></button></div>
 <div id="legend"></div>

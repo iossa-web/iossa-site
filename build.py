@@ -98,9 +98,9 @@ QUOTE = dict(
 T = {}
 
 T["disc_intro"] = dict(
-    en="I wrote and performed [hundreds of songs](#streaming), between solo projects and collaborations, formerly in Electronic Dance Music, currently in Contemporary Christian Music. Here is some of my favourites works:",
-    it="Ho scritto e interpretato [centinaia di canzoni](#streaming), tra progetti solisti e collaborazioni, precedentemente nel campo della Musica Dance Elettronica e attualmente nel panorama della Musica Cristiana Contemporanea. Ecco alcuni dei miei lavori preferiti:",
-    es="He escrito y cantado [cientos de temas](#streaming), en proyectos como solista y colaboraciones, antes en Música Electrónica y actualmente en Música Cristiana Contemporánea. Acá te dejo algunas de mis obras favoritas:",
+    en="I wrote and performed [hundreds of songs](/albero/), between solo projects and collaborations, formerly in Electronic Dance Music, currently in Contemporary Christian Music. Here is some of my favourites works:",
+    it="Ho scritto e interpretato [centinaia di canzoni](/albero/), tra progetti solisti e collaborazioni, precedentemente nel campo della Musica Dance Elettronica e attualmente nel panorama della Musica Cristiana Contemporanea. Ecco alcuni dei miei lavori preferiti:",
+    es="He escrito y cantado [cientos de temas](/albero/), en proyectos como solista y colaboraciones, antes en Música Electrónica y actualmente en Música Cristiana Contemporánea. Acá te dejo algunas de mis obras favoritas:",
 )
 
 T["artist_title"] = dict(
