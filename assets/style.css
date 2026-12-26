@@ -507,7 +507,7 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 .imp .big{font-size:clamp(2.4rem,7vw,3.5rem);white-space:nowrap}
 @media (min-width:860px){
   #christian-content .imp{margin-top:230px}
-  #live-band .modes{margin-top:210px}
+  #live-band .ytreels{margin-top:70px}
   #christian-content .bl-img,#live-band .bl-img{height:620px}
 }
 @media (max-width:859px){#christian-content .bl-img img{-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 45%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 45%,transparent)}}
@@ -561,3 +561,5 @@ body.solo main{padding-top:64px}
 .bandh{display:flex;align-items:flex-end;gap:clamp(12px,2.6vw,24px);margin:0 0 26px;max-width:none}
 .bandh img{height:clamp(70px,17vw,120px);width:auto;display:block}
 .bandh span{font:400 clamp(2.3rem,9.5vw,4.3rem)/.9 var(--f-disp);letter-spacing:.03em;color:#f8f0e2;padding-bottom:.1em}
+#live-band .ytreels .chap[open]{background:#0d0d0ef0;padding:0 16px;border-radius:8px}
+#live-band .modes{margin-top:22px}

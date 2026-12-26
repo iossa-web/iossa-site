@@ -316,13 +316,14 @@ def band(L, pic, simg):
         '<section id="live-band" class="sec bl bd">'
         + reel()
         + f'<div class="wrap"><h2>{tr(S["bd_t"])}</h2><div class="lead2">{pp(S["bd_x"])}</div>'
+        + yt_reels() +
         f'<div class="modes">'
         f'<div class="mode"><h3>{tr(S["bd_ar_t"])}</h3><div class="btns">{ask("band", "book")}</div></div>'
         f'<div class="mode"><a class="mode-logo sm" href="{L["sonmusic"]}" target="_blank" rel="noopener" aria-label="Son Music Live">'
         f'{simg("porta/son-music-live.webp", 386, 209, "son-logo", "Son Music Live")}</a>'
         f'<h3>{tr(S["bd_it_t"])}</h3>'
         f'<div class="btns">{ask("band", "book")}</div></div></div>'
-        + yt_reels() + '</div></section>'
+        '</div></section>'
     )
 
 
