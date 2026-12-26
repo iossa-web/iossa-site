@@ -104,12 +104,9 @@ S = dict(
     of3_x=P("I write the voiceover script, record it, compose the music and make the video.", "Scrivo il copione del parlato, lo registro, compongo la musica e realizzo il video.", "Escribo el guion de la locución, la grabo, compongo la música y realizo el video."),
     of4_t=P("An honest opinion", "Un parere sincero", "Una opinión sincera"),
     of4_x=P("If your project is already under way, I listen and tell you what I would do.", "Se il tuo progetto è già avviato, ascolto e ti dico cosa farei io.", "Si tu proyecto ya está en marcha, escucho y te digo qué haría yo."),
-    bd_x=P("On your wedding day the music has two jobs: to help you pray in church, and to let you celebrate afterwards. I play for both, and before the day I help you choose the songs that really speak of you two. The band also plays concerts in churches.",
-           "Il giorno del tuo matrimonio la musica ha due compiti: aiutarvi a pregare in chiesa e farvi festa dopo. Suono per entrambi i momenti e, prima del giorno, ti aiuto a scegliere i canti che parlano davvero di voi. La band suona anche in concerti nelle chiese.",
-           "El día de tu boda la música tiene dos tareas: ayudarlos a rezar en la iglesia y hacerlos festejar después. Toco en los dos momentos y, antes del día, te ayudo a elegir los cantos que hablen de verdad de ustedes. La banda también toca en conciertos en iglesias."),
-    bd_ar_x=P("I answer you myself. Write to me with the date and the place, and we talk it over.", "Rispondo io, di persona. Scrivimi la data e il luogo e ne parliamo.", "Te respondo yo, personalmente. Escribime la fecha y el lugar y lo hablamos."),
-    bd_it_x=P("In Italy I only play in short, set periods, mostly at weddings. To book me, go through Son Music Live.", "In Italia suono solo in periodi brevi e già stabiliti, per lo più ai matrimoni. Per richiedermi passa da Son Music Live.", "En Italia toco solo en períodos cortos y ya definidos, sobre todo en bodas. Para contratarme pasá por Son Music Live."),
-    bd_live_x=P("Una porta di speranza, my concert recorded live.", "Una porta di speranza, il mio concerto registrato dal vivo.", "Una porta di speranza, mi concierto grabado en vivo."),
+    bd_x=P("On your wedding day the music has two jobs: helping you pray in church, and celebrating afterwards. I offer this service to make that day unforgettable.\n\nBut mine is not just a cover band: it also plays with me at testimony concerts, with my own songs. Ask for a consultation for your event.",
+           "Il giorno del tuo matrimonio la musica ha due compiti: aiutarvi a pregare in chiesa e festeggiare dopo. Offro questo servizio per rendere indimenticabile quel giorno.\n\nMa la mia non è solo una cover band: mi accompagna anche nei concerti testimonianza con le mie canzoni. Chiedi una consulenza per il tuo evento.",
+           "El día de tu boda la música tiene dos tareas: ayudarlos a rezar en la iglesia y festejar después. Ofrezco este servicio para que ese día sea inolvidable.\n\nPero la mía no es solo una banda de covers: también me acompaña en los conciertos testimonio con mis canciones. Pedí una consulta para tu evento."),
     w1_t=P("Cantàmmo a Gesù!", "Cantàmmo a Gesù!", "Cantàmmo a Gesù!"),
     w1_x=P("A Catholic music collective from Naples, which I co-founded. Songs, videos, two musicals and a catalogue of records.",
            "Collettivo di musica cattolica di Napoli, che ho co-fondato. Canzoni, video, due musical e un catalogo di dischi.",
@@ -129,8 +126,6 @@ S = dict(
     bd_t=P("Iossa Live Band", "Iossa Live Band", "Iossa Live Band"),
     bd_ar_t=P("In Argentina", "In Argentina", "En Argentina"),
     bd_it_t=P("In Italy", "In Italia", "En Italia"),
-    bd_live=P("Hear me live", "Ascoltami dal vivo", "Escuchame en vivo"),
-    bd_a=P("Una porta di speranza", "Una porta di speranza", "Una porta di speranza"),
     bd_go=P("Go to Son Music Live", "Vai a Son Music Live", "Ir a Son Music Live"),
 
     bio_t=P("Biography", "Biografia", "Biografía"),
@@ -282,15 +277,13 @@ def band(L, pic, simg):
     return (
         '<section id="live-band" class="sec bl bd">'
         + blend(pic("band"), "bl-r")
-        + f'<div class="wrap"><h2>{tr(S["bd_t"])}</h2><p class="lead2">{tr(S["bd_x"])}</p>'
+        + f'<div class="wrap"><h2>{tr(S["bd_t"])}</h2><div class="lead2">{pp(S["bd_x"])}</div>'
         f'<div class="modes">'
-        f'<div class="mode"><h3>{tr(S["bd_ar_t"])}</h3><p>{tr(S["bd_ar_x"])}</p><div class="btns">{ask("band")}</div></div>'
+        f'<div class="mode"><h3>{tr(S["bd_ar_t"])}</h3><div class="btns">{ask("band", "book")}</div></div>'
         f'<div class="mode"><a class="mode-logo sm" href="{L["sonmusic"]}" target="_blank" rel="noopener" aria-label="Son Music Live">'
         f'{simg("porta/son-music-live.webp", 386, 209, "son-logo", "Son Music Live")}</a>'
-        f'<h3>{tr(S["bd_it_t"])}</h3><p>{tr(S["bd_it_x"])}</p>'
-        f'<div class="btns"><a class="btn" href="{L["sonmusic"]}" target="_blank" rel="noopener">{tr(S["bd_go"])} ↗</a></div></div></div>'
-        f'<a class="live" href="/UnaPortaDiSperanza/">{simg("porta/porta-cover.webp", 480, 480, "", "Una porta di speranza")}'
-        f'<span><b>{tr(S["bd_live"])}</b>{tr(S["bd_live_x"])}</span><i aria-hidden="true">→</i></a>'
+        f'<h3>{tr(S["bd_it_t"])}</h3>'
+        f'<div class="btns">{ask("band", "book")}<a class="btn ghost" href="{L["sonmusic"]}" target="_blank" rel="noopener">Son Music Live ↗</a></div></div></div>'
         '</div></section>'
     )
 

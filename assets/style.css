@@ -65,6 +65,7 @@ body.menu-open{overflow:hidden}
 .hero cite{display:block;color:var(--muted);font-style:normal;font-weight:700;font-size:.8rem;letter-spacing:.12em;margin-top:.4em}
 .hero-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:6px}
 .hero-cta .btn{margin-top:0}
+@media (max-width:479px){.hero-cta{gap:8px;flex-wrap:nowrap}.hero-cta .btn{padding:13px 16px}}
 .btn.ghost{background:#0008;color:var(--fg)!important;border:1.5px solid #fff9}
 .btn.ghost:hover,.btn.ghost:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff!important}
 

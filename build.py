@@ -454,6 +454,7 @@ def build_index():
     <div class="hero-cta">
       <a class="btn" href="#discography">{tr(UI['portfolio'])}</a>
       <a class="btn ghost" href="#services">{tr(UI['services'])}</a>
+      <a class="btn ghost" href="#live-band">Band</a>
     </div>
   </div>
 </section>
