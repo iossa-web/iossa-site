@@ -83,18 +83,18 @@ S = dict(
               "visualizzazioni su YouTube dei video di Cantàmmo a Gesù!",
               "reproducciones en YouTube de los videos de Cantàmmo a Gesù!"),
     imp_note=P("Main video of each release, as of 21 December 2026.", "Video principale di ogni uscita, dato al 21 dicembre 2026.", "Video principal de cada lanzamiento, dato al 21 de diciembre de 2026."),
-    f1=P("Cantàmmo a Gesù! began with an idea: to bring Jesus to people in the alleys of the city. Since 2018, 48 songs, EPs and albums have come out of it, and many were born in the adoration chapel.",
-         "Cantàmmo a Gesù! è nato da un'idea: portare Gesù alle persone nei vicoli della città. Dal 2018 a oggi ne sono uscite 48 tra canzoni, EP e album, e molte sono nate nella cappella dell'adorazione.",
-         "Cantàmmo a Gesù! nació de una idea: llevar a Jesús a la gente en los callejones de la ciudad. Desde 2018 salieron 48 entre canciones, EPs y álbumes, y muchas nacieron en la capilla de adoración."),
-    f2=P("The two musicals, Rallégrati and M' Shalem, have never stopped being staged. In 2026 Rallégrati toured the whole diocese of Naples and reached Poggioreale prison on 18 December.",
-         "I due musical, Rallégrati e M' Shalem, non hanno mai smesso di andare in scena. Nel 2026 Rallégrati ha girato tutta la diocesi di Napoli ed è arrivato anche nel carcere di Poggioreale, il 18 dicembre.",
-         "Los dos musicales, Rallégrati y M' Shalem, nunca dejaron de ponerse en escena. En 2026 Rallégrati recorrió toda la diócesis de Nápoles y llegó también a la cárcel de Poggioreale, el 18 de diciembre."),
-    f3=P("M' Shalem has gone beyond our community: it is among the most sung Christian songs in Italy, evangelical communities have adopted it, and unofficial translations exist in Portuguese, Polish and Croatian.",
-         "M' Shalem è uscito dai confini della nostra comunità: è tra i canti cristiani più cantati in Italia, l'hanno adottato anche comunità evangeliche e circolano traduzioni non ufficiali in portoghese, polacco e croato.",
-         "M' Shalem salió de los límites de nuestra comunidad: es uno de los cantos cristianos más cantados de Italia, lo adoptaron también comunidades evangélicas y circulan traducciones no oficiales al portugués, polaco y croata."),
-    f4=P("My voice reads the Bible on Don Michele Madonna's YouTube channel, and my music and videos accompany the work of the Servizio Nuove Forme di Evangelizzazione of the Archdiocese of Naples.",
-         "La mia voce legge la Bibbia sul canale YouTube di Don Michele Madonna, e le mie musiche e i miei video accompagnano il lavoro del Servizio Nuove Forme di Evangelizzazione dell'Arcidiocesi di Napoli.",
-         "Mi voz lee la Biblia en el canal de YouTube de Don Michele Madonna, y mi música y mis videos acompañan el trabajo del Servizio Nuove Forme di Evangelizzazione de la Arquidiócesis de Nápoles."),
+    f1=P("Cantàmmo a Gesù! was born from the zeal of a popular mission in the neighbourhoods of the centre of Naples and spread to the web: from 2018 to today, more than 90 songs, 5 albums and 2 musicals that have never stopped being staged.",
+         "Cantàmmo a Gesù! è nato dallo zelo di una missione popolare nei quartieri del centro di Napoli, che si è estesa sul web: dal 2018 a oggi oltre 90 brani, 5 album, 2 musical che non hanno mai smesso di andare in scena.",
+         "Cantàmmo a Gesù! nació del celo de una misión popular en los barrios del centro de Nápoles, que se extendió a la web: desde 2018 hasta hoy, más de 90 canciones, 5 álbumes y 2 musicales que nunca dejaron de ponerse en escena."),
+    f2=P("The Neapolitan priest Don Michele Madonna has an extremely important impact on online evangelization in Italy, and my voice, my music and my videos accompany his work in the First Proclamation Sector - Service for New Forms of Evangelization of the Archdiocese of Naples.",
+         "Il sacerdote napoletano Don Michele Madonna ha un impatto estremamente importante in Italia nell'evangelizzazione online, e la mia voce, le mie musiche e i miei video accompagnano il suo lavoro nel Settore Primo Annuncio - Servizio Nuove Forme di Evangelizzazione dell'Arcidiocesi di Napoli.",
+         "El sacerdote napolitano Don Michele Madonna tiene un impacto muy importante en Italia en la evangelización online, y mi voz, mi música y mis videos acompañan su trabajo en el Sector Primer Anuncio - Servicio Nuevas Formas de Evangelización de la Arquidiócesis de Nápoles."),
+    f3=P("The song M' Shalem has gone beyond the borders of our parish community in a nothing short of viral way: it is among the most sung contemporary Christian songs in Italy, a bridge with non-Catholic Christian communities, with more covers than we have been able to count and even unofficial versions translated into other languages.",
+         "Il brano M' Shalem è uscito dai confini della nostra comunità parrocchiale in una forma a dir poco virale: è tra i canti cristiani contemporanei più cantati in Italia, un ponte con le comunità cristiane non cattoliche, con una quantità di cover che non siamo riusciti a quantificare e perfino versioni non ufficiali tradotte in altre lingue.",
+         "La canción M' Shalem salió de los límites de nuestra comunidad parroquial de una forma más que viral: es uno de los cantos cristianos contemporáneos más cantados de Italia, un puente con las comunidades cristianas no católicas, con una cantidad de covers que no logramos cuantificar e incluso versiones no oficiales traducidas a otros idiomas."),
+    f4=P("To date, the YouTube channels of Cantàmmo a Gesù and Don Michele Madonna count more than 7 million total views. It is a small portion, considering all the publications by other pages and channels that have used our content. An estimated 15 million across YouTube, Meta and TikTok.",
+         "Ad oggi, i canali YouTube di Cantàmmo a Gesù e Don Michele Madonna contano oltre 7 milioni di visualizzazioni totali. È una piccola porzione considerando tutte le pubblicazioni di altre pagine e canali che hanno utilizzato i nostri contenuti. Si stimano 15 milioni tra YouTube, Meta e TikTok.",
+         "A día de hoy, los canales de YouTube de Cantàmmo a Gesù y Don Michele Madonna suman más de 7 millones de reproducciones en total. Es una pequeña parte, considerando todas las publicaciones de otras páginas y canales que usaron nuestros contenidos. Se estiman 15 millones entre YouTube, Meta y TikTok."),
     of_t=P("What I can do for you", "Cosa posso fare per te", "Qué puedo hacer por vos"),
     of1_t=P("A song for your project", "Una canzone per il tuo progetto", "Una canción para tu proyecto"),
     of1_x=P("I start from what you want to say, write an original song, and produce it until the record is finished.", "Parto da quello che vuoi dire, scrivo una canzone originale e la produco fino al disco finito.", "Parto de lo que querés decir, escribo una canción original y la produzco hasta tener el disco terminado."),
@@ -254,20 +254,14 @@ def christian(L, simg, V):
         rows += (f'<li><img src="/images/cg/{c}.webp" width="200" height="200" alt="" loading="lazy" decoding="async">'
                  f'<div><a href="https://www.youtube.com/watch?v={yid}" target="_blank" rel="noopener">{esc(t)}</a>'
                  f'<span class="bar"><i style="width:{w:.1f}%"></i></span></div><b>{tr(_views(n))}</b></li>')
-    facts = "".join(f"<li>{tr(S[k])}</li>" for k in ("f1", "f2", "f3"))
-    f4 = (f'<li>{tr(S["f4"])} <a class="more" href="https://www.youtube.com/playlist?list={V["bibbia_list"]}" '
-          f'target="_blank" rel="noopener">{tr(S["listen"])} ↗</a></li>')
+    facts = "".join(f"<li>{tr(S[k])}</li>" for k in ("f1", "f2", "f3", "f4"))
     offers = "".join(f'<li><h4>{tr(S[f"of{i}_t"])}</h4><p>{tr(S[f"of{i}_x"])}</p></li>' for i in (1, 2, 3, 4))
     return (
         '<section id="christian-content" class="sec bl ch">'
         + blend(simg("musicals-d.webp", 1800, 1012, "", ""), "bl-r")
         + f'<div class="wrap"><h2>{tr(S["ch_t"])}</h2><p class="lead2">{tr(S["ch_x"])}</p>'
         f'<div class="chaps"><details class="chap"><summary>{tr(S["imp_t"])}</summary><div class="imp">'
-        f'<div class="imp-grid"><div class="imp-l"><p class="big">{tr(S["imp_big"])}</p>'
-        f'<p class="cap">{tr(S["imp_cap"])}</p><p class="note">{tr(S["imp_note"])}</p></div>'
-        f'<div class="imp-r"><h4>{tr(S["imp_top"])}</h4><ol class="rank">{rows}</ol></div></div>'
-        f'<ul class="facts">{facts}{f4}</ul>'
-        f'<div class="btns"><a class="btn ghost" href="{L["cantammo_site"]}" target="_blank" rel="noopener">{tr(S["ch_site"])} ↗</a></div></div></details>'
+        f'<ul class="facts">{facts}</ul></div></details>'
         f'<details class="chap"><summary>{tr(S["of_t"])}</summary><div class="offer"><ul class="offers">{offers}</ul></div></details></div>'
         f'<div class="btns">{ask("christian", "ch_cta")}</div></div></section>'
     )
