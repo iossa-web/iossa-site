@@ -79,6 +79,11 @@ KLYMA={'2019-11-01':(DZ%'5efb5790ecdeb187d4c8194915e61add','https://www.deezer.c
  '2021-09-10':(DZ%'cdb2026725111b00943321bf3fa85811','https://open.spotify.com/album/2b5HZkyGC02FATPGQsHCIt')}
 for x in D:
     if x['p']=='The Klyma': x['a'],x['u']=KLYMA[x['d']]
+PIU={('LVIS','lookingforyou'):('7b23679a681266c01840bc8340049ab8',87560032),('Lexa Hill','knowitslove'):('58566d0741faf5990193a82708c4e7ed',785237511),
+ ('Alex Colle','lookatme'):('f24cdba3e147a5c5135a7727fcca84ad',295272212),('YNGS','mylife'):('f17a07b21a01372094b23a4ccd2794e8',456394065)}
+for x in D:
+    for (p_,t_),(h_,i_) in PIU.items():
+        if not x.get('a') and x['p'].startswith(p_) and n(x['b'])==t_: x['a'],x['u']=DZ%h_,'https://www.deezer.com/album/%d'%i_
 json.dump(D,open(ROOT+'/catalogo/data.json','w'),ensure_ascii=False,separators=(',',':'))
 w={(n(x['b']),x['p']) for x in D}; g={(n(x['b']),x['p']) for x in D if x.get('a')}
 print('crediti con copertina',sum(1 for x in D if x.get('a')),len(D),'| titoli',len(g),len(w))

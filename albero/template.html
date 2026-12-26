@@ -53,7 +53,8 @@ button,a.b{font:inherit;color:var(--ink);background:var(--panel);border:1px soli
 #legend button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .fr.dim{filter:grayscale(1) brightness(.4);opacity:.45;box-shadow:0 0 0 2px var(--line)}.lab.dim{opacity:.25}
 :root[data-theme=day] .fr.dim{filter:grayscale(1) brightness(1.25);opacity:.3}
-.tip{position:absolute;width:420px;margin-left:-210px;text-align:center;font-style:italic;font-size:38px;pointer-events:none;text-shadow:0 0 10px var(--bg),0 0 8px var(--bg);transition:opacity 1s}.tip.off{opacity:0}
+#hint{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(340px,calc(100vw - 32px));padding:10px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 30px #0006;font-size:17px;line-height:1.3;text-align:center;z-index:30;opacity:0;pointer-events:none;transition:opacity .6s}#hint p{margin:3px 0}#hint.on{opacity:.97;pointer-events:auto}
+.tip{display:none;position:absolute;width:420px;margin-left:-210px;text-align:center;font-style:italic;font-size:38px;pointer-events:none;text-shadow:0 0 10px var(--bg),0 0 8px var(--bg);transition:opacity 1s}.tip.off{opacity:0}
 #fol{position:absolute;left:0;top:0;pointer-events:none}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--soft);display:none}
 #ctl{display:flex;align-items:center;gap:5px;max-width:900px;margin:0 auto}
@@ -77,15 +78,15 @@ body{user-select:none;-webkit-user-select:none}
 <div id="intro"><h1></h1><button id="go"></button><button id="all"></button></div>
 <div id="legend"></div>
 <div id="card"><img alt=""><div></div><button aria-label="Chiudi">×</button></div>
-<div id="dock"><nav id="ctl"><button id="prev" aria-label="Indietro">‹</button><button id="pp" aria-label="Pausa">❚❚</button><button id="next" aria-label="Avanti">›</button><div id="years"></div><button id="zo" aria-label="Allontana">−</button><button id="zi" aria-label="Avvicina">+</button><button id="snd" class="on" aria-label="Audio">♪</button></nav></div>
+<div id="hint" role="status"></div><div id="dock"><nav id="ctl"><button id="prev" aria-label="Indietro">‹</button><button id="pp" aria-label="Pausa">❚❚</button><button id="next" aria-label="Avanti">›</button><div id="years"></div><button id="zo" aria-label="Allontana">−</button><button id="zi" aria-label="Avvicina">+</button><button id="snd" class="on" aria-label="Audio">♪</button></nav></div>
 <script>
 const D=__DATA__, $=s=>document.querySelector(s), view=$('#view'), world=$('#world');
 const col=Object.fromEntries(D.cats.map(c=>[c[0],`var(--c-${c[0]})`]));
-const UI={it:{title:'La mia storia, ramo per ramo, con tutti i suoi frutti.',short:'La mia storia',sang:'Ho cantato',wrote:'Ho scritto',made:'Ho prodotto',go:'Percorri l’albero',all:'Guardalo tutto',back:'Indietro',pause:'Pausa',resume:'Riprendi',fwd:'Avanti',out:'Allontana',in:'Avvicina',close:'Chiudi',open:'Apri il disco',audio:'Audio',playing:'Audio in riproduzione',whole:'Tutto',day:'Vista giorno',night:'Vista notte',
+const UI={it:{title:'La mia storia, ramo per ramo, con tutti i suoi frutti.',short:'La mia storia',help:['<b>‹ ›</b> tappa precedente e successiva','<b>▶ ❚❚</b> avvia o ferma il percorso','Trascina per muoverti · pizzica per ingrandire','Tocca una copertina per aprirla'],sang:'Ho cantato',wrote:'Ho scritto',made:'Ho prodotto',go:'Percorri l’albero',all:'Guardalo tutto',back:'Indietro',pause:'Pausa',resume:'Riprendi',fwd:'Avanti',out:'Allontana',in:'Avvicina',close:'Chiudi',open:'Apri il disco',audio:'Audio',playing:'Audio in riproduzione',whole:'Tutto',day:'Vista giorno',night:'Vista notte',
   cats:{}},
- en:{title:'My story, branch by branch, with all its fruits.',short:'My story',sang:'I sang',wrote:'I wrote',made:'I produced',go:'Walk the tree',all:'See it all',back:'Back',pause:'Pause',resume:'Resume',fwd:'Forward',out:'Zoom out',in:'Zoom in',close:'Close',open:'Open the record',audio:'Audio',playing:'Audio playing',whole:'All',day:'Day view',night:'Night view',
+ en:{title:'My story, branch by branch, with all its fruits.',short:'My story',help:['<b>‹ ›</b> previous and next stop','<b>▶ ❚❚</b> play or pause the walk','Drag to move · pinch to zoom','Tap a cover to open it'],sang:'I sang',wrote:'I wrote',made:'I produced',go:'Walk the tree',all:'See it all',back:'Back',pause:'Pause',resume:'Resume',fwd:'Forward',out:'Zoom out',in:'Zoom in',close:'Close',open:'Open the record',audio:'Audio',playing:'Audio playing',whole:'All',day:'Day view',night:'Night view',
   cats:{terzi:'For other singers',dance:'Dance / EDM',pop:'Pop in English',chr:'Christian music',cat:'Catholic music',nap:'Neapolitan song',mus:'Musical'}},
- es:{title:'Mi historia, rama por rama, con todos sus frutos.',short:'Mi historia',sang:'He cantado',wrote:'He escrito',made:'He producido',go:'Recorrer el árbol',all:'Verlo entero',back:'Atrás',pause:'Pausa',resume:'Continuar',fwd:'Adelante',out:'Alejar',in:'Acercar',close:'Cerrar',open:'Abrir el disco',audio:'Audio',playing:'Audio sonando',whole:'Todo',day:'Vista de día',night:'Vista de noche',
+ es:{title:'Mi historia, rama por rama, con todos sus frutos.',short:'Mi historia',help:['<b>‹ ›</b> etapa anterior y siguiente','<b>▶ ❚❚</b> inicia o pausa el recorrido','Arrastra para moverte · pellizca para ampliar','Toca una portada para abrirla'],sang:'He cantado',wrote:'He escrito',made:'He producido',go:'Recorrer el árbol',all:'Verlo entero',back:'Atrás',pause:'Pausa',resume:'Continuar',fwd:'Adelante',out:'Alejar',in:'Acercar',close:'Cerrar',open:'Abrir el disco',audio:'Audio',playing:'Audio sonando',whole:'Todo',day:'Vista de día',night:'Vista de noche',
   cats:{terzi:'Para otros cantantes',dance:'Dance / EDM',pop:'Pop en inglés',chr:'Música cristiana',cat:'Música católica',nap:'Canción napolitana',mus:'Musical'}}};
 let lang=UI[document.documentElement.lang]?document.documentElement.lang:'en',T_=UI[lang];
 const NS='http://www.w3.org/2000/svg';
@@ -213,8 +214,8 @@ function chapterRect(c){
   const t=D.txt[c.t],main=c.f.map(i=>D.f[i]),phone=innerWidth<700;
   let x0=t.x,y0=t.y,x1=t.x+t.w,y1=t.y+t.h;
   main.forEach(f=>{x0=Math.min(x0,f.x-f.r);y0=Math.min(y0,f.yw-f.r);x1=Math.max(x1,f.x+f.r);y1=Math.max(y1,f.yw+f.r+40)});
-  const r=fit(x0-40,y0-40,x1+40,y1+40,1);
-  if(phone&&r.k<.6){ /* telefono: prima il testo, leggibile */ const q=fit(t.x-20,t.y-20,t.x+t.w+20,t.y+t.h+20,1);return[q,main.length?fit(x0-30,y0-30,x1+30,y1+30,1):null]}
+  const cap=phone?.5:.72,r=fit(x0-120,y0-120,x1+120,y1+120,cap);
+  if(phone&&r.k<.42){ /* telefono: prima il testo, poi le copertine */ const q=fit(t.x-20,t.y-20,t.x+t.w+20,t.y+t.h+20,cap);return[q,main.length?fit(x0-80,y0-80,x1+80,y1+80,cap):null]}
   return[r,null]}
 function walk(i){
   open();idx=Math.max(0,Math.min(D.ch.length-1,i));const c=D.ch[idx];clearTimeout(tmr);closeCard();
@@ -224,12 +225,16 @@ function walk(i){
   grow(c.y);const[a,z]=chapterRect(c);fly(a);light(c.f);
   const played=c.f.length?hear(D.f[c.f[0]]):(quiet(),false);
   if(!auto)return;
-  const ms=1000*Math.max(8+D.txt[c.t].p[lang].split(' ').length/2.8,played?28:0);
+  const ms=1000*Math.max(4+D.txt[c.t].p[lang].split(' ').length/3.8,played?14:0);
   tmr=setTimeout(()=>{if(z)fly(z);tmr=setTimeout(()=>{if(idx<D.ch.length-1)walk(idx+1);else{setAuto(false);grow(0);light([]);fly(overview(),2600)}},z?ms*.35:ms*.0)},z?ms*.65:ms);
 }
 function explore(){if(auto)setAuto(false);cancelAnimationFrame(craf)}
-$('#go').onclick=()=>{setAuto(true);cam=fit(M-600,D.H-900,M+600,D.H);apply();walk(0)};
-$('#all').onclick=()=>{open();setAuto(false);grow(0);fly(overview())};
+let hintT;
+function hint(){const h=$('#hint');h.innerHTML=T_.help.map(t=>`<p>${t}</p>`).join('');h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(unhint,11000)}
+function unhint(){$('#hint').classList.remove('on')}
+$('#hint').onclick=unhint;
+$('#go').onclick=()=>{hint();setAuto(true);cam=fit(M-600,D.H-900,M+600,D.H);apply();walk(0)};
+$('#all').onclick=()=>{hint();open();setAuto(false);grow(0);fly(overview())};
 $('#prev').onclick=()=>walk(idx-1);$('#next').onclick=()=>walk(idx+1);
 $('#pp').onclick=()=>{if(auto){setAuto(false);quiet()}else{setAuto(true);walk(idx)}};
 $('#years').onclick=e=>{const b=e.target.closest('button');if(b)walk(+b.dataset.i)};

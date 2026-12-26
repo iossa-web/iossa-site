@@ -60,7 +60,9 @@ for k,v in G.items():
     elif s.startswith('why-can'): au='sc:https://soundcloud.com/iossaofficial/01-amici-9-angelo-why-cant-i'
     elif s in DEAN and os.path.exists(f'{ROOT}/JesusTheGreatIAM/audio/{s}.mp3'): au=f'/JesusTheGreatIAM/audio/{s}.mp3'
     rr={q for y in v for q in y['r']}
-    k=('v' if rr&{'V','BV','Choir'} else '')+('w' if rr&{'C','L','CW'} else '')+('p' if rr&{'Pr','CoPr','VP'} else '')
+    # 'Ho cantato' = artista principale o featured (e il musical Scugnizzi, in scena); i soli cori stanno in 'Ho prodotto'
+    sang=any((set(y['r'])&{'PA','FA','RemixArtist'} and set(y['r'])!={'PA','Pr','Pn'}) or 'scugnizzi' in y['p'].lower() for y in v)
+    k=('v' if sang else '')+('w' if rr&{'C','L','CW'} else '')+('p' if rr&{'Pr','CoPr','VP'} or (not sang and rr&{'BV','Choir'}) else '')
     F.append(dict(k=k,t=title,s=who,d=x['d'],y=frac(x['d']),c=ln[0],c2=ln[1] if len(ln)>1 else '',z=size,img=img,u=x.get('u') or '',au=au,id=s))
 R=[24,31,50,84]
 # altezza degli anni secondo l'affollamento
