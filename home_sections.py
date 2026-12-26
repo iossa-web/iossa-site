@@ -287,7 +287,7 @@ REEL = ['v1', 'h1', 'v2', 'h2', 'v3', 'v4', 'h3', 'v5', 'v6', 'v7', 'h4', 'v8']
 
 
 REELS_T = P("Watch the reels", "Guarda i reel", "Mirá los reels")
-YT_REELS = ["_LRENsk8ao4", "R7Bc9bCeo3k", "JnYSHFtVa0c", "p1fveyeO9qA", "C34yUi5hyhA", "Myis5d48uOA", "h:5W5MUZypZWQ", "h:x1wus3K0PJo"]  # prefisso h: = orizzontale 16:9
+YT_REELS = ["_LRENsk8ao4", "R7Bc9bCeo3k", "JnYSHFtVa0c", "p1fveyeO9qA", "C34yUi5hyhA", "Myis5d48uOA", "h:5W5MUZypZWQ", "h:x1wus3K0PJo", "h:43yeFB6vQaU"]  # prefisso h: = orizzontale 16:9
 
 
 def yt_reels():
