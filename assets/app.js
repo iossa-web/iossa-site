@@ -105,6 +105,33 @@
     [].forEach.call(vs, function (v) { io.observe(v); });
   })();
 
+  /* striscia clip: carica e avvia solo i video visibili */
+  (function () {
+    var rs = d.querySelectorAll('.reel');
+    if (!rs.length) return;
+    var rm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var vs = d.querySelectorAll('.reel video');
+    if ('IntersectionObserver' in window && !rm) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) {
+            if (!v.getAttribute('src')) v.setAttribute('src', v.getAttribute('data-src'));
+            var p = v.play(); if (p && p.catch) p.catch(function () {});
+          } else v.pause();
+        });
+      }, { threshold: 0.25 });
+      [].forEach.call(vs, function (v) { io.observe(v); });
+    }
+    [].forEach.call(rs, function (r) {
+      var t = r.querySelector('.reel-track');
+      function go(k) { t.scrollBy({ left: k * Math.max(240, t.clientWidth * 0.7), behavior: 'smooth' }); }
+      var p = r.querySelector('.rp'), n = r.querySelector('.rn');
+      if (p) p.addEventListener('click', function () { go(-1); });
+      if (n) n.addEventListener('click', function () { go(1); });
+    });
+  })();
+
   /* barra in alto: trasparente in cima, sfumata dopo lo scroll */
   (function () {
     var top = d.querySelector('.top');

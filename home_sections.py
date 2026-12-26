@@ -283,6 +283,23 @@ def christian(L, simg, V):
     )
 
 
+REEL = ['v1', 'h1', 'v2', 'h2', 'v3', 'v4', 'h3', 'v5', 'v6', 'v7', 'h4', 'v8']
+
+
+def reel():
+    items = "".join(
+        f'<figure class="rt {n[0]}"><video muted loop playsinline preload="none" disablepictureinpicture '
+        f'poster="/reel/{n}.webp" data-src="/reel/{n}.mp4" aria-hidden="true" tabindex="-1"></video></figure>'
+        for n in REEL
+    )
+    return (
+        '<div class="reel" role="group" aria-label="Iossa live band">'
+        f'<div class="reel-track">{items}</div>'
+        '<button class="rv rp" type="button" aria-label="Previous">\u2039</button>'
+        '<button class="rv rn" type="button" aria-label="Next">\u203a</button></div>'
+    )
+
+
 def band(L, pic, simg):
     return (
         '<section id="live-band" class="sec bl bd">'
@@ -294,7 +311,7 @@ def band(L, pic, simg):
         f'{simg("porta/son-music-live.webp", 386, 209, "son-logo", "Son Music Live")}</a>'
         f'<h3>{tr(S["bd_it_t"])}</h3>'
         f'<div class="btns">{ask("band", "book")}</div></div></div>'
-        '</div></section>'
+        + reel() + '</div></section>'
     )
 
 
