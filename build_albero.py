@@ -118,6 +118,10 @@ for f in sorted(F,key=lambda f:(-f['z'],f['y'])):
         if free(x,y,r,placed): break
     else: raise SystemExit('nessun posto per '+f['t'])
     placed.append((x,y,r)); f['x']=round(x); f['yw']=round(y); f['r']=r
+# M' Shalem e Criature scambiati di posto (richiesta 2026-12-25): ognuno accanto al suo testo
+_m=next(f for f in F if f['id']=='m-shalem' and f['z']==2 and f['y']<2020); _c=next(f for f in F if f['id']=='criature')
+for k_ in('x','yw'): _m[k_],_c[k_]=_c[k_],_m[k_]
+print('scambio',(_m['d'],_m['x'],_m['yw']),(_c['d'],_c['x'],_c['yw']))
 # rami: punti campionati (dal piede del tronco alla punta)
 br=[]
 for c,name,col,x in CATS:
