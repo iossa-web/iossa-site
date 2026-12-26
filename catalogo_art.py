@@ -88,6 +88,10 @@ EXTRA={('Cantàmmo','ilmiracolopiugrande'):(DZ%'76c9fa3431d1e860dbe68a94d9fe626d
  ('Flatdisk','bestofme'):('https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02943ecac0ecccb7585119570d','https://open.spotify.com/album/2fpLxRxBqPjzVp8WmZmxG1'),
  ('Robert Malka','renaissance'):('/catalogo/art/renaissance-malka.jpg','https://linktr.ee/rjmalka'),
  ('Robert Malka','omniaamoreascendunt'):('/catalogo/art/renaissance-malka.jpg','https://linktr.ee/rjmalka'),
+ ('Marcello Niespolo','money'):('/catalogo/art/money-niespolo.jpg','https://soundcloud.com/marcelloniespolo/marcello-niespolo-money'),
+ ('Satellyte','takemeallaway'):('/catalogo/art/satellyte-take-me-all-away.jpg',''),
+ ('Lino Galiero','temponeavrai'):('/catalogo/art/tempo-ne-avrai-galiero.jpg','https://www.youtube.com/watch?v=rLmkrG-F9ro'),
+ ('Lino Galiero','meraviglia'):('/catalogo/art/meraviglia-galiero.jpg','https://www.youtube.com/watch?v=gH19DODLC2A'),
  ('Ken Holland','eden'):('/catalogo/art/eden-ken-holland.jpg','https://soundcloud.com/jangorecords/ken-holland-eden-radio-edit')}
 for x in D:
     for (p_,t_),(a_,u_) in EXTRA.items():
