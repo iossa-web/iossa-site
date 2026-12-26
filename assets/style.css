@@ -425,7 +425,7 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 #services{--sv-ink:#efe3d0;--sv-mut:#cdbca4;--sv-wood:#d9985a;--sv-line:#b0702e55;
   background:linear-gradient(180deg,#0b0c13 0,#141621 22%,#171925 60%,#241710 100%);color:var(--sv-ink)}
 #services h2,#services h3{color:#f6ead7}
-#services .svl h3,#services .revs-wrap>h3{color:var(--sv-wood)}
+#services .svl h3{color:var(--sv-wood)}
 #services .lead2,#services p{color:var(--sv-ink)}
 #services .bl-img img{filter:brightness(.95) saturate(1.1)}
 #services .mode{background:linear-gradient(160deg,#181b2acc,#1c1713cc);border:1px solid var(--sv-line);box-shadow:0 10px 30px #00000040}
@@ -519,7 +519,10 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 #christian-content .chap .imp{padding:4px 0 22px;border:0;background:none;margin:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 #christian-content .chap .offers li:last-child{border-bottom:0}
 
-/* servizi: "cosa puoi chiedere" a tendina */
-#services .svl.chaps .chap{border-color:#b0702e59}
-#services .svl .chap summary{color:var(--sv-wood)}
+/* servizi: "cosa puoi chiedere" e recensioni a tendina */
+#services .svl.chaps .chap,#services .revs-wrap .chap{border-color:#b0702e59}
+#services .svl .chap summary,#services .revs-wrap .chap summary{color:var(--sv-wood)}
+#services .svl{margin-bottom:0}
+#services .svl .chap{border-bottom:0}
+#services .revs-wrap .btns{padding:0 0 22px}
 #services .svl .chap .btns{padding:0 0 22px}

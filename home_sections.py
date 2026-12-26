@@ -200,10 +200,10 @@ def reviews(L):
         cards += (f'<figure class="rev"><blockquote>{q}</blockquote>{MORE}'
                   f'<figcaption>{esc(n)}<span class="rn">{done(o["n"])}</span><span>SoundBetter</span></figcaption></figure>')
     return (
-        f'<div class="revs-wrap" id="reviews"><h3>{tr(S["rv_t"])}</h3>'
+        f'<div class="revs-wrap chaps" id="reviews"><details class="chap"><summary>{tr(S["rv_t"])}</summary>'
         f'<div class="revs" data-revs>{cards}</div>'
         f'<div class="btns"><button type="button" class="btn ghost rv-prev" aria-label="←">←</button>'
-        f'<button type="button" class="btn ghost rv-next" aria-label="→">→</button></div></div>'
+        f'<button type="button" class="btn ghost rv-next" aria-label="→">→</button></div></details></div>'
     )
 
 
