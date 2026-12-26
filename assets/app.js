@@ -122,6 +122,14 @@
     [].forEach.call(vs, function (v) { io.observe(v); });
   })();
 
+  /* reel YouTube: l'iframe si carica solo all'apertura */
+  [].forEach.call(d.querySelectorAll('.ytreels details'), function (dt) {
+    dt.addEventListener('toggle', function () {
+      if (!dt.open) return;
+      [].forEach.call(dt.querySelectorAll('iframe[data-src]'), function (f) { f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); });
+    });
+  });
+
   /* barra in alto: trasparente in cima, sfumata dopo lo scroll */
   (function () {
     var top = d.querySelector('.top');

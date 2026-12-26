@@ -286,6 +286,19 @@ def christian(L, simg, V):
 REEL = ['v1', 'h1', 'v2', 'h2', 'v3', 'v4', 'h3', 'v5', 'v6', 'v7', 'h4', 'v8']
 
 
+REELS_T = P("Watch the reels", "Guarda i reel", "Mirá los reels")
+YT_REELS = ["_LRENsk8ao4"]
+
+
+def yt_reels():
+    fr = "".join(
+        f'<div class="yt"><iframe data-src="https://www.youtube-nocookie.com/embed/{v}?rel=0&playsinline=1" '
+        'title="Iossa live band" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
+        'referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' for v in YT_REELS
+    )
+    return f'<div class="chaps ytreels"><details class="chap"><summary>{tr(REELS_T)}</summary><div class="ytrow">{fr}</div></details></div>'
+
+
 def reel():
     def one(n):
         return (f'<figure class="rt {n[0]}"><video muted loop playsinline preload="none" disablepictureinpicture '
@@ -305,7 +318,7 @@ def band(L, pic, simg):
         f'{simg("porta/son-music-live.webp", 386, 209, "son-logo", "Son Music Live")}</a>'
         f'<h3>{tr(S["bd_it_t"])}</h3>'
         f'<div class="btns">{ask("band", "book")}</div></div></div>'
-        '</div></section>'
+        + yt_reels() + '</div></section>'
     )
 
 
