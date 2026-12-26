@@ -136,6 +136,16 @@ for k_ in('x','yw'): _m[k_],_c[k_]=_c[k_],_m[k_]
 _l=next(f for f in F if f['id']=='life-will-always-shine')
 for k_ in('x','yw'): _l[k_],_c[k_]=_c[k_],_l[k_]
 print('scambio',(_m['d'],_m['x'],_m['yw']),(_c['d'],_c['x'],_c['yw']))
+# Sezione Cantàmmo (richiesta 2026-12-26): La fede di Maria è dentro l'EP Figlio di Re (stessa copertina), M' Shalem
+# prende il suo posto e Vieni Signor Gesù (uscita nel disco del 2023) ha un'icona propria al posto di M' Shalem
+_ks=list(G); _ids=[f['id'] for f in F]
+_fi=_ids.index('figlio-di-re'); _fe=_ids.index('la-fede-di-maria'); _fede=F[_fe]
+_slot=(_m['x'],_m['yw']); _m['x'],_m['yw']=_fede['x'],_fede['yw']+12
+G[_ks[_fi]]+=G.pop(_ks[_fe]); F.pop(_fe)
+_v=next(y for y in L if y['b']=='Vieni Signor Gesù')
+G['extra:vieni']=[_v]
+F.append(dict(k='wp',t=_v['b'],s='Cantàmmo a Gesù!',d=_v['d'],y=frac(_v['d']),c='cat',c2='',z=1,img=_v['a'],u=_v['u'],au='',id='vieni-signor-gesu',x=_slot[0],yw=_slot[1],r=R[1]))
+print('cantammo',(_m['x'],_m['yw']),_slot)
 # rami: punti campionati (dal piede del tronco alla punta)
 br=[]
 for c,name,col,x in CATS:
@@ -172,7 +182,7 @@ SEZ={'primo':lambda i:yr(i,2010,2010) and ln(i,'pop'),
  'identita':lambda i:yr(i,2015,2017) and ln(i,'pop','dance'),
  'fede':lambda i:yr(i,2016,2016),
  'voci':lambda i:yr(i,2017,2018) and 'v' not in F[i]['k'] and ln(i,'dance','terzi','pop','chr'),
- 'cantammo':lambda i:yr(i,2018,2019) and ln(i,'cat'),
+ 'cantammo':lambda i:(yr(i,2018,2019) and ln(i,'cat')) or F[i]['id']=='vieni-signor-gesu',
  'isaia':lambda i:F[i]['id']=='criature',
  'altri':lambda i:ln(i,'terzi') and not who(i,'The Klyma','Tiberio'),
  'life':lambda i:yr(i,2019,2020) and who(i,'Iossa') and ln(i,'pop','chr'),
@@ -180,7 +190,7 @@ SEZ={'primo':lambda i:yr(i,2010,2010) and ln(i,'pop'),
  'klyma':lambda i:who(i,'The Klyma'),
  'morales':lambda i:yr(i,2021,2022) and ln(i,'dance'),
  'napoli':lambda i:yr(i,2022,2023) and ln(i,'nap'),
- 'musical':lambda i:yr(i,2022,2023) and ln(i,'mus','cat'),
+ 'musical':lambda i:yr(i,2022,2023) and ln(i,'mus','cat') and F[i]['id']!='vieni-signor-gesu',
  'porta':lambda i:yr(i,2025,2025) and ln(i,'cat'),
  'tiberio':lambda i:who(i,'Tiberio'),
  'oggi':lambda i:yr(i,2024,2026) and ln(i,'chr','cat','terzi')}
@@ -197,6 +207,7 @@ def base(t): return re.sub(r'\s*(\(.*?\)|\[.*?\]| - .*)','',t).strip().lower()
 SAME=[('il-capolavoro','the-masterpiece','la-obra-maestra'),('gia-amato','already-loved','ya-amado'),('al-figlio-di-davide','al-hijo-de-david'),('soffia-forte','sopla-fuerte'),('toccami','tocame-senor'),('il-tuo-amor','tu-amor','outpour')]
 fam=collections.defaultdict(set); art=collections.defaultdict(set)
 for i,(k,v) in enumerate(G.items()):
+    if k.startswith('extra:'): continue
     for y in v:
         if base(y['b'])!='eden': fam[base(y['b'])].add(i)
 for n,g in enumerate(SAME): fam['=%d'%n]|={i for i,f in enumerate(F) if f['id'] in g}
@@ -218,7 +229,7 @@ for i,f in enumerate(F):
     y=min(f['yw']+330,FORK[c]-60); x=bx(c,y)
     if abs(x-f['x'])<1300: dbl.append([i,c,round(x),round(y)])
 print('legami',len(links),'tralci doppi',len(dbl))
-assert sum(len(v) for v in G.values())==len(L)
+assert sum(len(v) for k,v in G.items() if not k.startswith('extra:'))==len(L)
 print('catalogo',len(L),'voci, tutte nell’albero in',len(F),'frutti')
 data=dict(links=links,dbl=dbl,vine=vine,W=W,H=round(HW),cats=CATS,br=br,f=F,txt=T,ch=CH,years=[[y,round(yy(y))] for y in range(Y0,Y1)])
 html=open(ROOT+'/albero/template.html').read().replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('</','<\\/'))
