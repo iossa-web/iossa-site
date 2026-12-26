@@ -264,7 +264,7 @@ d.lang=l;d.className='js';}})();
 var car=document.getElementById('car');
 [].forEach.call(document.querySelectorAll('.po-ar'),function(b){{b.addEventListener('click',function(){{var w=car.querySelector('.yv');car.scrollBy({{left:(+b.dataset.d)*(w?w.getBoundingClientRect().width+10:300),behavior:'smooth'}})}})}});
 var f=document.getElementById('bform'),m=document.getElementById('bmsg');
-var ENDPOINT='';
+var ENDPOINT='https://script.google.com/macros/s/AKfycbyIMsHndwt0c_vVpyChFdAldCEQAkuDdp8PgE7KZ98s3Ix8GhcADtig4jUJkR3RIgju/exec';
 function opts(){{var l=document.documentElement.lang;[].forEach.call(f.type.options,function(o){{o.textContent=o.getAttribute('data-'+l)}})}}
 opts();new MutationObserver(opts).observe(document.documentElement,{{attributes:true,attributeFilter:['lang']}});
 var MSG={json.dumps({k: T[k] for k in ("f_done", "f_err")}, ensure_ascii=False)};

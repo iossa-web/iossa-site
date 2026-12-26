@@ -353,7 +353,7 @@ def contact(cbtns, mail, pic):
     return (
         '<section id="contact" class="sec bl ct">'
         + f'<div class="wrap"><h2>{tr(S["ct_t"])}</h2><p class="lead2">{tr(S["ct_x"])}</p>'
-        f'<form class="lead-form" id="lead" novalidate data-endpoint="" data-mail="{mail}">'
+        f'<form class="lead-form" id="lead" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbyIMsHndwt0c_vVpyChFdAldCEQAkuDdp8PgE7KZ98s3Ix8GhcADtig4jUJkR3RIgju/exec" data-mail="{mail}">'
         f'<div class="g2"><label>{tr(S["f_name"])}<input name="name" required autocomplete="name"></label>'
         f'<label>{tr(S["f_mail"])}<input name="email" type="email" required autocomplete="email"></label></div>'
         f'<label>{tr(S["f_svc"])}<select name="svc">{opts}</select></label>'
