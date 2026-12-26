@@ -283,7 +283,7 @@ def band(L, pic, simg):
         f'<div class="mode"><a class="mode-logo sm" href="{L["sonmusic"]}" target="_blank" rel="noopener" aria-label="Son Music Live">'
         f'{simg("porta/son-music-live.webp", 386, 209, "son-logo", "Son Music Live")}</a>'
         f'<h3>{tr(S["bd_it_t"])}</h3>'
-        f'<div class="btns">{ask("band", "book")}<a class="btn ghost" href="{L["sonmusic"]}" target="_blank" rel="noopener">Son Music Live ↗</a></div></div></div>'
+        f'<div class="btns">{ask("band", "book")}</div></div></div>'
         '</div></section>'
     )
 
