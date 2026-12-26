@@ -34,7 +34,7 @@ G=collections.OrderedDict()
 for x in sorted(L,key=lambda x:x['d']):
     G.setdefault(x.get('a') or 'no:'+x['p']+'|'+x['b'],[]).append(x)
 XL=("why-can-t-i","c-era-una-volta-scugnizzi","surrender","life-will-always-shine","m-shalem-il-musical-sulla-passione-di-gesu","una-porta-di-speranza-live")
-BIG=("here-i-am","unplugged-live","rallegrati-il-musical-sulla-sacra-famiglia-di-nazaret","m-shalem","criature","come-to-my-table","il-capolavoro","al-figlio-di-davide","al-hijo-de-david","dime-solo-una-palabra","i-stand-alone","eden-in-the-beginning","spero","n-appoco","god-is-at-work","give-a-voice")
+BIG=("raindrops","asia","bali-guide","here-i-am","unplugged-live","rallegrati-il-musical-sulla-sacra-famiglia-di-nazaret","m-shalem","criature","come-to-my-table","il-capolavoro","al-figlio-di-davide","al-hijo-de-david","dime-solo-una-palabra","i-stand-alone","eden-in-the-beginning","spero","n-appoco","god-is-at-work","give-a-voice")
 DEAN={'come-to-my-table','as-my-body-breaks','born-to-you','do-you-want-to-be-healed'}
 F=[]
 for k,v in G.items():
@@ -45,6 +45,7 @@ for k,v in G.items():
     if x['p'].startswith('Iossa · Unplugged'): title='Unplugged Live'
     if x['p'].startswith('Iossa · Life'): title='Life Will Always Shine'
     if x['p']=='Tiberio Gracco': title=x['t']
+    if x['p']=='The Klyma': title={'2019-11-01':'Raindrops','2021-06-11':'Bali Guide','2021-09-10':'Asia'}[x['d']]
     ln=lanes(x); s=slug(title)
     who=x['p'].split(' · ')[0]
     w=[n for y in v for n in y['w']]

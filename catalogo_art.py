@@ -74,6 +74,11 @@ for x in D:
     k=TRACCE.get(n(x['b'])) if x['p'].startswith('Cantàmmo') else None
     if k and k in ref: x['a'],x['u']=ref[k]
     elif extra(x): x['a']=extra(x)
+KLYMA={'2019-11-01':(DZ%'5efb5790ecdeb187d4c8194915e61add','https://www.deezer.com/album/114695802'),
+ '2021-06-11':(DZ%'8d5e392ab695313fae91e5541354d249','https://open.spotify.com/album/5484eC5u0fC5G7xJ7Jlmm3'),
+ '2021-09-10':(DZ%'cdb2026725111b00943321bf3fa85811','https://open.spotify.com/album/2b5HZkyGC02FATPGQsHCIt')}
+for x in D:
+    if x['p']=='The Klyma': x['a'],x['u']=KLYMA[x['d']]
 json.dump(D,open(ROOT+'/catalogo/data.json','w'),ensure_ascii=False,separators=(',',':'))
 w={(n(x['b']),x['p']) for x in D}; g={(n(x['b']),x['p']) for x in D if x.get('a')}
 print('crediti con copertina',sum(1 for x in D if x.get('a')),len(D),'| titoli',len(g),len(w))
