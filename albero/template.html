@@ -31,7 +31,12 @@ button,a.b{font:inherit;color:var(--ink);background:var(--panel);border:1px soli
 .fr{position:absolute;border:0;border-radius:50%;background:var(--k) center/cover;box-shadow:0 0 0 3px var(--k),0 0 0 6px var(--k2),0 8px 20px var(--shadow);cursor:pointer;transition:opacity .8s,transform .8s cubic-bezier(.3,1.5,.5,1)}
 .fr.off{opacity:0;transform:scale(.2);pointer-events:none}
 .fr.nc{background:radial-gradient(circle at 35% 30%,var(--card),var(--wood));color:var(--ink);border-radius:50%}
-.fr.on{box-shadow:0 0 0 5px var(--k),0 0 50px 8px var(--k)}
+.fr.on{box-shadow:0 0 0 5px var(--k),0 0 50px 8px var(--k);animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 5px var(--k),0 0 30px 6px var(--k)}50%{box-shadow:0 0 0 9px var(--k),0 0 100px 38px var(--k)}}
+.fr.dim.on{animation:none}
+@media (prefers-reduced-motion:reduce){.fr.on{animation:none}}
+#guide{position:fixed;left:50%;top:86px;transform:translateX(-50%);width:min(360px,calc(100vw - 24px));padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 30px #0006;font-size:18px;line-height:1.3;text-align:center;z-index:30;display:none;cursor:pointer}
+#guide.on{display:block}#guide p{margin:4px 0}
 .lab{position:absolute;width:220px;margin-left:-110px;text-align:center;font-size:21px;line-height:1.05;pointer-events:none;text-shadow:0 0 6px var(--bg),0 0 6px var(--bg),0 0 4px var(--bg);transition:opacity .8s}
 .tx{position:absolute;font-size:25px;line-height:1.3;transition:opacity 1s;pointer-events:none;text-shadow:0 0 10px var(--bg),0 0 6px var(--bg)}
 .tx{padding:8px 12px;margin:-8px -12px;box-sizing:content-box;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:18px;box-shadow:0 0 22px 8px color-mix(in srgb,var(--bg) 80%,transparent)}
@@ -78,15 +83,15 @@ body{user-select:none;-webkit-user-select:none}
 <div id="intro"><h1></h1><button id="go"></button><button id="all"></button></div>
 <div id="legend"></div>
 <div id="card"><img alt=""><div></div><button aria-label="Chiudi">×</button></div>
-<div id="hint" role="status"></div><div id="dock"><nav id="ctl"><button id="prev" aria-label="Indietro">‹</button><button id="pp" aria-label="Pausa">❚❚</button><button id="next" aria-label="Avanti">›</button><div id="years"></div><button id="zo" aria-label="Allontana">−</button><button id="zi" aria-label="Avvicina">+</button><button id="snd" class="on" aria-label="Audio">♪</button></nav></div>
+<div id="guide" role="status"></div><div id="hint" role="status"></div><div id="dock"><nav id="ctl"><button id="prev" aria-label="Indietro">‹</button><button id="pp" aria-label="Pausa">❚❚</button><button id="next" aria-label="Avanti">›</button><div id="years"></div><button id="zo" aria-label="Allontana">−</button><button id="zi" aria-label="Avvicina">+</button><button id="snd" class="on" aria-label="Audio">♪</button></nav></div>
 <script>
 const D=__DATA__, $=s=>document.querySelector(s), view=$('#view'), world=$('#world');
 const col=Object.fromEntries(D.cats.map(c=>[c[0],`var(--c-${c[0]})`]));
-const UI={it:{title:'La mia storia, ramo per ramo, con tutti i suoi frutti.',short:'La mia storia',help:['<b>‹ ›</b> tappa precedente e successiva','<b>▶ ❚❚</b> avvia o ferma il percorso','Trascina per muoverti · pizzica per ingrandire','Tocca una copertina per aprirla'],sang:'Ho cantato',wrote:'Ho scritto',made:'Ho prodotto',go:'Percorri l’albero',all:'Guardalo tutto',back:'Indietro',pause:'Pausa',resume:'Riprendi',fwd:'Avanti',out:'Allontana',in:'Avvicina',close:'Chiudi',open:'Apri il disco',audio:'Audio',playing:'Audio in riproduzione',whole:'Tutto',day:'Vista giorno',night:'Vista notte',
+const UI={it:{title:'La mia storia, ramo per ramo, con tutti i suoi frutti.',short:'La mia storia',help:['<b>‹ ›</b> tappa precedente e successiva','<b>▶ ❚❚</b> avvia o ferma il percorso','Trascina per muoverti · pizzica per ingrandire','Tocca una copertina per aprirla'],end:['Ecco l’albero intero.','Tocca <b>Ho cantato</b>, <b>Ho scritto</b> o <b>Ho prodotto</b> per illuminare solo quei brani.','Tocca di nuovo per togliere il filtro.','Tocca una copertina per aprirla.'],sang:'Ho cantato',wrote:'Ho scritto',made:'Ho prodotto',go:'Percorri l’albero',all:'Guardalo tutto',back:'Indietro',pause:'Pausa',resume:'Riprendi',fwd:'Avanti',out:'Allontana',in:'Avvicina',close:'Chiudi',open:'Apri il disco',audio:'Audio',playing:'Audio in riproduzione',whole:'Tutto',day:'Vista giorno',night:'Vista notte',
   cats:{}},
- en:{title:'My story, branch by branch, with all its fruits.',short:'My story',help:['<b>‹ ›</b> previous and next stop','<b>▶ ❚❚</b> play or pause the walk','Drag to move · pinch to zoom','Tap a cover to open it'],sang:'I sang',wrote:'I wrote',made:'I produced',go:'Walk the tree',all:'See it all',back:'Back',pause:'Pause',resume:'Resume',fwd:'Forward',out:'Zoom out',in:'Zoom in',close:'Close',open:'Open the record',audio:'Audio',playing:'Audio playing',whole:'All',day:'Day view',night:'Night view',
+ en:{title:'My story, branch by branch, with all its fruits.',short:'My story',help:['<b>‹ ›</b> previous and next stop','<b>▶ ❚❚</b> play or pause the walk','Drag to move · pinch to zoom','Tap a cover to open it'],end:['Here is the whole tree.','Tap <b>I sang</b>, <b>I wrote</b> or <b>I produced</b> to show only those songs.','Tap again to clear the filter.','Tap a cover to open it.'],sang:'I sang',wrote:'I wrote',made:'I produced',go:'Walk the tree',all:'See it all',back:'Back',pause:'Pause',resume:'Resume',fwd:'Forward',out:'Zoom out',in:'Zoom in',close:'Close',open:'Open the record',audio:'Audio',playing:'Audio playing',whole:'All',day:'Day view',night:'Night view',
   cats:{terzi:'For other singers',dance:'Dance / EDM',pop:'Pop in English',chr:'Christian music',cat:'Catholic music',nap:'Neapolitan song',mus:'Musical'}},
- es:{title:'Mi historia, rama por rama, con todos sus frutos.',short:'Mi historia',help:['<b>‹ ›</b> etapa anterior y siguiente','<b>▶ ❚❚</b> inicia o pausa el recorrido','Arrastra para moverte · pellizca para ampliar','Toca una portada para abrirla'],sang:'He cantado',wrote:'He escrito',made:'He producido',go:'Recorrer el árbol',all:'Verlo entero',back:'Atrás',pause:'Pausa',resume:'Continuar',fwd:'Adelante',out:'Alejar',in:'Acercar',close:'Cerrar',open:'Abrir el disco',audio:'Audio',playing:'Audio sonando',whole:'Todo',day:'Vista de día',night:'Vista de noche',
+ es:{title:'Mi historia, rama por rama, con todos sus frutos.',short:'Mi historia',help:['<b>‹ ›</b> etapa anterior y siguiente','<b>▶ ❚❚</b> inicia o pausa el recorrido','Arrastra para moverte · pellizca para ampliar','Toca una portada para abrirla'],end:['Este es el árbol entero.','Toca <b>He cantado</b>, <b>He escrito</b> o <b>He producido</b> para ver solo esas canciones.','Toca de nuevo para quitar el filtro.','Toca una portada para abrirla.'],sang:'He cantado',wrote:'He escrito',made:'He producido',go:'Recorrer el árbol',all:'Verlo entero',back:'Atrás',pause:'Pausa',resume:'Continuar',fwd:'Adelante',out:'Alejar',in:'Acercar',close:'Cerrar',open:'Abrir el disco',audio:'Audio',playing:'Audio sonando',whole:'Todo',day:'Vista de día',night:'Vista de noche',
   cats:{terzi:'Para otros cantantes',dance:'Dance / EDM',pop:'Pop en inglés',chr:'Música cristiana',cat:'Música católica',nap:'Canción napolitana',mus:'Musical'}}};
 let lang=UI[document.documentElement.lang]?document.documentElement.lang:'en',T_=UI[lang];
 const NS='http://www.w3.org/2000/svg';
@@ -169,7 +174,9 @@ let cam={x:M,y:D.H-500,k:.5},craf;
 let BD;
 function bounds(){if(!BD){const xs=D.f.flatMap(f=>[f.x-f.r,f.x+f.r]).concat(D.txt.flatMap(t=>[t.x,t.x+t.w]),D.br.map(b=>b.p[b.p.length-1][0]));
   BD={x0:Math.min(...xs)-150,x1:Math.max(...xs)+150,y0:Math.min(...D.br.map(b=>b.last))-260,y1:D.H+20}}return BD}
-function clamp(){const b=bounds(),top=innerWidth<700?116:86,bot=64;
+/* con le istruzioni aperte l'albero sta tutto sotto il riquadro */
+function topPad(){const g=document.querySelector('#guide');return g.classList.contains('on')?g.getBoundingClientRect().bottom+8:(innerWidth<700?116:86)}
+function clamp(){const b=bounds(),top=topPad(),bot=64;
   const kmin=Math.min((innerWidth-16)/(b.x1-b.x0),(innerHeight-top-bot)/(b.y1-b.y0));cam.k=Math.max(kmin,Math.min(2,cam.k));
   const lim=(v,lo,hi,a,z)=>{const min=lo+a/cam.k,max=hi-z/cam.k;return min>max?(min+max)/2:Math.max(min,Math.min(max,v))};
   cam.x=lim(cam.x,b.x0,b.x1,innerWidth/2,innerWidth/2);cam.y=lim(cam.y,b.y0,b.y1,innerHeight/2-top,innerHeight/2-bot)}
@@ -177,7 +184,7 @@ function apply(){clamp();world.style.transform=`translate(${innerWidth/2-cam.x*c
 function fly(to,ms=1800){cancelAnimationFrame(craf);const a={...cam},t0=performance.now();
   const step=t=>{const p=Math.min(1,(t-t0)/ms),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;cam={x:a.x+(to.x-a.x)*e,y:a.y+(to.y-a.y)*e,k:a.k*Math.pow(to.k/a.k,e)};apply();if(p<1)craf=requestAnimationFrame(step)};
   craf=requestAnimationFrame(step)}
-function fit(x0,y0,x1,y1,max=1.1){const top=innerWidth<700?116:86,bot=64,h=innerHeight-top-bot,k=Math.min(max,(innerWidth-24)/(x1-x0),h/(y1-y0));
+function fit(x0,y0,x1,y1,max=1.1){const top=topPad(),bot=64,h=innerHeight-top-bot,k=Math.min(max,(innerWidth-24)/(x1-x0),h/(y1-y0));
   return{x:(x0+x1)/2,y:(y0+y1)/2+(bot-top)/2/k,k}}
 function overview(){const b=bounds();return fit(b.x0,b.y0,b.x1,b.y1,1)}
 /* suono: solo gli mp3 disponibili, senza player in vista */
@@ -217,8 +224,13 @@ function chapterRect(c){
   const cap=phone?.5:.72,r=fit(x0-120,y0-120,x1+120,y1+120,cap);
   if(phone&&r.k<.42){ /* telefono: prima il testo, poi le copertine */ const q=fit(t.x-20,t.y-20,t.x+t.w+20,t.y+t.h+20,cap);return[q,main.length?fit(x0-80,y0-80,x1+80,y1+80,cap):null]}
   return[r,null]}
+function guide(){const g=$('#guide');g.innerHTML=T_.end.map(t=>`<p>${t}</p>`).join('');g.classList.add('on')}
+function unguide(){$('#guide').classList.remove('on')}
+$('#guide').onclick=unguide;
+/* fine del percorso: albero intero e istruzioni per i filtri */
+function finale(){setAuto(false);quiet();closeCard();unhint();grow(0);light([]);guide();fly(overview(),2600)}
 function walk(i){
-  open();idx=Math.max(0,Math.min(D.ch.length-1,i));const c=D.ch[idx];clearTimeout(tmr);closeCard();
+  unguide();open();idx=Math.max(0,Math.min(D.ch.length-1,i));const c=D.ch[idx];clearTimeout(tmr);closeCard();
   const all=[...$('#years').children],name=all[idx].textContent,b=all.find(q=>q.textContent===name);
   all.forEach(q=>q.classList.toggle('on',q===b));
   $('#years').scrollTo({left:b.offsetLeft-$('#years').offsetLeft-50,behavior:'smooth'});
@@ -226,8 +238,9 @@ function walk(i){
   const played=c.f.length?hear(D.f[c.f[0]]):(quiet(),false);
   if(!auto)return;
   const ms=1000*Math.max(4+D.txt[c.t].p[lang].split(' ').length/3.8,played?14:0);
-  tmr=setTimeout(()=>{if(z)fly(z);tmr=setTimeout(()=>{if(idx<D.ch.length-1)walk(idx+1);else{setAuto(false);grow(0);light([]);fly(overview(),2600)}},z?ms*.35:ms*.0)},z?ms*.65:ms);
+  tmr=setTimeout(()=>{if(z)fly(z);tmr=setTimeout(()=>{if(idx<D.ch.length-1)walk(idx+1);else finale()},z?ms*.35:ms*.0)},z?ms*.65:ms);
 }
+function step(){if(idx<D.ch.length-1)walk(idx+1);else finale()}
 function explore(){if(auto)setAuto(false);cancelAnimationFrame(craf)}
 let hintT;
 function hint(){const h=$('#hint');h.innerHTML=T_.help.map(t=>`<p>${t}</p>`).join('');h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(unhint,11000)}
@@ -235,7 +248,7 @@ function unhint(){$('#hint').classList.remove('on')}
 $('#hint').onclick=unhint;
 $('#go').onclick=()=>{hint();setAuto(true);cam=fit(M-600,D.H-900,M+600,D.H);apply();walk(0)};
 $('#all').onclick=()=>{hint();open();setAuto(false);grow(0);fly(overview())};
-$('#prev').onclick=()=>walk(idx-1);$('#next').onclick=()=>walk(idx+1);
+$('#prev').onclick=()=>walk(idx-1);$('#next').onclick=()=>step();
 $('#pp').onclick=()=>{if(auto){setAuto(false);quiet()}else{setAuto(true);walk(idx)}};
 $('#years').onclick=e=>{const b=e.target.closest('button');if(b)walk(+b.dataset.i)};
 $('#snd').onclick=()=>{sound=!sound;$('#snd').classList.toggle('on',sound);if(!sound)quiet()};
@@ -256,15 +269,15 @@ function theme(v){document.documentElement.dataset.theme=v;const b=$('#theme');b
 const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 $('#prefs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='theme'){const v=document.documentElement.dataset.theme==='day'?'night':'day';theme(v);keep('albero-theme',v)}
-  else{lang=b.dataset.l;keep('lang',lang);closeCard();words()}};
+  else{lang=b.dataset.l;keep('lang',lang);closeCard();words();if($('#guide').classList.contains('on'))guide()}};
 words();
-$('#legend').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.f;flt.has(k)?flt.delete(k):flt.add(k);
+$('#legend').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.f;unguide();flt.has(k)?flt.delete(k):flt.add(k);
   b.setAttribute('aria-pressed',flt.has(k));filter();if(auto)setAuto(false);if(level){grow(0)}};
 function filter(){world.classList.toggle('flt',flt.size>0);D.f.forEach((f,i)=>{const no=[...flt].some(k=>!f.k.includes(k));fr[i].classList.toggle('dim',no);if(labs[i])labs[i].classList.toggle('dim',no)})}
 /* scheda */
 function closeCard(){$('#card').style.display='none'}
 $('#card button').onclick=()=>{closeCard();quiet();light([])};
-function card(i){const f=D.f[i];explore();light([i]);
+function card(i){const f=D.f[i];unguide();explore();light([i]);
   $('#card').style.display='flex';$('#card img').src=f.img||'/images/favicon.png';
   $('#card div').innerHTML=`<b></b><span></span><br>${f.u?`<a class="b" target="_blank" rel="noopener" href="${f.u}">${T_.open}</a>`:''}`;
   $('#card b').textContent=f.t;$('#card span').textContent=f.s+' · '+f.d.slice(0,4);hear(f)}
@@ -279,7 +292,7 @@ const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);view.classList.
 view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
 view.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=e.target.closest('.fr');if(b){open();card(+b.dataset.i)}}});
 view.addEventListener('wheel',e=>{e.preventDefault();open();free();zoom(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')walk(idx+1);if(e.key==='ArrowLeft')walk(idx-1)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')step();if(e.key==='ArrowLeft')walk(idx-1)});
 addEventListener('resize',apply);
 cam=overview();apply();
 </script>
