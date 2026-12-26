@@ -511,3 +511,10 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
   #christian-content .bl-img,#live-band .bl-img{height:620px}
 }
 @media (max-width:859px){#christian-content .bl-img img{-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 45%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 45%,transparent)}}
+
+/* contenuti cristiani: chiusi, si aprono a tendina */
+#christian-content .chaps{margin:0 0 22px}
+#christian-content .chap>div{padding:4px 0 22px}
+#christian-content .chap .offers{margin:0}
+#christian-content .chap .imp{padding:4px 0 22px;border:0;background:none;margin:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#christian-content .chap .offers li:last-child{border-bottom:0}

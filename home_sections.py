@@ -28,7 +28,7 @@ def pp(d):
     return tr(d, "div", lambda s: "".join(f"<p>{link(x)}</p>" for x in s.split("\n\n")))
 
 
-TREE_LINK = P("My story, branch by branch", "La mia storia, ramo per ramo", "Mi historia, rama por rama")
+TREE_LINK = P("Discover the discography tree", "Scopri l'albero discografico", "Descubrí el árbol discográfico")
 
 S = dict(
     nav_services=P("Services", "Servizi", "Servicios"),
@@ -262,14 +262,14 @@ def christian(L, simg, V):
         '<section id="christian-content" class="sec bl ch">'
         + blend(simg("musicals-d.webp", 1800, 1012, "", ""), "bl-r")
         + f'<div class="wrap"><h2>{tr(S["ch_t"])}</h2><p class="lead2">{tr(S["ch_x"])}</p>'
-        f'<div class="imp"><h3>{tr(S["imp_t"])}</h3>'
+        f'<div class="chaps"><details class="chap"><summary>{tr(S["imp_t"])}</summary><div class="imp">'
         f'<div class="imp-grid"><div class="imp-l"><p class="big">{tr(S["imp_big"])}</p>'
         f'<p class="cap">{tr(S["imp_cap"])}</p><p class="note">{tr(S["imp_note"])}</p></div>'
         f'<div class="imp-r"><h4>{tr(S["imp_top"])}</h4><ol class="rank">{rows}</ol></div></div>'
         f'<ul class="facts">{facts}{f4}</ul>'
-        f'<div class="btns"><a class="btn ghost" href="{L["cantammo_site"]}" target="_blank" rel="noopener">{tr(S["ch_site"])} ↗</a></div></div>'
-        f'<div class="offer"><h3>{tr(S["of_t"])}</h3><ul class="offers">{offers}</ul>'
-        f'<div class="btns">{ask("christian", "ch_cta")}</div></div></div></section>'
+        f'<div class="btns"><a class="btn ghost" href="{L["cantammo_site"]}" target="_blank" rel="noopener">{tr(S["ch_site"])} ↗</a></div></div></details>'
+        f'<details class="chap"><summary>{tr(S["of_t"])}</summary><div class="offer"><ul class="offers">{offers}</ul></div></details></div>'
+        f'<div class="btns">{ask("christian", "ch_cta")}</div></div></section>'
     )
 
 
