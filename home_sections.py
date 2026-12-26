@@ -287,12 +287,12 @@ REEL = ['v1', 'h1', 'v2', 'h2', 'v3', 'v4', 'h3', 'v5', 'v6', 'v7', 'h4', 'v8']
 
 
 REELS_T = P("Watch the reels", "Guarda i reel", "Mirá los reels")
-YT_REELS = ["_LRENsk8ao4"]
+YT_REELS = ["_LRENsk8ao4", "R7Bc9bCeo3k", "JnYSHFtVa0c", "p1fveyeO9qA", "C34yUi5hyhA", "Myis5d48uOA", "h:5W5MUZypZWQ"]  # prefisso h: = orizzontale 16:9
 
 
 def yt_reels():
     fr = "".join(
-        f'<div class="yt"><iframe data-src="https://www.youtube-nocookie.com/embed/{v}?rel=0&playsinline=1" '
+        f'<div class="yt{" yh" if v.startswith("h:") else ""}"><iframe data-src="https://www.youtube-nocookie.com/embed/{v[2:] if v.startswith("h:") else v}?rel=0&playsinline=1" '
         'title="Iossa live band" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
         'referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' for v in YT_REELS
     )
