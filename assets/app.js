@@ -122,13 +122,40 @@
     [].forEach.call(vs, function (v) { io.observe(v); });
   })();
 
-  /* reel YouTube: l'iframe si carica solo all'apertura */
-  [].forEach.call(d.querySelectorAll('.ytreels details'), function (dt) {
-    dt.addEventListener('toggle', function () {
-      if (!dt.open) return;
-      [].forEach.call(dt.querySelectorAll('iframe[data-src]'), function (f) { f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); });
+  /* reel YouTube: miniature, anteprima al passaggio del mouse, player al clic */
+  (function () {
+    var hv = window.matchMedia && matchMedia('(hover:hover)').matches;
+    [].forEach.call(d.querySelectorAll('.yv'), function (b) {
+      var pv = null, tm = null;
+      function stop() { clearTimeout(tm); if (pv) { pv.remove(); pv = null; b.classList.remove('pv'); } }
+      if (hv) {
+        b.addEventListener('mouseenter', function () {
+          tm = setTimeout(function () {
+            var id = b.dataset.id;
+            pv = d.createElement('iframe');
+            pv.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1' + (b.dataset.short ? '' : '&start=40&end=52') + '&loop=1&playlist=' + id;
+            pv.setAttribute('tabindex', '-1'); pv.setAttribute('aria-hidden', 'true'); pv.allow = 'autoplay';
+            b.appendChild(pv); b.classList.add('pv');
+          }, 350);
+        });
+        b.addEventListener('mouseleave', stop);
+      }
+      b.addEventListener('click', function () {
+        stop();
+        var f = d.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'YouTube';
+        f.className = 'ar-yt ar-if' + (b.dataset.short ? ' ar-sh' : '');
+        b.replaceWith(f);
+      });
     });
-  });
+    [].forEach.call(d.querySelectorAll('.bcarw'), function (w) {
+      var t = w.querySelector('.bcar');
+      [].forEach.call(w.querySelectorAll('.bar'), function (b) {
+        b.addEventListener('click', function () { t.scrollBy({ left: (+b.dataset.d) * Math.max(240, t.clientWidth * 0.7), behavior: 'smooth' }); });
+      });
+    });
+  })();
 
   /* barra in alto: trasparente in cima, sfumata dopo lo scroll */
   (function () {

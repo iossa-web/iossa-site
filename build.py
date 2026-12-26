@@ -540,6 +540,69 @@ d.lang=l;d.className='js';}})();
     body = header + "<main>" + hero + "".join(secs) + contact + "</main>" + footer + stream + ui_json
     (ROOT / "index.html").write_text(head + body + tail, encoding="utf-8")
 
+def build_band_page():
+    import home_sections as HS
+    lang_btns = "".join(f'<button type="button" data-lang="{l}" aria-pressed="false">{l.upper()}</button>' for l in LANGS)
+    header = (
+        '<header class="top sc"><a class="brand" href="/" aria-label="IOSSA"><img src="/assets/iossa-wordmark.svg" alt="IOSSA" width="2082" height="1896"></a>'
+        f'<div class="tools"><div class="langs" role="group" aria-label="Language">{lang_btns}</div></div></header>'
+    )
+    band = HS.band(L, pic, simg)
+    band = re.sub(r"<h2>.*?</h2>", '<h1 class="bandh"><img src="/assets/iossa-wordmark.svg" alt="IOSSA" width="2082" height="1896"><span>LIVE BAND</span></h1>', band, count=1, flags=re.S)
+    contact = HS.contact("", L["mail"].replace("mailto:", ""), pic)
+    footer = (
+        '<footer class="foot">Angelo Iossa © 2026 · <a href="/">iossa.me</a> · <a href="/privacy/">'
+        + tr({"en": "Privacy and cookies", "it": "Privacy e cookie", "es": "Privacidad y cookies"}, "span", lambda s: s)
+        + "</a></footer>"
+    )
+    desc = "Iossa Live Band: live music for weddings and events. Book the band."
+    head = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iossa Live Band</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:title" content="Iossa Live Band">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{L['site']}/band/">
+<meta property="og:image" content="{L['site']}/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{L['site']}/band/">
+<link rel="icon" href="/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;600&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<script>
+(function(){{var d=document.documentElement,ok={{en:1,it:1,es:1}},l='en';
+try{{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('lang'),
+n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').slice(0,2).toLowerCase();
+l=ok[q]?q:ok[s]?s:ok[n]?n:'en';}}catch(e){{}}
+d.lang=l;d.className='js';}})();
+</script>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="solo">
+"""
+    ui_json = (
+        '<script type="application/json" id="ui">'
+        '{"more":{"en":"%s","it":"%s","es":"%s"},"less":{"en":"%s","it":"%s","es":"%s"},'
+        '"desc":{"en":"%s","it":"%s","es":"%s"},"fm":%s}</script>'
+        % (
+            UI["more"]["en"], UI["more"]["it"], UI["more"]["es"],
+            UI["less"]["en"], UI["less"]["it"], UI["less"]["es"],
+            desc, desc, desc,
+            json.dumps({k: HS.S[k] for k in ("f_done", "f_err")}, ensure_ascii=False),
+        )
+    )
+    preset = "<script>(function(){var f=document.getElementById('lead');if(f&&f.svc)f.svc.value='band';})();</script>"
+    tail = '\n<script src="/assets/app.js" defer></script>\n</body>\n</html>\n'
+    d = ROOT / "band"
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(head + header + "<main>" + band + contact + "</main>" + footer + ui_json + preset + tail, encoding="utf-8")
+
+
 PRIV_UPDATED = {"en": "Last updated: 21 December 2026", "it": "Ultimo aggiornamento: 21 dicembre 2026", "es": "Última actualización: 21 de diciembre de 2026"}
 PRIV_TITLE = {"en": "Privacy and cookies", "it": "Privacy e cookie", "es": "Privacidad y cookies"}
 PRIV_BACK = {"en": "Back to the site", "it": "Torna al sito", "es": "Volver al sitio"}
@@ -661,6 +724,7 @@ def build_redirects():
 
 if __name__ == "__main__":
     build_index()
+    build_band_page()
     build_privacy()
     build_redirects()
     print("ok")

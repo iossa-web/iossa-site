@@ -291,12 +291,16 @@ YT_REELS = ["_LRENsk8ao4", "R7Bc9bCeo3k", "JnYSHFtVa0c", "p1fveyeO9qA", "C34yUi5
 
 
 def yt_reels():
-    fr = "".join(
-        f'<div class="yt{" yh" if v.startswith("h:") else ""}"><iframe data-src="https://www.youtube-nocookie.com/embed/{v[2:] if v.startswith("h:") else v}?rel=0&playsinline=1" '
-        'title="Iossa live band" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
-        'referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' for v in YT_REELS
-    )
-    return f'<div class="chaps ytreels"><details class="chap"><summary>{tr(REELS_T)}</summary><div class="ytrow">{fr}</div></details></div>'
+    from build_argentina import tile
+    def one(v):
+        if v.startswith("h:"):
+            return tile(v[2:], "Iossa live band")
+        return tile(v, "Iossa live band", None, True)
+    tiles = "".join(one(v) for v in YT_REELS)
+    car = (f'<div class="bcarw"><button class="bar bl2" type="button" aria-label="Previous" data-d="-1">\u2039</button>'
+           f'<div class="bcar">{tiles}</div>'
+           f'<button class="bar br2" type="button" aria-label="Next" data-d="1">\u203a</button></div>')
+    return f'<div class="chaps ytreels"><details class="chap"><summary>{tr(REELS_T)}</summary>{car}</details></div>'
 
 
 def reel():
