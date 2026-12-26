@@ -376,6 +376,8 @@ DSLIDES = [
     dict(k="tib", lab=dict(en="Cinematic pop", it="Pop cinematico", es="Pop cinematográfico"), title="Tiberio Gracco",
          txt=dict(en="Cinematic indie pop in English.", it="Pop cinematico e indie in inglese.", es="Pop indie cinematográfico en inglés.")),
 ]
+# nascoste per ora: le tre schede senza immagine e quella di Oltre lo Schermo (avrà una sezione sua quando esce)
+HIDDEN = {"film", "dance", "lwas", "tib"}
 DISCOVER = dict(en="Discover", it="Scopri", es="Descubrir")
 
 
@@ -405,8 +407,9 @@ def disc_slide(s):
 
 
 def disc_section():
-    slides = "".join(disc_slide(s) for s in DSLIDES)
-    dots = "".join('<i></i>' for _ in DSLIDES)
+    shown = [s for s in DSLIDES if s["k"] not in HIDDEN]
+    slides = "".join(disc_slide(s) for s in shown)
+    dots = "".join('<i></i>' for _ in shown)
     return (
         '<section id="discography" class="sec disc"><div class="wrap">' + h2(NAV[0][1])
         + f'<div class="lead">{tr(T["disc_intro"], "div", lambda s: "<p>" + md(s) + "</p>")}</div></div>'
