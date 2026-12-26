@@ -8,8 +8,8 @@ random.seed(7)
 W=4000; MID=W/2; HALF=1750
 # rami da sinistra a destra: chiave, nome, colore, ascissa
 # chiave, nome, colore, posizione nella chioma (-1 sinistra, 1 destra)
-CATS=[('terzi','Per altri cantanti','#6fbf73',-.84),('dance','Dance / EDM','#35c4d7',-.53),('pop','Pop in inglese','#e9b44c',-.23),
-      ('chr','Christian music','#9a90f5',.07),('cat','Musica cattolica','#f3efe4',.40),('nap','Canzone napoletana','#e4572e',.66),('mus','Musical','#c45ab3',.86)]
+CATS=[('terzi','Per altri cantanti','#6fbf73',-.68),('dance','Dance / EDM','#35c4d7',-.43),('pop','Pop in inglese','#e9b44c',-.17),
+      ('chr','Christian music','#9a90f5',.09),('cat','Musica cattolica','#f3efe4',.36),('nap','Canzone napoletana','#e4572e',.55),('mus','Musical','#c45ab3',.62)]
 CX={c[0]:c[3] for c in CATS}
 def slug(s):
     s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
@@ -85,7 +85,13 @@ def env(y):
 def bx(c,y):
     a=max(0,min(1,(FORK[c]-y)/1500))
     e=math.sin(a*math.pi/2)**1.2
-    return MID+OFF[c]*(1-e)+(LANE[c]*env(y)+math.sin(y/390+PH[c])*270+math.sin(y/170+PH[c]*2)*45)*e
+    def lane(k): return LANE[k]*env(y)+math.sin(y/390+PH[k])*330+math.sin(y/170+PH[k]*2)*50
+    # napoletana e musical si attorcigliano attorno al ramo cattolico, da cui nascono
+    if c in('nap','mus'): d=lane('cat')+math.sin(y/230+(0 if c=='nap' else math.pi))*(250 if c=='nap' else 340)*min(1,env(y)/900)
+    else: d=lane(c)
+    if c in('nap','mus'):   # prima del 2018 restano stretti al tronco, senza anse vuote
+        w=max(0,min(1,(yy(2017.6)-y)/800)); d=math.sin(y/210+PH[c])*190*(1-w)+d*w
+    return MID+OFF[c]*(1-e)+d*e
 # testi (foglie) da albero/testi.py
 exec(open(ROOT+'/albero/testi.py').read())
 boxes=[];T=[]
@@ -100,7 +106,7 @@ def free(x,y,r,placed):
     if not (r+10<x<W-r-10 and r+10<y<HW-200): return False
     if abs(x-MID)>env(y)+260: return False
     for bx0,by0,bx1,by1 in boxes:
-        if bx0-r-8<x<bx1+r+8 and by0-r-8<y<by1+r+8: return False
+        if bx0-r-8<x<bx1+r+8 and by0-r-(36 if r>40 else 8)<y<by1+r+8: return False
     return all((x-a)**2+(y-b)**2>(r+s+12)**2 and not (r>40 and s>40 and abs((y+r)-(b+s))<50 and abs(x-a)<215) for a,b,s in placed)
 placed=[]
 cand=sorted(((dx,dy) for dx in range(-800,801,16) for dy in range(-640,641,16)),key=lambda p:(abs(p[0])+1.7*abs(p[1])))
@@ -138,9 +144,35 @@ vine=[]
 for a,b,t in INTRECCI:
     y0=min(yy(t)+260,FORK[a]-200,FORK[b]-200); y1=yy(t)-240
     vine.append(dict(a=a,b=b,x0=round(bx(a,y0)),y0=round(y0),x1=round(bx(b,y1)),y1=round(y1)))
+# legami veri tra le uscite: stesso brano (anche in altra lingua) o stesso progetto/artista
+def base(t): return re.sub(r'\s*(\(.*?\)|\[.*?\]| - .*)','',t).strip().lower()
+SAME=[('il-capolavoro','the-masterpiece','la-obra-maestra'),('gia-amato','already-loved','ya-amado'),('al-figlio-di-davide','al-hijo-de-david'),('soffia-forte','sopla-fuerte'),('toccami','tocame-senor'),('il-tuo-amor','tu-amor','outpour')]
+fam=collections.defaultdict(set); art=collections.defaultdict(set)
+for i,(k,v) in enumerate(G.items()):
+    for y in v:
+        if base(y['b'])!='eden': fam[base(y['b'])].add(i)
+for n,g in enumerate(SAME): fam['=%d'%n]|={i for i,f in enumerate(F) if f['id'] in g}
+for i,f in enumerate(F):
+    if not f['s'].startswith('Amici'): art[f['s'].split(' · ')[0]].add(i)
+links={}
+for kind,groups,maxd in(('song',fam,2200),('art',art,900)):
+    for g in groups.values():
+        o=sorted(g,key=lambda i:(F[i]['y'],i))
+        for a,b in zip(o,o[1:]):
+            A,B=F[a],F[b]; d=math.hypot(A['x']-B['x'],A['yw']-B['yw'])
+            if d<maxd and d>A['r']+B['r']+30 and (A['c']!=B['c'] or kind=='song'): links.setdefault((a,b),kind)
+links=[[a,b,k] for (a,b),k in links.items()]
+# chi sta su due categorie riceve un tralcio anche dal secondo ramo
+dbl=[]
+for i,f in enumerate(F):
+    c=f['c2']
+    if not c: continue
+    y=min(f['yw']+330,FORK[c]-60); x=bx(c,y)
+    if abs(x-f['x'])<1300: dbl.append([i,c,round(x),round(y)])
+print('legami',len(links),'tralci doppi',len(dbl))
 assert sum(len(v) for v in G.values())==len(L)
 print('catalogo',len(L),'voci, tutte nell’albero in',len(F),'frutti')
-data=dict(vine=vine,W=W,H=round(HW),cats=CATS,br=br,f=F,txt=T,ch=CH,years=[[y,round(yy(y))] for y in range(Y0,Y1)])
+data=dict(links=links,dbl=dbl,vine=vine,W=W,H=round(HW),cats=CATS,br=br,f=F,txt=T,ch=CH,years=[[y,round(yy(y))] for y in range(Y0,Y1)])
 html=open(ROOT+'/albero/template.html').read().replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('</','<\\/'))
 open(ROOT+'/albero/index.html','w').write(html)
 print(len(F),'frutti',collections.Counter(f['c'] for f in F),'mondo',W,round(HW),'audio',sum(1 for f in F if f['au']))
