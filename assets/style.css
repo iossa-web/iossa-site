@@ -518,3 +518,8 @@ iframe.ar-if.ar-sh{aspect-ratio:9/16;width:100%}
 #christian-content .chap .offers{margin:0}
 #christian-content .chap .imp{padding:4px 0 22px;border:0;background:none;margin:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 #christian-content .chap .offers li:last-child{border-bottom:0}
+
+/* servizi: "cosa puoi chiedere" a tendina */
+#services .svl.chaps .chap{border-color:#b0702e59}
+#services .svl .chap summary{color:var(--sv-wood)}
+#services .svl .chap .btns{padding:0 0 22px}

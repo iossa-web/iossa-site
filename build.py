@@ -77,8 +77,8 @@ UI = dict(
 NAV = [
     ("discography", dict(en="Discography", it="Discografia", es="Discografía")),
     ("services", dict(en="Services", it="Servizi", es="Servicios")),
+    ("christian-content", dict(en="Christian media", it="Media cristiani", es="Medios cristianos")),
     ("live-band", dict(en="Iossa Live Band", it="Iossa Live Band", es="Iossa Live Band")),
-    ("christian-content", dict(en="Christian content", it="Contenuti cristiani", es="Contenidos cristianos")),
     ("biography", dict(en="Biography", it="Biografia", es="Biografía")),
     ("contact", dict(en="Contact", it="Contatti", es="Contacto")),
 ]
@@ -467,8 +467,8 @@ def build_index():
 
     import home_sections as HS
     secs.append(HS.services(L, pic, simg, V))
-    secs.append(HS.band(L, pic, simg))
     secs.append(HS.christian(L, simg, V))
+    secs.append(HS.band(L, pic, simg))
     secs.append(HS.bio(T["bio_text"], pic))
 
     cbtns = (contact_btn("youtube", "YouTube", L["yt_channel"]) + contact_btn("spotify", "Spotify", L["spotify_artist"])

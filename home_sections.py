@@ -1,4 +1,4 @@
-# Sezioni della home riorganizzate: Servizi, Contenuti cristiani, Band, Biografia, Contatti
+# Sezioni della home riorganizzate: Servizi, Media cristiani, Band, Biografia, Contatti
 import html, re
 
 LG = ("en", "it", "es")
@@ -32,7 +32,7 @@ TREE_LINK = P("Discover the discography tree", "Scopri l'albero discografico", "
 
 S = dict(
     nav_services=P("Services", "Servizi", "Servicios"),
-    nav_christian=P("Christian content", "Contenuti cristiani", "Contenidos cristianos"),
+    nav_christian=P("Christian media", "Media cristiani", "Medios cristianos"),
     nav_band=P("Iossa Live Band", "Iossa Live Band", "Iossa Live Band"),
     nav_bio=P("Biography", "Biografia", "Biografía"),
     nav_contact=P("Contact", "Contatti", "Contacto"),
@@ -71,7 +71,7 @@ S = dict(
     rv_all=P("SoundBetter profile", "Profilo su SoundBetter", "Perfil en SoundBetter"),
     songs=P("Songs I wrote for myself and for other artists", "Canzoni scritte per me e per altri artisti", "Canciones que escribí para mí y para otros artistas"),
 
-    ch_t=P("Christian content", "Contenuti cristiani", "Contenidos cristianos"),
+    ch_t=P("Christian media", "Media cristiani", "Medios cristianos"),
     imp_big=P("4.2 million", "4,2 milioni", "4,2 millones"),
     imp_top=P("Most watched", "I più visti", "Los más vistos"),
     ch_site=P("Cantàmmo a Gesù! website", "Sito di Cantàmmo a Gesù!", "Sitio de Cantàmmo a Gesù!"),
@@ -105,9 +105,9 @@ S = dict(
     of2_t=P("Music for your videos",
          "Musica per i tuoi video",
          "Música para tus videos"),
-    of2_x=P("Soundtracks and themes for videos, films, events and evangelization initiatives, tailored to the chosen theme.",
-         "Colonne sonore e sigle per video, film, eventi e iniziative di evangelizzazione, personalizzate sulla tematica scelta.",
-         "Bandas sonoras y temas para videos, películas, eventos e iniciativas de evangelización, personalizados según la temática elegida."),
+    of2_x=P("Soundtracks and themes for videos, films, events and evangelization initiatives.",
+         "Colonne sonore e sigle per video, film, eventi e iniziative di evangelizzazione.",
+         "Bandas sonoras y temas para videos, películas, eventos e iniciativas de evangelización."),
     of3_t=P("From script to video",
          "Dal copione al video",
          "Del guion al video"),
@@ -172,7 +172,7 @@ SVC = [
     ("online", P("Online lessons or consulting", "Lezioni o consulenza online", "Clases o consultoría en línea")),
     ("hybrid", P("Hybrid recording (STEMS Recording Studio, Naples)", "Registrazione ibrida (STEMS Recording Studio, Napoli)", "Grabación híbrida (STEMS Recording Studio, Nápoles)")),
     ("songwriting", P("Songwriting", "Composizione di canzoni", "Composición de canciones")),
-    ("christian", P("Christian content (music, soundtrack, voice)", "Contenuti cristiani (musica, colonna sonora, voce)", "Contenidos cristianos (música, banda sonora, voz)")),
+    ("christian", P("Christian media (music, soundtrack, voice)", "Media cristiani (musica, colonna sonora, voce)", "Medios cristianos (música, banda sonora, voz)")),
     ("band", P("Iossa Live Band (wedding, concert)", "Iossa Live Band (matrimonio, concerto)", "Iossa Live Band (boda, concierto)")),
     ("other", P("Something else", "Altro", "Otra cosa")),
 ]
@@ -237,8 +237,8 @@ def services(L, pic, simg, V):
         + blend(simg("mcn-studio.webp", 1600, 900, "", ""))
         + f'<div class="wrap"><div class="sv-head"><h2>{tr(S["sv_t"])}</h2><p class="lead2">{tr(S["sv_x"])}</p></div>'
         f'<div class="modes">{modes}</div>'
-        f'<div class="svl"><h3>{tr(S["list_t"])}</h3><ul class="chips">{items}</ul>'
-        f'<div class="btns">{ask("songwriting")}</div></div>'
+        f'<div class="svl chaps"><details class="chap"><summary>{tr(S["list_t"])}</summary><ul class="chips">{items}</ul>'
+        f'<div class="btns">{ask("songwriting")}</div></details></div>'
         + reviews(L) +
         '</div></section>'
     )
