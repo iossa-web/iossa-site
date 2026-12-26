@@ -31,10 +31,12 @@ button,a.b{font:inherit;color:var(--ink);background:var(--panel);border:1px soli
 .fr{position:absolute;border:0;border-radius:50%;background:var(--k) center/cover;box-shadow:0 0 0 3px var(--k),0 0 0 6px var(--k2),0 8px 20px var(--shadow);cursor:pointer;transition:opacity .8s,transform .8s cubic-bezier(.3,1.5,.5,1)}
 .fr.off{opacity:0;transform:scale(.2);pointer-events:none}
 .fr.nc{background:radial-gradient(circle at 35% 30%,var(--card),var(--wood));color:var(--ink);border-radius:50%}
-.fr.on{box-shadow:0 0 0 5px var(--k),0 0 50px 8px var(--k);animation:glow 2.2s ease-in-out infinite}
-@keyframes glow{0%,100%{box-shadow:0 0 0 5px var(--k),0 0 30px 6px var(--k)}50%{box-shadow:0 0 0 9px var(--k),0 0 100px 38px var(--k)}}
-.fr.dim.on{animation:none}
-@media (prefers-reduced-motion:reduce){.fr.on{animation:none}}
+.fr.on{z-index:2}
+.fr.on::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:0 0 0 6px var(--k),0 0 55px 20px var(--k);opacity:.15;animation:glow var(--dur,2.4s) ease-in-out var(--del,0s) infinite}
+@keyframes glow{0%,100%{opacity:.08}50%{opacity:1}}
+.fr.dim.on::after{display:none}
+@media (prefers-reduced-motion:reduce){.fr.on::after{animation:none;opacity:.7}}
+.tx.rd{box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 60%,transparent),0 0 34px 8px color-mix(in srgb,var(--k) 35%,transparent);background:var(--card)}
 #guide{position:fixed;left:50%;top:86px;transform:translateX(-50%);width:min(360px,calc(100vw - 24px));padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 30px #0006;font-size:18px;line-height:1.3;text-align:center;z-index:30;display:none;cursor:pointer}
 #guide.on{display:block}#guide p{margin:4px 0}
 .lab{position:absolute;width:220px;margin-left:-110px;text-align:center;font-size:21px;line-height:1.05;pointer-events:none;text-shadow:0 0 6px var(--bg),0 0 6px var(--bg),0 0 4px var(--bg);transition:opacity .8s}
@@ -211,14 +213,17 @@ function quiet(){audio.pause();scWant=false;if(scReady)sc.pause();mark(false);cl
 function hear(f){quiet();if(!sound||!f.au)return false;
   if(f.au.startsWith('sc:')){scWant=true;if(scReady){sc.seekTo(0);sc.play()}}else{audio.src=f.au;audio.volume=1;audio.play().then(()=>mark(true)).catch(()=>{})}
   stopT=setTimeout(quiet,28000);return true}
-function light(i){world.querySelectorAll('.ln').forEach(p=>p.classList.toggle('hi',i.includes(+p.dataset.a)||i.includes(+p.dataset.b)));fr.forEach((b,j)=>b.classList.toggle('on',i.includes(j)))}
+function light(i,extra=[]){const on=new Set([...i,...extra]);txt.forEach(d=>d.classList.remove('rd'));world.querySelectorAll('.ln').forEach(p=>p.classList.toggle('hi',i.includes(+p.dataset.a)||i.includes(+p.dataset.b)));fr.forEach((b,j)=>{const v=on.has(j);if(v&&!b.classList.contains('on')){const d=1.4+Math.random()*2.2;b.style.setProperty('--dur',d.toFixed(2)+'s');b.style.setProperty('--del',(-Math.random()*d).toFixed(2)+'s')}b.classList.toggle('on',v)})}
 /* percorso */
 let idx=0,auto=false,tmr;
 $('#years').innerHTML=D.ch.map((c,i)=>`<button data-i="${i}"></button>`).join('');
 function setAuto(v){auto=v;$('#pp').textContent=v?'❚❚':'▶\uFE0E';$('#pp').ariaLabel=v?T_.pause:T_.resume;clearTimeout(tmr)}
 function open(){$('#intro').style.display='none';$('#dock').style.display='block';$('#legend').style.display='flex'}
 function chapterRect(c){
-  const t=D.txt[c.t],main=c.f.map(i=>D.f[i]),phone=innerWidth<700;
+  const t=D.txt[c.t],phone=innerWidth<700,dist=f=>Math.hypot(f.x-t.x-t.w/2,f.yw-t.y-t.h/2);
+  let main=c.f.map(i=>D.f[i]);
+  /* senza uscite principali la camera include le minori vicine al testo */
+  if(!main.length)main=c.g.map(i=>D.f[i]).filter(f=>dist(f)<650).sort((a,b)=>dist(a)-dist(b)).slice(0,10);
   let x0=t.x,y0=t.y,x1=t.x+t.w,y1=t.y+t.h;
   main.forEach(f=>{x0=Math.min(x0,f.x-f.r);y0=Math.min(y0,f.yw-f.r);x1=Math.max(x1,f.x+f.r);y1=Math.max(y1,f.yw+f.r+40)});
   const cap=phone?.5:.72,r=fit(x0-120,y0-120,x1+120,y1+120,cap);
@@ -234,7 +239,7 @@ function walk(i){
   const all=[...$('#years').children],name=all[idx].textContent,b=all.find(q=>q.textContent===name);
   all.forEach(q=>q.classList.toggle('on',q===b));
   $('#years').scrollTo({left:b.offsetLeft-$('#years').offsetLeft-50,behavior:'smooth'});
-  grow(c.y);const[a,z]=chapterRect(c);fly(a);light(c.f);
+  grow(c.y);const[a,z]=chapterRect(c);fly(a);light(c.f,c.g);txt[c.t].classList.add('rd');
   const played=c.f.length?hear(D.f[c.f[0]]):(quiet(),false);
   if(!auto)return;
   const ms=1000*Math.max(4+D.txt[c.t].p[lang].split(' ').length/3.8,played?14:0);

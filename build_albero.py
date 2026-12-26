@@ -159,6 +159,35 @@ for n,(tid,c,t,dx,ids,nav,*_) in sorted(enumerate(TESTI),key=lambda e:e[1][2]):
     idx=[i for i in map(find,ids) if i is not None]
     CH.append(dict(l=NAV.get(nav,nav),t=n,f=idx,y=round(yy(t))))
     if len(idx)<len(ids): print('manca in',tid,ids)
+# luci: oltre alle uscite principali (f), per ogni paragrafo si accendono anche le minori della stessa sezione (g)
+ALL=list(G.values())
+def yr(i,a,b): return a<=int(F[i]['d'][:4])<=b
+def ln(i,*c): return F[i]['c'] in c or F[i]['c2'] in c
+def who(i,*w): return F[i]['s'].startswith(w)
+def roger(i): return any('Roger Ryan' in n for y in ALL[i] for n in y['w'])
+SEZ={'primo':lambda i:yr(i,2010,2010) and ln(i,'pop'),
+ 'teatro':lambda i:yr(i,2010,2011),
+ 'dance':lambda i:yr(i,2012,2015) and ln(i,'dance'),
+ 'surrender':lambda i:F[i]['id'].startswith('surrender'),
+ 'identita':lambda i:yr(i,2015,2017) and ln(i,'pop','dance'),
+ 'fede':lambda i:yr(i,2016,2016),
+ 'voci':lambda i:yr(i,2017,2018) and 'v' not in F[i]['k'] and ln(i,'dance','terzi','pop','chr'),
+ 'cantammo':lambda i:yr(i,2018,2019) and ln(i,'cat'),
+ 'isaia':lambda i:F[i]['id']=='criature',
+ 'altri':lambda i:ln(i,'terzi') and not who(i,'The Klyma','Tiberio'),
+ 'life':lambda i:yr(i,2019,2020) and who(i,'Iossa') and ln(i,'pop','chr'),
+ 'roger':lambda i:roger(i) or (yr(i,2019,2021) and who(i,'Iossa') and ln(i,'pop','chr')),
+ 'klyma':lambda i:who(i,'The Klyma'),
+ 'morales':lambda i:yr(i,2021,2022) and ln(i,'dance'),
+ 'napoli':lambda i:yr(i,2022,2023) and ln(i,'nap'),
+ 'musical':lambda i:yr(i,2022,2023) and ln(i,'mus','cat'),
+ 'porta':lambda i:yr(i,2025,2025) and ln(i,'cat'),
+ 'tiberio':lambda i:who(i,'Tiberio'),
+ 'oggi':lambda i:yr(i,2024,2026) and ln(i,'chr','cat','terzi')}
+for ch in CH:
+    tid=TESTI[ch['t']][0]
+    ch['g']=[i for i in range(len(F)) if i not in ch['f'] and SEZ[tid](i)]
+    print(tid,len(ch['f']),len(ch['g']),end='; ')
 vine=[]
 for a,b,t in INTRECCI:
     y0=min(yy(t)+260,FORK[a]-200,FORK[b]-200); y1=yy(t)-240
