@@ -283,7 +283,6 @@ def christian(L, simg, V):
     )
 
 
-REEL = ['v1', 'h1', 'v2', 'h2', 'v3', 'v4', 'h3', 'v5', 'v6', 'v7', 'h4', 'v8']
 
 
 REELS_T = P("Watch the reels", "Guarda i reel", "Mirá los reels")
@@ -304,11 +303,8 @@ def yt_reels():
 
 
 def reel():
-    def one(n):
-        return (f'<figure class="rt {n[0]}"><video muted loop playsinline preload="none" disablepictureinpicture '
-                f'poster="/reel/{n}.webp" data-src="/reel/{n}.mp4" tabindex="-1"></video></figure>')
-    items = "".join(one(n) for n in REEL)
-    return f'<div class="bl-img bl-r reelbg" aria-hidden="true"><div class="reel-track">{items}{items}</div></div>'
+    return ('<div class="bl-img bl-r reelbg" aria-hidden="true"><video muted loop playsinline preload="none" '
+            'disablepictureinpicture poster="/reel/strip.webp" data-src="/reel/strip.mp4" tabindex="-1"></video></div>')
 
 
 def band(L, pic, simg):

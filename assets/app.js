@@ -105,32 +105,19 @@
     [].forEach.call(vs, function (v) { io.observe(v); });
   })();
 
-  /* sfondo band: precarica i video vicini, avvia solo i visibili, libera quelli lontani */
+  /* sfondo band: un solo video in loop, caricato quando la sezione si avvicina */
   (function () {
-    var box = d.querySelector('.reelbg');
-    if (!box) return;
-    var vs = [].slice.call(box.querySelectorAll('video'));
+    var v = d.querySelector('.reelbg video');
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-    if (!vs.length || rm) return;
-    function tick() {
-      if (d.hidden) return;
-      var c = box.getBoundingClientRect(), vh = window.innerHeight;
-      var onscreen = c.bottom > 0 && c.top < vh;
-      vs.forEach(function (v) {
-        var r = v.getBoundingClientRect();
-        var near = onscreen && r.right > c.left - 500 && r.left < c.right + 700;
-        var vis = onscreen && r.right > c.left && r.left < c.right;
-        if (near) {
-          if (!v.getAttribute('src')) { v.preload = 'auto'; v.setAttribute('src', v.getAttribute('data-src')); }
-        } else if (v.getAttribute('src')) {
-          v.pause(); v.removeAttribute('src'); v.load(); return;
-        }
-        if (vis) {
-          if (v.paused && v.getAttribute('src')) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        } else if (!v.paused) v.pause();
+    if (!v || rm || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (!v.getAttribute('src')) v.setAttribute('src', v.getAttribute('data-src'));
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else v.pause();
       });
-    }
-    tick(); setInterval(tick, 400);
+    }, { rootMargin: '300px 0px' }).observe(v);
   })();
 
   /* reel YouTube: miniature, anteprima al passaggio del mouse, player al clic */
