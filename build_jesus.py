@@ -797,6 +797,16 @@ img[data-full]{cursor:zoom-in}
 .lock .lk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 .72rem/1.3 var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#000a;border:1px solid #e2b66b55;border-radius:99px;padding:9px 14px;white-space:nowrap}
 .lock .th{display:none}
 @media (min-width:900px){.lock .fig{aspect-ratio:4/3;height:auto}}
+.brand img{display:block;height:34px;width:auto}
+.epd>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.epd>summary::-webkit-details-marker{display:none}
+.epd>summary h2{margin:0}
+.epd>summary::after{content:"+";display:inline-grid;place-items:center;width:28px;height:28px;flex:0 0 auto;border:1px solid #e2b66b55;border-radius:50%;font-size:1.15rem;line-height:1;color:var(--accent)}
+.epd[open]>summary::after{content:"−"}
+.epd[open]>summary{margin-bottom:18px}
+.epd>summary:hover h2{color:var(--fg)}
+.epd .eps{margin-top:0}
+.sec.ep{padding-top:22px}
 .eps{margin:-6px 0 18px;font:700 .72rem/1.3 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .med{margin:8px 0 4px;padding-left:1.1em;max-width:34rem;color:#e6dcc7}.med li{margin:0 0 6px}
 .st{display:flex;align-items:center;gap:6px;margin-top:16px;flex-wrap:wrap}
@@ -985,7 +995,7 @@ def build():
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/" aria-label="IOSSA">IOSSA</a>
+  <a class="brand" href="/" aria-label="IOSSA"><img src="/assets/iossa-wordmark.svg" alt="IOSSA" width="2082" height="1896"></a>
   <div class="tools"><div class="langs" role="group" aria-label="Language">{lang_btns}</div></div>
 </div></header>
 <main>
@@ -997,10 +1007,10 @@ def build():
 </div></section>
 <div class="wrap">
   <section class="sec proj"><h2>{tr(T["h_project"])}</h2><div class="txt">{intro}</div></section>
-  <section class="sec"><h2>{tr(T["ph3"])}</h2><p class="eps">{tr(T["ep_way_s"])}</p><div class="trks">{ph3}</div></section>
-  <section class="sec"><h2>{tr(T["ph2"])}</h2><p class="eps">{tr(T["ep_truth_s"])}</p><div class="trks">{ph2}</div></section>
-  <section class="sec"><h2>{tr(T["h_out"])}</h2><p class="eps">{tr(T["ep_life_s"])}</p><div class="trks">{tracks}</div></section>
-  <section class="sec"><h2>{tr(T["fin_h"])}</h2><p class="eps">{tr(T["fin_s"])}</p><div class="trks">{fin}</div></section>
+  <section class="sec ep"><details class="epd"><summary><h2>{tr(T["ph3"])}</h2></summary><p class="eps">{tr(T["ep_way_s"])}</p><div class="trks">{ph3}</div></details></section>
+  <section class="sec ep"><details class="epd"><summary><h2>{tr(T["ph2"])}</h2></summary><p class="eps">{tr(T["ep_truth_s"])}</p><div class="trks">{ph2}</div></details></section>
+  <section class="sec ep"><details class="epd" open><summary><h2>{tr(T["h_out"])}</h2></summary><p class="eps">{tr(T["ep_life_s"])}</p><div class="trks">{tracks}</div></details></section>
+  <section class="sec ep"><details class="epd"><summary><h2>{tr(T["fin_h"])}</h2></summary><p class="eps">{tr(T["fin_s"])}</p><div class="trks">{fin}</div></details></section>
   <section class="sec"><h2>{tr(T["h_team"])}</h2><dl class="team">{team}</dl></section>
   {rel}
 </div>
