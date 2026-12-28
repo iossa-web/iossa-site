@@ -97,7 +97,7 @@ T = {
     "ph3": P("The Way EP", "The Way EP", "The Way EP"),
     "ep_way_s": P("Tracks 1–4", "Brani 1–4", "Pistas 1–4"),
     "ep_truth_s": P("Tracks 5–8", "Brani 5–8", "Pistas 5–8"),
-    "ep_life_s": P("Tracks 9–12 · out now", "Brani 9–12 · già usciti", "Pistas 9–12 · ya publicadas"),
+    "ep_life_s": P("Tracks 9–12", "Brani 9–12", "Pistas 9–12"),
     "fin_h": P("Jesus The Great I AM", "Jesus The Great I AM", "Jesus The Great I AM"),
     "fin_s": P("Track 13 · the finale", "Brano 13 · il finale", "Pista 13 · el final"),
     "about": P("About the song", "Sul brano", "Sobre la canción"),
