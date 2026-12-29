@@ -38,6 +38,9 @@ G=collections.OrderedDict()
 for x in sorted(L,key=lambda x:x['d']):
     # Robert Malka: i due brani sono nello stesso disco (Renaissance) = un'icona sola
     G.setdefault(x.get('a') or ('no:Robert Malka' if x['p']=='Robert Malka' else 'no:'+x['p']+'|'+x['b']),[]).append(x)
+# il remix di Surrender non va sull'albero: resta solo l'originale
+TOLTI=sum(len(v) for v in G.values() if v[0]['d']=='2013-11-05' and v[0]['b'].startswith('Surrender'))
+G={k:v for k,v in G.items() if not (v[0]['d']=='2013-11-05' and v[0]['b'].startswith('Surrender'))}
 XL=("why-can-t-i","c-era-una-volta-scugnizzi","surrender","life-will-always-shine","m-shalem-il-musical-sulla-passione-di-gesu","una-porta-di-speranza-live")
 BIG=("raindrops","asia","bali-guide","here-i-am","unplugged-live","rallegrati-il-musical-sulla-sacra-famiglia-di-nazaret","m-shalem","criature","come-to-my-table","il-capolavoro","al-figlio-di-davide","al-hijo-de-david","dime-solo-una-palabra","i-stand-alone","eden-in-the-beginning","spero","n-appoco","god-is-at-work","give-a-voice")
 DEAN={'come-to-my-table','as-my-body-breaks','born-to-you','do-you-want-to-be-healed'}
@@ -58,7 +61,6 @@ for k,v in G.items():
     if any('Vivencias' in n for n in w): who='Vivencias · Cantàmmo a Gesù!'
     size=3 if s in XL else 2 if (s in BIG or any('In evidenza' in y['g'] for y in v)) else (1 if ln[0]!='dance' else 0)
     if s=='surrender' and not x['p'].startswith('Mindshake'): size=0
-    if s=='surrender' and x['d']=='2013-11-05': continue  # remix: tolto, resta solo l'originale
     img=x.get('a') or ''
     if x['b'] in("Figlio di Re",): img=img or '/images/cg/figlio-di-re.webp'
     if size==3 and any(f['id']==s for f in F): size=0
@@ -249,7 +251,7 @@ for i,f in enumerate(F):
     y=min(f['yw']+330,FORK[c]-60); x=bx(c,y)
     if abs(x-f['x'])<1300: dbl.append([i,c,round(x),round(y)])
 print('legami',len(links),'tralci doppi',len(dbl))
-assert sum(len(v) for v in G.values())==len(L)
+assert sum(len(v) for v in G.values())==len(L)-TOLTI  # meno il remix di Surrender
 print('catalogo',len(L),'voci, tutte nell’albero in',len(F),'frutti')
 _cv=json.load(open(ROOT+'/albero/covers.json'))
 for f in F:
