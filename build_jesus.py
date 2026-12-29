@@ -1058,7 +1058,7 @@ def build_trilogy():
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/" aria-label="IOSSA">IOSSA</a>
+  <a class="brand" href="/" aria-label="IOSSA"><img src="/assets/iossa-wordmark.svg" alt="IOSSA" width="2082" height="1896"></a>
   <div class="tools"><div class="langs" role="group" aria-label="Language">{lang_btns}</div></div>
 </div></header>
 <main>

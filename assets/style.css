@@ -556,3 +556,6 @@ body.solo main{padding-top:64px}
 .bandh span{font:400 clamp(2.3rem,9.5vw,4.3rem)/.9 var(--f-disp);letter-spacing:.03em;color:#f8f0e2;padding-bottom:.1em}
 #live-band .ytreels .chap[open]{background:#0d0d0ef0;padding:0 16px;border-radius:8px}
 #live-band .modes{margin-top:22px}
+
+/* titoli sezioni home in maiuscolo, come il menu */
+#services h2,#christian-content h2,#live-band h2,#biography h2,#contact h2{text-transform:uppercase;letter-spacing:.04em}
