@@ -148,7 +148,7 @@ _slot=(_m['x'],_m['yw']); _m['x'],_m['yw']=_fede['x'],_fede['yw']+12
 G[_ks[_fi]]+=G.pop(_ks[_fe]); F.pop(_fe)
 _v=UNO
 G[_v['a']]=[_v]; L.append(_v)
-F.append(dict(k='wp',t=_v['b'],s='Cantàmmo a Gesù!',d=_v['d'],y=frac(_v['d']),c='cat',c2='',z=1,img=_v['a'],u=_v['u'],au='',id='vieni-signor-gesu',x=_slot[0],yw=_slot[1],r=R[1]))
+F.append(dict(k='wp',t=_v['b'],s='Cantàmmo a Gesù!',d=_v['d'],y=frac(_v['d']),c='cat',c2='',z=1,img=_v['a'],u=_v['u'],au='/albero/audio/vieni-signor-gesu.mp3' if os.path.exists(f'{ROOT}/albero/audio/vieni-signor-gesu.mp3') else '',id='vieni-signor-gesu',x=_slot[0],yw=_slot[1],r=R[1]))
 print('cantammo',(_m['x'],_m['yw']),_slot)
 _y0=yy(2010.5); _x0=bx('pop',_y0); _r=R[1]
 _occ=placed+[(f['x'],f['yw'],f['r']) for f in F]
