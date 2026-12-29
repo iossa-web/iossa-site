@@ -203,19 +203,19 @@ function unlock(){if(unlocked)return;unlocked=true;
 scSetup();
 addEventListener('click',unlock,true);addEventListener('pointerup',unlock,true);
 // brani presi dal SoundCloud di Angelo: lettore nascosto, senza widget visibile
-let sc,scReady=false,scWant=false;
+let sc,scReady=false,scWant=false,scNow='';
 const mark=on=>$('#snd').setAttribute('aria-label',on?T_.playing:T_.audio);
 function scSetup(){const f=D.f.find(f=>f.au&&f.au.startsWith('sc:'));if(!f)return;
   const fr=document.createElement('iframe');fr.allow='autoplay';fr.title='audio';fr.tabIndex=-1;fr.setAttribute('aria-hidden','true');
   fr.style.cssText='position:fixed;left:-9999px;top:0;width:300px;height:120px;border:0';
-  fr.src='https://w.soundcloud.com/player/?auto_play=false&url='+encodeURIComponent(f.au.slice(3));
+  scNow=f.au.slice(3);fr.src='https://w.soundcloud.com/player/?auto_play=false&url='+encodeURIComponent(f.au.slice(3));
   const js=document.createElement('script');js.src='https://w.soundcloud.com/player/api.js';
   js.onload=()=>{sc=SC.Widget(fr);sc.bind(SC.Widget.Events.READY,()=>{scReady=true;if(scWant)sc.play()});
     sc.bind(SC.Widget.Events.PLAY_PROGRESS,()=>{if(scWant)mark(true);else sc.pause()})};
   document.body.append(fr,js)}
 function quiet(){audio.pause();scWant=false;if(scReady)sc.pause();mark(false);clearTimeout(stopT)}
 function hear(f){quiet();if(!sound||!f.au)return false;
-  if(f.au.startsWith('sc:')){scWant=true;if(scReady){sc.seekTo(0);sc.play()}}else{audio.src=f.au;audio.volume=1;audio.play().then(()=>mark(true)).catch(()=>{})}
+  if(f.au.startsWith('sc:')){scWant=true;if(scReady){const u=f.au.slice(3);if(u!==scNow){scNow=u;sc.load(u,{auto_play:true})}else{sc.seekTo(0);sc.play()}}}else{audio.src=f.au;audio.volume=1;audio.play().then(()=>mark(true)).catch(()=>{})}
   stopT=setTimeout(quiet,28000);return true}
 function light(i,extra=[]){const on=new Set([...i,...extra]);txt.forEach(d=>d.classList.remove('rd'));world.querySelectorAll('.ln').forEach(p=>p.classList.toggle('hi',i.includes(+p.dataset.a)||i.includes(+p.dataset.b)));fr.forEach((b,j)=>{const v=on.has(j);if(v&&!b.classList.contains('on')){const d=1.4+Math.random()*2.2;b.style.setProperty('--dur',d.toFixed(2)+'s');b.style.setProperty('--del',(-Math.random()*d).toFixed(2)+'s')}b.classList.toggle('on',v)})}
 /* percorso */

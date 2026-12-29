@@ -63,6 +63,7 @@ for k,v in G.items():
     if size==3 and any(f['id']==s for f in F): size=0
     au=''
     if os.path.exists(f'{ROOT}/albero/audio/{s}.mp3'): au=f'/albero/audio/{s}.mp3'
+    elif s in ('money','eden'): au='sc:'+x['u']  # link SoundCloud già presenti
     elif s.startswith('why-can'): au='sc:https://soundcloud.com/iossaofficial/01-amici-9-angelo-why-cant-i'
     elif s in DEAN and os.path.exists(f'{ROOT}/JesusTheGreatIAM/audio/{s}.mp3'): au=f'/JesusTheGreatIAM/audio/{s}.mp3'
     rr={q for y in v for q in y['r']}
