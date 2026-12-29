@@ -100,10 +100,12 @@ Abbà è con me|Cantàmmo a Gesù!|ral|IT|father, comfort, childhood|T8naG51UH1U
 """
 MSH = ["Anima Christi|adoration, soul","Benedizione|blessing, ending","Deposizione|burial, mourning","Dolce Il Chiodo|cross, sorrow","Ecco Il Mio Servo|servant, suffering","Gesù Gesù Yeshua|name, plea","Getsemani|agony, night, fear","Il Canto Delle Donne Piangenti|lament, women","La Pasqua Dell'Agnello|Passover, supper","O Nazareno|trial, crowd","O Rex Iudaeorum|mockery, king, Latin","Patibulum|cross, execution","Prima Caduta|fall, exhaustion","Seconda Caduta|fall, perseverance","Terza Caduta|fall, collapse","Quest'Uomo Chi è|identity, question","Sia Crocifisso|trial, mob, tension","Ti Adoriamo Cristo|adoration, cross","Tutto è Compiuto|death, fulfilment, silence"]
 UNRELEASED = [("My Lighthouse","guidance, storm, light, safety"),("Red","sacrifice, blood, love"),("Lost Then Found","lost, return, redemption"),("I Choose You","choice, commitment, love"),("I See You","being seen, compassion, loneliness"),("Learning Love","growth, forgiveness, love"),("Tomorrow Needs You","hope, staying, future, purpose"),("Trust In Me","trust, fear, reassurance"),("Jesus The Great I AM","identity, majesty, finale")]
-SELECTED = ["Come to My Table","As My Body Breaks","Born to You","The Masterpiece","Already Loved","Eden (In the Beginning)","I Stand Alone","Life Will Always Shine","War of Love","Do You Want to Be Healed?"]
-SECTIONS = [("sel","Tiberio Gracco"),("jtg","Jesus The Great I AM"),("tri","Trinity Trilogy"),("lwas","Life Will Always Shine"),("solo","Iossa · singles"),("lat","En español"),("cag","Cantàmmo a Gesù!"),("msh","M’ Shalem · Passion musical"),("ral","Rallégrati! · Nativity musical")]
+SELECTED = ["Come to My Table","As My Body Breaks","Born to You","The Masterpiece","Already Loved","Eden (In the Beginning)","I Stand Alone","Italy","Life Will Always Shine","War of Love","Do You Want to Be Healed?"]
+SECTIONS = [("sel","Tiberio Gracco"),("jtg","Jesus The Great I AM"),("tri","Trinity Trilogy"),("lwas","Life Will Always Shine"),("solo","Iossa · singles"),("lat","En español"),("demo","Demos · in production"),("cag","Cantàmmo a Gesù!"),("msh","M’ Shalem · Passion musical"),("ral","Rallégrati! · Nativity musical")]
 LANG = {"EN":"English","ES":"Spanish","IT":"Italian","NAP":"Neapolitan","HE":"Hebrew"}
-SPOT_MSH = None
+# inediti: percorso privato SoundCloud codificato (non compare in chiaro nel repository)
+PRIVATE = [('Italy', 'Iossa & Tiberio Gracco', 'sel', 'EN', 'emigration, homeland, journey, Jonah, Pinocchio, prophet', 'aXRhbHkvcy1zazlTdFRWbWs1dw==', 0, "An emigrant's homeland tribute, layered through the journey of Pinocchio, a modern metaphor of the Biblical story of the prophet Jonah."), ('Madre del Canto Nuevo', 'Iossa & Sofia di Tommaso', 'lat', 'ES', 'Virgin Mary, aire de zamba, classical guitar, duet', 'bWFkcmUtZGVsLWNhbnRvLW51ZXZvL3MtMUpVdE42eUhmdDg=', 0, ''), ('Con Vos Mi Jesús', 'Iossa', 'lat', 'ES', 'evangelisation, uplifting, youth, mission', 'Y29uLXZvcy1taS1qZXN1LXMvcy15Z2JUSnFVOTdUeQ==', 0, "Inspired by Pope Leo XIV's visit to Argentina."), ('By the River', 'Graceful Movement feat. Iossa', 'demo', 'EN', 'river', 'Z3JhY2VmdWwtbW92ZW1lbnQtZmVhdC1pb3NzYS1ieS10aGUtcml2ZXIvcy1qMGpvY3AxSlRoQQ==', 1, ''), ('Isaiah 65, 17 (The Song of Hope)', 'GMJ & Iossa', 'demo', 'EN', 'hope, prophecy, new creation', 'aXNhaWFoLTY1LTE3LXRoZS1zb25nLW9mLWhvcGUtZGVtby9zLWwza3RaZlJVWlRO', 1, ''), ('The Covenant', 'Iossa', 'demo', 'EN', 'covenant, promise', 'dGhlLWNvdmVuYW50LTA0LTE4LTI0L3MtUXdLSk5xak5valQ=', 1, ''), ('Your Love Makes Me Dream', 'Iossa with Roger Ryan', 'demo', 'EN', 'love, dream', 'eW91ci1sb3ZlLW1ha2VzLW1lLWRyZWFtL3MtR2FBU3RQMGltd0E=', 1, '')]
+COVERS = {'Italy': 'I Stand Alone', 'I Stand Alone': 'I Stand Alone', 'Eden (In the Beginning)': 'Eden (In the Beginning)'}
 
 def key(s):
     s = unicodedata.normalize("NFD", s.lower())
@@ -148,12 +150,21 @@ for m in MSH:
 for t,th in UNRELEASED:
     items.append(dict(t=t,a="Iossa & Dean Mark Hilario Enoza",s="jtg",l="EN",th=th.split(", "),yt="",sp="",ly=lyric(t,"EN",""),u=1))
 
+for t,a,sec,l,th,sc,demo,note in PRIVATE:
+    items.append(dict(t=t,a=a,s=sec,l=l,th=th.split(", "),yt="",sp="",sc=sc,demo=demo,note=note,ly=lyric(t,l,""),u=1))
+cv = json.load(open("albero/covers.json", encoding="utf-8"))
+D0 = open("albero/index.html", encoding="utf-8").read()
+FR = json.JSONDecoder().raw_decode(D0[D0.index("const D=")+8:])[0]["f"]
+for x in items:
+    if x["t"] in COVERS:
+        x["img"] = next((f["img"] for f in FR if key(f["t"]) == key(COVERS[x["t"]])), "")
 order = [s for s,_ in SECTIONS]
 items.sort(key=lambda x: order.index(x["s"]))
 seen = {}
 for x in items:
     b = key(x["t"]) or "track"; seen[b] = seen.get(b,0)+1
     x["id"] = b if seen[b]==1 else f"{b}-{seen[b]}"
+    x["au"] = 1 if os.path.exists(f"licensing/audio/{x['id']}.mp3") else 0  # mp3 interno
     x["sel"] = SELECTED.index(x["t"])+1 if x["t"] in SELECTED else 0
 os.makedirs("licensing", exist_ok=True)
 json.dump({x["t"]:x["ly"] for x in items if x["ly"]}, open(store,"w",encoding="utf-8"), ensure_ascii=False, indent=0)

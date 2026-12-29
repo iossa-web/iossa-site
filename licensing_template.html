@@ -32,11 +32,14 @@ select option{color:#000}
 .t{font-weight:700}
 .m{color:var(--mut);font-size:.82rem}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:6px 4px 0 0;font-size:.72rem;color:var(--mut);cursor:pointer;background:none;font-family:inherit}
-.un{color:var(--gold);border-color:var(--gold);cursor:default}
+.un{color:var(--gold);border-color:var(--gold);cursor:default;margin:0 0 0 8px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:.65rem;vertical-align:2px}
+.nt{color:var(--txt);font-size:.85rem;margin-top:4px}
+.cv{display:block;width:120px;height:120px;object-fit:cover;border-radius:6px;margin-top:8px}
 .ac{display:flex;gap:14px;margin-top:8px;font-size:.82rem;flex-wrap:wrap}
 .ac button{background:none;border:0;color:var(--gold);padding:0;font:inherit;cursor:pointer;text-decoration:underline}
 .ly{white-space:pre-wrap;margin:12px 0 0 58px;color:var(--txt);font-size:.92rem}
 .fr{margin:12px 0 0}
+.fr audio{width:100%}
 .fr iframe{width:100%;border:0;border-radius:8px}
 .fr .yt{aspect-ratio:16/9;height:auto;max-width:520px}
 footer{padding:44px 0 60px}
@@ -66,13 +69,13 @@ const D=__DATA__;
 const $=s=>document.querySelector(s), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let all=false;
-D.items.forEach(x=>x.h=norm([x.t,x.a,x.th.join(' '),D.lang[x.l],x.ly].join(' ')));
+D.items.forEach(x=>x.h=norm([x.note||'',x.u?'unreleased':'',x.demo?'demo':'',x.t,x.a,x.th.join(' '),D.lang[x.l],x.ly].join(' ')));
 Object.entries(D.lang).forEach(([k,v])=>$('#l').add(new Option(v,k)));
 [...new Set(D.items.flatMap(x=>x.th))].sort((a,b)=>a.localeCompare(b)).forEach(t=>$('#th').add(new Option(t,t)));
 const card=x=>`<article class="tr" id="${x.id}"><div class="row">
-<button class="pl" data-p="${x.id}" aria-label="Play ${esc(x.t)}" ${x.yt||x.sp?'':'disabled'}>▶</button><div>
-<div class="t">${esc(x.t)}</div><div class="m">${esc(x.a)} · ${D.lang[x.l]}</div>
-${x.u?'<span class="tag un">Unreleased · private link on request</span>':''}${x.th.map(t=>`<button class="tag" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
+<button class="pl" data-p="${x.id}" aria-label="Play ${esc(x.t)}" ${x.au||x.yt||x.sp||x.sc?'':'disabled'}>▶</button><div>
+<div class="t">${esc(x.t)}${x.u?'<span class="tag un">Unreleased</span>':''}${x.demo?'<span class="tag un">Demo</span>':''}</div><div class="m">${esc(x.a)} · ${D.lang[x.l]}</div>
+${x.note?`<div class="nt">${esc(x.note)}</div>`:''}${x.u&&!x.sc?'<div class="nt">Private listening link on request.</div>':''}${x.img?`<img class="cv" src="${x.img}" alt="" loading="lazy">`:''}<div>${x.th.map(t=>`<button class="tag" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
 <div class="ac">${x.ly?`<button data-ly="${x.id}">Lyrics</button>`:''}<a href="mailto:info.iossa@gmail.com?subject=${encodeURIComponent('Licensing: '+x.t)}&body=${encodeURIComponent('Track: '+x.t+'\nhttps://www.iossa.me/licensing/#'+x.id+'\n\nProject:\nUse:\nTerritory and term:\n')}">Request license</a><button data-cp="${x.id}">Copy link</button></div>
 </div></div></article>`;
 function draw(){
@@ -95,8 +98,8 @@ document.addEventListener('click',e=>{
  else if(d.t){$('#th').value=d.t;draw();scrollTo({top:$('.bar').offsetTop})}
  else if(d.p){const x=get(d.p), was=b.textContent==='■'; stop(); if(was) return;
   b.textContent='■'; const f=document.createElement('div'); f.className='fr';
-  f.innerHTML=x.yt?`<iframe class="yt" src="https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="${esc(x.t)}"></iframe>`
-   :`<iframe height="352" src="https://open.spotify.com/embed/album/${x.sp}" allow="encrypted-media" loading="lazy" title="${esc(x.t)}"></iframe>`;
+  f.innerHTML=x.au?`<audio controls autoplay controlslist="nodownload" oncontextmenu="return false" src="audio/${x.id}.mp3"></audio>`:x.sc?`<iframe sandbox="allow-scripts allow-same-origin allow-presentation" height="166" allow="autoplay" title="${esc(x.t)}" src="https://w.soundcloud.com/player/?url=${encodeURIComponent('https://soundcloud.com/iossaofficial/'+atob(x.sc))}&auto_play=true&show_comments=false"></iframe>`:x.yt?`<iframe sandbox="allow-scripts allow-same-origin allow-presentation" class="yt" src="https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="${esc(x.t)}"></iframe>`
+   :`<iframe sandbox="allow-scripts allow-same-origin allow-presentation" height="352" src="https://open.spotify.com/embed/album/${x.sp}" allow="encrypted-media" loading="lazy" title="${esc(x.t)}"></iframe>`;
   b.closest('.tr').appendChild(f)}
  else if(d.ly){const a=b.closest('.tr'), o=a.querySelector('.ly'); if(o){o.remove();return} const p=document.createElement('div');p.className='ly';p.textContent=get(d.ly).ly;a.appendChild(p)}
  else if(d.cp){navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+'#'+d.cp).then(()=>b.textContent='Copied')}
