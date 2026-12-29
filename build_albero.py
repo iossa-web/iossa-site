@@ -157,7 +157,7 @@ for _dx,_dy in cand:
     if free(_x,_yw,_r,_occ): break
 else: raise SystemExit('nessun posto per Cellule')
 G[CEL['a']]=[CEL]; L.append(CEL)
-F.append(dict(k='',t='Cellule',s='I Ragazzi di Amici',d=CEL['d'],y=frac(CEL['d']),c='pop',c2='',z=1,img=CEL['a'],u=CEL['u'],au='',id='cellule',x=round(_x),yw=round(_yw),r=_r))
+F.append(dict(k='v',t='Cellule',s='I Ragazzi di Amici',d=CEL['d'],y=frac(CEL['d']),c='pop',c2='',z=1,img=CEL['a'],u=CEL['u'],au='',id='cellule',x=round(_x),yw=round(_yw),r=_r))
 print('cellule',round(_x),round(_yw))
 # rami: punti campionati (dal piede del tronco alla punta)
 br=[]
