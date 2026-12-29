@@ -203,7 +203,8 @@ function unlock(){if(unlocked)return;unlocked=true;
 scSetup();
 addEventListener('click',unlock,true);addEventListener('pointerup',unlock,true);
 // brani presi dal SoundCloud di Angelo: lettore nascosto, senza widget visibile
-let sc,scReady=false,scWant=false,scNow='';
+let sc,scReady=false,scWant=false;
+var scNow;
 const mark=on=>$('#snd').setAttribute('aria-label',on?T_.playing:T_.audio);
 function scSetup(){const f=D.f.find(f=>f.au&&f.au.startsWith('sc:'));if(!f)return;
   const fr=document.createElement('iframe');fr.allow='autoplay';fr.title='audio';fr.tabIndex=-1;fr.setAttribute('aria-hidden','true');
