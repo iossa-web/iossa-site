@@ -58,6 +58,7 @@ for k,v in G.items():
     if any('Vivencias' in n for n in w): who='Vivencias · Cantàmmo a Gesù!'
     size=3 if s in XL else 2 if (s in BIG or any('In evidenza' in y['g'] for y in v)) else (1 if ln[0]!='dance' else 0)
     if s=='surrender' and not x['p'].startswith('Mindshake'): size=0
+    if s=='surrender' and x['d']=='2013-11-05': continue  # remix: tolto, resta solo l'originale
     img=x.get('a') or ''
     if x['b'] in("Figlio di Re",): img=img or '/images/cg/figlio-di-re.webp'
     if size==3 and any(f['id']==s for f in F): size=0
@@ -68,7 +69,7 @@ for k,v in G.items():
     elif s in DEAN and os.path.exists(f'{ROOT}/JesusTheGreatIAM/audio/{s}.mp3'): au=f'/JesusTheGreatIAM/audio/{s}.mp3'
     # versioni diverse con lo stesso titolo: ognuna ha la sua clip; '' = master non ancora ricevuto
     VER={('m-shalem','2024-10-15'):'/albero/audio/m-shalem-acustica.mp3',('m-shalem','2026-03-06'):'',
-         ('top-of-the-world','2014-10-27'):'',('surrender','2013-11-05'):'',('serena','2021-06-11'):'',('north-to-south','2021-12-17'):'',
+         ('top-of-the-world','2014-10-27'):'',('serena','2021-06-11'):'',('north-to-south','2021-12-17'):'',
          ('cantammo-a-gesu','2020-03-27'):''}
     au=VER.get((s,x['d']),au)
     if s=='m-shalem' and x['d']=='2021-05-01': au='/albero/audio/m-shalem-%s.mp3'%('es' if 'Cumple' in x['t'] else 'en')
