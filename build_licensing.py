@@ -178,6 +178,15 @@ for x in items:
 os.makedirs("licensing", exist_ok=True)
 json.dump({x["t"]:x["ly"] for x in items if x["ly"]}, open(store,"w",encoding="utf-8"), ensure_ascii=False, indent=0)
 
+# durata (dagli mp3) e schede musicali (licensing/meta.json: id -> g, mood, tempo, bpm, voice)
+import subprocess
+META = json.load(open("licensing/meta.json", encoding="utf-8")) if os.path.exists("licensing/meta.json") else {}
+for x in items:
+    p = "licensing/audio/%s.mp3" % x["id"]
+    if os.path.exists(p):
+        d = int(float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p])))
+        x["dur"] = "%d:%02d" % divmod(d, 60)
+    x.update(META.get(x["id"], {}))
 data = json.dumps({"items":items,"sections":SECTIONS,"intro":INTRO,"lang":LANG}, ensure_ascii=False).replace("</","<\\/")
 page = open("licensing_template.html", encoding="utf-8").read().replace("__DATA__", data)
 open("licensing/index.html","w",encoding="utf-8").write(page)

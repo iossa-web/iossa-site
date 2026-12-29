@@ -47,6 +47,25 @@ select option{color:#000}
 .fr iframe{width:100%;border:0;border-radius:8px}
 .fr .yt{aspect-ratio:16/9;height:auto;max-width:520px}
 footer{padding:44px 0 60px}
+#sh{border:1px solid var(--gold);border-radius:12px;padding:14px 18px;margin-bottom:24px;max-width:884px}
+@media(max-width:920px){#sh{margin:0 18px 24px}}
+#sh .tr{border:0;padding:4px 0 8px}#sh .t{font-size:1.25rem}#sh .pl{background:var(--gold);color:#1b100b}
+h2{cursor:pointer;display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+h2 small{font:600 .8rem "Hanken Grotesk",sans-serif;color:var(--mut);text-transform:none}
+h2::after{content:"+";margin-left:auto;color:var(--gold)}
+h2.open::after{content:"−"}
+.sec[hidden]{display:none}
+#pb{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#1d120d;border-top:1px solid var(--gold);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+#pb[hidden]{display:none}
+body.playing{padding-bottom:150px}
+.pt{display:flex;gap:10px;align-items:center}
+.pt .ti{flex:1;min-width:0;font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt .ti span{display:block;font-weight:400;color:var(--mut);font-size:.75rem;overflow:hidden;text-overflow:ellipsis}
+.pt button,.pt a{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--cream);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.sc{margin-top:6px}
+#pe iframe{display:block;width:100%;border:0;border-radius:8px;margin-top:8px}
+#pe .yt{width:240px;height:135px;margin-left:auto;margin-right:auto}
+@media(max-width:600px){.f{flex-wrap:nowrap;overflow-x:auto}.f>*{flex:none}#n{margin-left:0}}
 .nt a{color:inherit;text-decoration:underline}
 </style></head><body>
 <header class="w">
@@ -56,11 +75,16 @@ footer{padding:44px 0 60px}
 <p>Licensing handled directly. Listen here, no account needed.</p>
 <p><a class="btn main" href="mailto:info.iossa@gmail.com?subject=Licensing%20enquiry">Licensing enquiry</a></p>
 </header>
+<section class="w" id="sh" hidden></section>
 <div class="bar"><div class="w">
 <input id="q" type="search" placeholder="Search theme, mood, title, lyrics…" aria-label="Search">
 <div class="f">
 <button class="btn on" id="ba">Full catalog</button><button class="btn" id="bu">Unreleased</button>
 <select id="l" aria-label="Language"><option value="">All languages</option></select>
+<select id="g" aria-label="Genre"><option value="">All genres</option></select>
+<select id="mo" aria-label="Mood"><option value="">All moods</option></select>
+<select id="tp" aria-label="Tempo"><option value="">All tempos</option></select>
+<select id="vo" aria-label="Voice"><option value="">All voices</option></select>
 <select id="th" aria-label="Theme"><option value="">All themes</option></select>
 <span id="n"></span>
 </div></div></div>
@@ -69,71 +93,119 @@ footer{padding:44px 0 60px}
 <p>Instrumentals, stems, clean edits and further information: on request.</p>
 <p><a href="mailto:info.iossa@gmail.com">info.iossa@gmail.com</a> · <a href="/">iossa.me</a></p>
 </footer>
+<div id="pb" hidden><div class="w">
+<div class="pt"><button id="pv" aria-label="Previous">⏮</button><button id="pp" aria-label="Play or pause">❚❚</button><button id="nx" aria-label="Next">⏭</button><div class="ti" id="pn"></div><a id="pm" aria-label="Request license">✉</a><button id="px" aria-label="Close player">✕</button></div>
+<div class="sc" id="ps"><input class="scr" id="pr" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="sct" id="pc">0:00</span></div>
+<div id="pe"></div></div></div>
+<audio id="au" preload="none"></audio>
 <script>
 const D=__DATA__;
 const $=s=>document.querySelector(s), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let un=false;
-D.items.forEach(x=>x.h=norm([x.note||'',x.u?'unreleased':'',x.demo?'demo':'',x.t,x.a,x.th.join(' '),D.lang[x.l],x.ly].join(' ')));
+D.items.forEach(x=>x.h=norm([x.g||'',(x.mood||[]).join(' '),x.tempo||'',x.voice||'',x.note||'',x.u?'unreleased':'',x.demo?'demo':'',x.t,x.a,x.th.join(' '),D.lang[x.l],x.ly].join(' ')));
 Object.entries(D.lang).forEach(([k,v])=>$('#l').add(new Option(v,k)));
 [...new Set(D.items.flatMap(x=>x.th))].sort((a,b)=>a.localeCompare(b)).forEach(t=>$('#th').add(new Option(t,t)));
-const card=x=>`<article class="tr" id="${x.id}"><div class="row">
+const F={g:x=>x.g?[x.g]:[],mo:x=>x.mood||[],tp:x=>x.tempo?[x.tempo]:[],vo:x=>x.voice?[x.voice]:[]};
+Object.entries(F).forEach(([id,f])=>{const v=[...new Set(D.items.flatMap(f))].sort();v.forEach(t=>$('#'+id).add(new Option(t,t)));if(!v.length)$('#'+id).hidden=true});
+const meta=x=>[x.g,(x.mood||[]).join(', '),x.tempo&&(x.tempo+(x.bpm?' '+x.bpm+' BPM':'')),x.voice,x.dur].filter(Boolean).join(' · ');
+const card=x=>`<article class="tr" id="t-${x.id}"><div class="row">
 <button class="pl" data-p="${x.id}" aria-label="Play ${esc(x.t)}" ${x.au||x.yt||x.sp||x.sc?'':'disabled'}>▶</button><div>
-<div class="t">${esc(x.t)}${x.u?'<span class="tag un">Unreleased</span>':''}${x.demo?'<span class="tag un">Demo</span>':''}</div><div class="m">${esc(x.a)} · ${D.lang[x.l]}</div>
+<div class="t">${esc(x.t)}${x.u?'<span class="tag un">Unreleased</span>':''}${x.demo?'<span class="tag un">Demo</span>':''}</div><div class="m">${esc(x.a)} · ${D.lang[x.l]}</div>${meta(x)?`<div class="m">${esc(meta(x))}</div>`:''}
 ${x.note?`<div class="nt">${esc(x.note)}</div>`:''}${x.u&&!x.sc?'<div class="nt">Private listening link on request.</div>':''}${x.img?`<img class="cv" src="${x.img}" alt="" loading="lazy">`:''}<div>${x.th.map(t=>`<button class="tag" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
 <div class="ac">${x.ly?`<button data-ly="${x.id}">Lyrics</button>`:''}<a href="mailto:info.iossa@gmail.com?subject=${encodeURIComponent('Licensing: '+x.t)}&body=${encodeURIComponent('Track: '+x.t+'\nhttps://www.iossa.me/licensing/#'+x.id+'\n\nProject:\nUse:\nTerritory and term:\n')}">Request license</a><button data-cp="${x.id}">Copy link</button></div>
 </div></div></article>`;
+const open=new Set(['jtg','tri','sel','new']);
+let shown=D.items;
 function draw(){
- const q=norm($('#q').value).split(/\s+/).filter(Boolean), l=$('#l').value, th=$('#th').value;
+ const q=norm($('#q').value).split(/\s+/).filter(Boolean), l=$('#l').value, th=$('#th').value, fv=Object.keys(F).map(k=>[F[k],$('#'+k).value]).filter(p=>p[1]);
  $('#bu').classList.toggle('on',un); $('#ba').classList.toggle('on',!un);
- let r=D.items.filter(x=>q.every(w=>x.h.includes(w))&&(!l||x.l===l)&&(!th||x.th.includes(th)));
+ let r=D.items.filter(x=>q.every(w=>x.h.includes(w))&&(!l||x.l===l)&&(!th||x.th.includes(th))&&fv.every(([f,v])=>f(x).includes(v))&&(!un||x.u));
+ const all=un||q.length||l||th||fv.length;
  let out='';
- if(un) r=r.filter(x=>x.u);
- D.sections.forEach(([k,n])=>{const s=r.filter(x=>x.s===k); if(s.length) out+=`<h2>${esc(n)}</h2>${D.intro[k]?`<p class="nt">${D.intro[k]}</p>`:''}`+s.map(card).join('');});
+ shown=[];
+ D.sections.forEach(([k,n])=>{const s=r.filter(x=>x.s===k); if(!s.length) return; const o=all||open.has(k); shown.push(...s);
+  out+=`<h2 data-s="${k}" class="${o?'open':''}" tabindex="0" role="button" aria-expanded="${!!o}">${esc(n)} <small>${s.length}</small></h2><div class="sec"${o?'':' hidden'}>${D.intro[k]?`<p class="nt">${D.intro[k]}</p>`:''}${s.map(card).join('')}</div>`;});
  $('#list').innerHTML=out||'<p>No tracks found.</p>';
  $('#n').textContent=r.length+' tracks';
+ mark();
 }
-// audio SoundCloud: motore nascosto, comandi della pagina
-let scW=null,scApi=null;
+function toggle(h){const s=h.nextElementSibling,o=s.hidden;s.hidden=!o;h.classList.toggle('open',o);h.setAttribute('aria-expanded',o);o?open.add(h.dataset.s):open.delete(h.dataset.s)}
+// player fisso: resta attivo mentre si cerca e scorre
+const au=$('#au'); let cur=null,scW=null,scApi=null,playing=false,dur=0,queue=[];
 function scLib(){return scApi||(scApi=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://w.soundcloud.com/player/api.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)}))}
 scLib().catch(()=>{});
-function scOff(){const e=document.getElementById('scx');if(e)e.remove();scW=null}
-function mmss(ms){const t=Math.floor(ms/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
-function scPlay(f,x){
-  const b=f.querySelector('.scb'),r=f.querySelector('.scr'),n=f.querySelector('.sct');let dur=0;
-  scLib().then(()=>{if(!f.isConnected)return;
+function mmss(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+const has=x=>x.au||x.sc||x.yt||x.sp, kind=x=>x.au?'au':x.sc?'sc':x.yt?'yt':'sp';
+function mark(){document.querySelectorAll('.pl').forEach(b=>b.textContent=cur&&b.dataset.p===cur.id&&playing?'❚❚':'▶')}
+function state(p){playing=p;$('#pp').textContent=p?'❚❚':'▶';mark()}
+function prog(pos,d){dur=d;if(d)$('#pr').value=pos/d*1000;$('#pc').textContent=mmss(pos)+(d?' / '+mmss(d):'')}
+function clear(){au.pause();au.removeAttribute('src');$('#pe').innerHTML='';const e=$('#scx');if(e)e.remove();scW=null;dur=0;$('#pr').value=0;$('#pc').textContent='0:00'}
+function play(x){
+ clear();cur=x;const k=kind(x);
+ $('#pb').hidden=false;document.body.classList.add('playing');
+ $('#pn').innerHTML=`${esc(x.t)}<span>${esc(x.a)}</span>`;
+ $('#pm').href='mailto:info.iossa@gmail.com?subject='+encodeURIComponent('Licensing: '+x.t)+'&body='+encodeURIComponent('Track: '+x.t+'\nhttps://www.iossa.me/licensing/#'+x.id+'\n\nProject:\nUse:\nTerritory and term:\n');
+ $('#ps').hidden=k==='yt'||k==='sp';$('#pp').hidden=k==='sp';
+ state(true);
+ if(k==='au'){au.src='audio/'+x.id+'.mp3';au.play().catch(()=>state(false))}
+ else if(k==='sc') scPlay(x);
+ else{const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');f.allow='autoplay; encrypted-media';f.title=x.t;
+  if(k==='yt'){f.className='yt';f.src=`https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+   f.onload=()=>f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'yt'}),'*')}
+  else{f.height=80;f.src='https://open.spotify.com/embed/album/'+x.sp}
+  $('#pe').appendChild(f)}
+}
+function scPlay(x){
+ scLib().then(()=>{if(cur!==x)return;
   const e=document.createElement('iframe');e.id='scx';e.allow='autoplay';e.tabIndex=-1;e.setAttribute('aria-hidden','true');
   e.setAttribute('sandbox','allow-scripts allow-same-origin');
   e.style.cssText='position:fixed;left:-9999px;top:0;width:300px;height:166px;border:0';
   e.src='https://w.soundcloud.com/player/?url='+encodeURIComponent('https://api.soundcloud.com/'+atob(x.sc))+'&auto_play=true';
   document.body.appendChild(e);
-    const w=scW=SC.Widget(e),E=SC.Widget.Events;
-    w.bind(E.READY,()=>{w.getDuration(d=>dur=d);w.play()});
-    w.bind(E.PLAY,()=>{b.textContent='❚❚';w.getDuration(d=>dur=d)});
-    w.bind(E.PAUSE,()=>b.textContent='▶');
-    w.bind(E.FINISH,()=>b.textContent='▶');
-    w.bind(E.PLAY_PROGRESS,p=>{r.value=p.relativePosition*1000;n.textContent=mmss(p.currentPosition)+(dur?' / '+mmss(dur):'')});
-    b.onclick=()=>w.toggle();
-    r.onchange=()=>{if(dur)w.seekTo(dur*r.value/1000)};
-  }).catch(()=>{n.textContent='Audio unavailable'});
+  const w=scW=SC.Widget(e),E=SC.Widget.Events,ok=()=>scW===w;let d=0;
+  w.bind(E.READY,()=>{w.getDuration(v=>d=v/1000);w.play()});
+  w.bind(E.PLAY,()=>{if(ok()){state(true);w.getDuration(v=>d=v/1000)}});
+  w.bind(E.PAUSE,()=>ok()&&state(false));
+  w.bind(E.FINISH,()=>ok()&&step(1));
+  w.bind(E.PLAY_PROGRESS,p=>ok()&&prog(p.currentPosition/1000,d));
+ }).catch(()=>{$('#pc').textContent='Audio unavailable'});
 }
-function stop(){scOff();document.querySelectorAll('.fr').forEach(f=>f.remove());document.querySelectorAll('.pl').forEach(b=>b.textContent='▶')}
+function step(n){
+ if(!cur)return; const l=queue.filter(has), i=l.indexOf(cur), x=l[i+n];
+ if(x) play(x); else state(false);
+}
+function toggle_play(){
+ if(!cur)return; const k=kind(cur), f=$('#pe iframe');
+ if(k==='au') au.paused?au.play():au.pause();
+ else if(k==='sc') scW&&scW.toggle();
+ else if(k==='yt'&&f){f.contentWindow.postMessage(JSON.stringify({event:'command',func:playing?'pauseVideo':'playVideo',args:[]}),'*');state(!playing)}
+}
+au.onplay=()=>state(true); au.onpause=()=>{if(au.src)state(false)}; au.ontimeupdate=()=>prog(au.currentTime,au.duration||0); au.onended=()=>step(1);
+addEventListener('message',e=>{const f=$('#pe iframe.yt'); if(!f||e.source!==f.contentWindow)return; let m;try{m=JSON.parse(e.data)}catch(_){return}
+ const s=m.info&&(m.event==='onStateChange'?m.info:m.info.playerState); if(m.event==='onStateChange'&&m.info===0) step(1); else if(s===1) state(true); else if(s===2) state(false)});
+$('#pp').onclick=toggle_play; $('#pv').onclick=()=>step(-1); $('#nx').onclick=()=>step(1);
+$('#px').onclick=()=>{clear();cur=null;state(false);$('#pb').hidden=true;document.body.classList.remove('playing')};
+$('#pr').oninput=()=>{if(!dur)return;const s=dur*$('#pr').value/1000; if(cur.au)au.currentTime=s; else scW&&scW.seekTo(s*1000)};
 document.addEventListener('click',e=>{
- const b=e.target.closest('button'); if(!b) return;
+ const h=e.target.closest('h2[data-s]'); if(h){toggle(h);return}
+ const b=e.target.closest('button'); if(!b||b.closest('#pb')) return;
  const d=b.dataset, get=id=>D.items.find(x=>x.id===id);
  if(b.id==='bu'){un=true;draw()}
- else if(b.id==='ba'){un=false;$('#q').value='';$('#l').value='';$('#th').value='';draw()}
+ else if(b.id==='ba'){un=false;['q','l','th',...Object.keys(F)].forEach(i=>$('#'+i).value='');draw()}
  else if(d.t){$('#th').value=d.t;draw();scrollTo({top:$('.bar').offsetTop})}
- else if(d.p){const x=get(d.p), was=b.textContent==='■'; stop(); if(was) return;
-  b.textContent='■'; const f=document.createElement('div'); f.className='fr';
-  f.innerHTML=x.au?`<audio controls autoplay controlslist="nodownload" oncontextmenu="return false" src="audio/${x.id}.mp3"></audio>`:x.sc?`<div class="sc"><button class="scb">❚❚</button><input class="scr" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="sct">0:00</span></div>`:x.yt?`<iframe sandbox="allow-scripts allow-same-origin allow-presentation" class="yt" src="https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="${esc(x.t)}"></iframe>`
-   :`<iframe sandbox="allow-scripts allow-same-origin allow-presentation" height="352" src="https://open.spotify.com/embed/album/${x.sp}" allow="encrypted-media" loading="lazy" title="${esc(x.t)}"></iframe>`;
-  if(x.sc&&!x.au) scPlay(f,x);
-  b.closest('.tr').appendChild(f)}
+ else if(d.p){const x=get(d.p); if(cur===x) toggle_play(); else{queue=b.closest('#sh')?ordered():shown.slice();play(x)}}
  else if(d.ly){const a=b.closest('.tr'), o=a.querySelector('.ly'); if(o){o.remove();return} const p=document.createElement('div');p.className='ly';p.textContent=get(d.ly).ly;a.appendChild(p)}
  else if(d.cp){navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+'#'+d.cp).then(()=>b.textContent='Copied')}
 });
-$('#q').addEventListener('input',draw); $('#l').onchange=draw; $('#th').onchange=draw;
-function jump(){const h=location.hash.slice(1); if(!h) return; un=false; draw(); const el=document.getElementById(h); el&&el.scrollIntoView()}
+$('#q').addEventListener('input',draw); ['l','th',...Object.keys(F)].forEach(i=>$('#'+i).onchange=draw);
+document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('h2[data-s]'); if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(h)}});
+const ordered=()=>D.sections.flatMap(([k])=>D.items.filter(x=>x.s===k));
+// link a un brano: il brano in cima, il catalogo sotto
+function jump(){const x=D.items.find(i=>i.id===location.hash.slice(1)), box=$('#sh'); box.hidden=!x; if(!x) return;
+ open.add(x.s); un=false; draw();
+ box.innerHTML=card(x).replace(` id="t-${x.id}"`,'')+'<p><a class="btn" href="#list" id="ex">Explore the full catalog ↓</a></p>';
+ $('#ex').onclick=e=>{e.preventDefault();$('.bar').scrollIntoView({behavior:'smooth'})};
+ mark(); scrollTo(0,0)}
 draw(); jump(); addEventListener('hashchange',jump);
 </script></body></html>
