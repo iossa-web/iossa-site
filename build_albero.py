@@ -67,10 +67,11 @@ for k,v in G.items():
     elif s.startswith('why-can'): au='sc:https://soundcloud.com/iossaofficial/01-amici-9-angelo-why-cant-i'
     elif s in DEAN and os.path.exists(f'{ROOT}/JesusTheGreatIAM/audio/{s}.mp3'): au=f'/JesusTheGreatIAM/audio/{s}.mp3'
     # versioni diverse con lo stesso titolo: ognuna ha la sua clip; '' = master non ancora ricevuto
-    VER={('m-shalem','2021-05-01'):'',('m-shalem','2024-10-15'):'/albero/audio/m-shalem-acustica.mp3',('m-shalem','2026-03-06'):'',
+    VER={('m-shalem','2024-10-15'):'/albero/audio/m-shalem-acustica.mp3',('m-shalem','2026-03-06'):'',
          ('top-of-the-world','2014-10-27'):'',('surrender','2013-11-05'):'',('serena','2021-06-11'):'',('north-to-south','2021-12-17'):'',
          ('cantammo-a-gesu','2020-03-27'):''}
     au=VER.get((s,x['d']),au)
+    if s=='m-shalem' and x['d']=='2021-05-01': au='/albero/audio/m-shalem-%s.mp3'%('es' if 'Cumple' in x['t'] else 'en')
     rr={q for y in v for q in y['r']}
     # 'Ho cantato' = vale ciò che ha detto Iossa (non i crediti pubblici): voce principale o featured. I soli cori stanno in 'Ho prodotto'
     MAI=('my salvation','hold a light','open my heart','we got the freedom')  # indicati come non cantati
