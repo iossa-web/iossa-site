@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Licensing · Iossa</title>
+<meta name="description" content="Christian music catalog by Iossa for film, TV and media licensing. Listen, read lyrics, search by theme.">
+<link rel="icon" href="/images/favicon.png">
+<style>
+@font-face{font-family:FRISTA;font-display:swap;src:url(/assets/fonts/FRISTARegular.woff2) format("woff2")}
+:root{--gold:#e0b98f;--cream:#f3dfb8;--txt:#efe3d6;--bg:#120a07;--line:#ffffff1c;--mut:#b9a692}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Montserrat,system-ui,sans-serif}
+.w{max-width:920px;margin:0 auto;padding:0 18px}
+header.w{padding-top:32px;padding-bottom:24px}
+header img{height:26px;filter:brightness(0) invert(1)}
+h1,h2{font-family:FRISTA,Georgia,serif;font-weight:400;color:var(--cream);text-transform:uppercase;line-height:1.05}
+h1{font-size:clamp(2.2rem,8vw,3.8rem);margin:28px 0 10px}
+h2{font-size:clamp(1.4rem,5vw,2rem);margin:40px 0 8px}
+p{margin:0 0 10px;max-width:40em}
+a{color:var(--gold)}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--cream);background:none;border-radius:999px;padding:9px 16px;font:600 .82rem/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn.on,.btn.main{background:var(--gold);color:#1b100b}
+.bar{position:sticky;top:0;z-index:5;background:#120a07f2;border-bottom:1px solid var(--line);padding:12px 0}
+input,select{font:inherit;background:#ffffff10;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+input{width:100%}
+select{font-size:.85rem;padding:8px}
+select option{color:#000}
+.f{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+#n{margin-left:auto;color:var(--mut);font-size:.82rem}
+.tr{border-bottom:1px solid var(--line);padding:14px 0;scroll-margin-top:130px}
+.row{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.pl{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--cream);cursor:pointer;font-size:14px}
+.pl:disabled{opacity:.35;cursor:default}
+.t{font-weight:700}
+.m{color:var(--mut);font-size:.82rem}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:6px 4px 0 0;font-size:.72rem;color:var(--mut);cursor:pointer;background:none;font-family:inherit}
+.un{color:var(--gold);border-color:var(--gold);cursor:default}
+.ac{display:flex;gap:14px;margin-top:8px;font-size:.82rem;flex-wrap:wrap}
+.ac button{background:none;border:0;color:var(--gold);padding:0;font:inherit;cursor:pointer;text-decoration:underline}
+.ly{white-space:pre-wrap;margin:12px 0 0 58px;color:var(--txt);font-size:.92rem}
+.fr{margin:12px 0 0}
+.fr iframe{width:100%;border:0;border-radius:8px}
+.fr .yt{aspect-ratio:16/9;height:auto;max-width:520px}
+footer{padding:44px 0 60px}
+</style></head><body>
+<header class="w">
+<a href="/"><img src="/assets/iossa-wordmark.svg" alt="Iossa"></a>
+<h1>Music for picture</h1>
+<p>Christian music by Iossa for film, TV and media: pop, worship, Neapolitan and Latin songs, Passion and Nativity musicals.</p>
+<p>Licensing handled directly. Listen here, no account needed.</p>
+<p><a class="btn main" href="mailto:info.iossa@gmail.com?subject=Licensing%20enquiry">Licensing enquiry</a></p>
+</header>
+<div class="bar"><div class="w">
+<input id="q" type="search" placeholder="Search theme, mood, title, lyrics…" aria-label="Search">
+<div class="f">
+<button class="btn on" id="bs">Selected</button><button class="btn" id="ba">Full catalog</button>
+<select id="l" aria-label="Language"><option value="">All languages</option></select>
+<select id="th" aria-label="Theme"><option value="">All themes</option></select>
+<span id="n"></span>
+</div></div></div>
+<main class="w" id="list"></main>
+<footer class="w">
+<p>Instrumentals, stems, clean edits and further information: on request.</p>
+<p><a href="mailto:info.iossa@gmail.com">info.iossa@gmail.com</a> · <a href="/">iossa.me</a></p>
+</footer>
+<script>
+const D=__DATA__;
+const $=s=>document.querySelector(s), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let all=false;
+D.items.forEach(x=>x.h=norm([x.t,x.a,x.th.join(' '),D.lang[x.l],x.ly].join(' ')));
+Object.entries(D.lang).forEach(([k,v])=>$('#l').add(new Option(v,k)));
+[...new Set(D.items.flatMap(x=>x.th))].sort((a,b)=>a.localeCompare(b)).forEach(t=>$('#th').add(new Option(t,t)));
+const card=x=>`<article class="tr" id="${x.id}"><div class="row">
+<button class="pl" data-p="${x.id}" aria-label="Play ${esc(x.t)}" ${x.yt||x.sp?'':'disabled'}>▶</button><div>
+<div class="t">${esc(x.t)}</div><div class="m">${esc(x.a)} · ${D.lang[x.l]}</div>
+${x.u?'<span class="tag un">Unreleased · private link on request</span>':''}${x.th.map(t=>`<button class="tag" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
+<div class="ac">${x.ly?`<button data-ly="${x.id}">Lyrics</button>`:''}<a href="mailto:info.iossa@gmail.com?subject=${encodeURIComponent('Licensing: '+x.t)}&body=${encodeURIComponent('Track: '+x.t+'\nhttps://www.iossa.me/licensing/#'+x.id+'\n\nProject:\nUse:\nTerritory and term:\n')}">Request license</a><button data-cp="${x.id}">Copy link</button></div>
+</div></div></article>`;
+function draw(){
+ const q=norm($('#q').value).split(/\s+/).filter(Boolean), l=$('#l').value, th=$('#th').value;
+ const filtering=q.length||l||th;
+ $('#bs').classList.toggle('on',!all&&!filtering); $('#ba').classList.toggle('on',all||!!filtering);
+ let r=D.items.filter(x=>q.every(w=>x.h.includes(w))&&(!l||x.l===l)&&(!th||x.th.includes(th)));
+ let out='';
+ if(!all&&!filtering){r=r.filter(x=>x.sel).sort((a,b)=>a.sel-b.sel); out='<h2>Selected</h2>'+r.map(card).join('');}
+ else D.sections.forEach(([k,n])=>{const s=r.filter(x=>x.s===k); if(s.length) out+=`<h2>${esc(n)}</h2>`+s.map(card).join('');});
+ $('#list').innerHTML=out||'<p>No tracks found.</p>';
+ $('#n').textContent=r.length+' tracks';
+}
+function stop(){document.querySelectorAll('.fr').forEach(f=>f.remove());document.querySelectorAll('.pl').forEach(b=>b.textContent='▶')}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button'); if(!b) return;
+ const d=b.dataset, get=id=>D.items.find(x=>x.id===id);
+ if(b.id==='bs'){all=false;$('#q').value='';$('#l').value='';$('#th').value='';draw()}
+ else if(b.id==='ba'){all=true;draw()}
+ else if(d.t){$('#th').value=d.t;draw();scrollTo({top:$('.bar').offsetTop})}
+ else if(d.p){const x=get(d.p), was=b.textContent==='■'; stop(); if(was) return;
+  b.textContent='■'; const f=document.createElement('div'); f.className='fr';
+  f.innerHTML=x.yt?`<iframe class="yt" src="https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="${esc(x.t)}"></iframe>`
+   :`<iframe height="352" src="https://open.spotify.com/embed/album/${x.sp}" allow="encrypted-media" loading="lazy" title="${esc(x.t)}"></iframe>`;
+  b.closest('.tr').appendChild(f)}
+ else if(d.ly){const a=b.closest('.tr'), o=a.querySelector('.ly'); if(o){o.remove();return} const p=document.createElement('div');p.className='ly';p.textContent=get(d.ly).ly;a.appendChild(p)}
+ else if(d.cp){navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+'#'+d.cp).then(()=>b.textContent='Copied')}
+});
+$('#q').addEventListener('input',draw); $('#l').onchange=draw; $('#th').onchange=draw;
+function jump(){const h=location.hash.slice(1); if(!h) return; all=true; draw(); const el=document.getElementById(h); el&&el.scrollIntoView()}
+draw(); jump(); addEventListener('hashchange',jump);
+</script></body></html>

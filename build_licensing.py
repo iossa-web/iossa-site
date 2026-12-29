@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Genera licensing/index.html. Brani in T: titolo|artisti|sezione|lingua|temi|video YouTube|file testo.
+Per un inedito, incollare il link SoundCloud in PRIVATE solo fuori dal repository pubblico."""
+import json, html, re, unicodedata, os
+
+T = """
+Come to My Table|Iossa & Dean Mark Hilario Enoza|jtg|EN|invitation, hunger, home, communion, surrender|XytJdK3INrw|
+As My Body Breaks|Iossa & Dean Mark Hilario Enoza|jtg|EN|sacrifice, love, passion, redemption|4uEhPJpqlLE|
+Do You Want to Be Healed?|Iossa & Dean Mark Hilario Enoza|jtg|EN|healing, hope, decision, mercy|gds_Ibl6xIo|
+Born to You|Iossa & Dean Mark Hilario Enoza|jtg|EN|birth, new life, belonging, identity|_64m5c6y25E|
+The Masterpiece|Iossa & Dean Mark Hilario Enoza|tri|EN|identity, worth, creation, childhood|AbRmVGHaS8s|Masterpiece
+Already Loved|Iossa & Dean Mark Hilario Enoza|tri|EN|acceptance, love, identity, peace|cgaKDyz0ZfM|
+Outpour|Iossa & Dean Mark Hilario Enoza|tri|EN|renewal, spirit, overflow, joy|3BYNvZv_3ZI|
+La Obra Maestra|Iossa & Dean Mark Hilario Enoza|tri|ES|identity, worth, creation|X2LmyhO74a0|Masterpiece
+Ya Amado|Iossa & Dean Mark Hilario Enoza|tri|ES|acceptance, love, identity|XYSEkvZ0WjE|Already Loved
+Tu Amor|Iossa & Dean Mark Hilario Enoza|tri|ES|renewal, love, joy|D1EEUYjKk3Q|Outpour
+Il Capolavoro|Iossa & Dean Mark Hilario Enoza|tri|IT|identity, worth, creation|KphCIEq-mdw|Masterpiece
+Già Amato|Iossa & Dean Mark Hilario Enoza|tri|IT|acceptance, love, identity|u1xga1Qm_to|Already Loved
+Il Tuo Amor|Iossa & Dean Mark Hilario Enoza|tri|IT|renewal, love, joy|RfjHMvWTgqY|Outpour
+Eden (In the Beginning)|Tiberio Gracco|sel|EN|creation, beginning, innocence, nature|flScdEM4uDA|
+I Stand Alone|Tiberio Gracco|sel|EN|solitude, courage, resilience, struggle|rzcQn4ZGD2o|
+Life Will Always Shine|Iossa|lwas|EN|hope, light, overcoming, finale|jRGRdrIjQqY|
+The Price|Iossa|lwas|EN|cost, sacrifice, choice|nhoxezcJ5NM|
+War of Love|Iossa|lwas|EN|battle, love, conflict, determination|gFXzKchtMSA|
+So Fed Up|Iossa|lwas|EN|frustration, turning point, restlessness|nJExL4LkZ3k|
+Saturday|Iossa|lwas|EN|waiting, everyday life, friends|xq2yyIdA4m0|
+Mr. Wonder|Iossa|lwas|EN|wonder, mystery, joy|bljtfDBi82E|
+Superhero|Iossa|lwas|EN|hero, courage, family, childhood|oQIC1exOW9E|
+How Does It Feel (Still Right Here)|Iossa|lwas|EN|presence, faithfulness, question|gu_JpgPIjpQ|
+Here I Am|Iossa|solo|EN|availability, calling, surrender|NgvCE0HCopw|
+Give a Voice|Iossa|solo|EN|justice, voice, courage|uZJIgkCQ-4g|
+God is at Work|GMJ & Iossa|solo|EN|hope, providence, perseverance|FAaUIX4skpE|
+N'appoco|Iossa|solo|NAP|Naples, patience, intimacy|SJTM9emOiNU|
+Vai, vai|Iossa|solo|IT|sending, journey, mission|F__G4vVCwsg|
+Preghiera a San Tammaro|Iossa|solo|IT|prayer, saint, village, tradition|JmYIvtSnvNQ|
+Cantàmmo a Gesù|Cantàmmo a Gesù!|cag|NAP|joy, community, praise, Naples|3S_ABdRzNT0|
+Ammore è 'o nomme tuojo|Cantàmmo a Gesù!|cag|NAP|love, name of God, devotion|CofQyoKUesU|
+'A gente 'e Dio|Cantàmmo a Gesù!|cag|NAP|people, community, procession|i22xDbr1LFk|
+'A Fede 'e Maria|Cantàmmo a Gesù!|cag|NAP|faith, Mary, trust|eaENDn6YBqg|
+La Voce di Maria|Iossa & Jonatan Narváez|cag|IT|Mary, motherhood, tenderness|fuj2Fn9EfBY|
+Il Canto Dei Santi|Cantàmmo a Gesù!|cag|IT|saints, heaven, praise|fNZiGlU6zO0|
+A Te la gloria|Cantàmmo a Gesù!|cag|IT|glory, praise, celebration|LXAVVt468nc|
+Gesù è vivo!|Cantàmmo a Gesù!|cag|IT|resurrection, victory, joy|yCxQUGc72mE|
+Gesù è la mia felicità|Cantàmmo a Gesù!|cag|IT|happiness, youth, joy|HKxNk0f_Bo0|
+Gesù Mio (Comunione Spirituale)|Cantàmmo a Gesù!|cag|IT|communion, intimacy, prayer, quiet|iSEXFeQVMp0|Gesù mio comunione spirituale
+San Giusè|Cantàmmo a Gesù!|cag|NAP|Saint Joseph, fatherhood, protection|-Dmt7mYmKEY|
+Il Sacro Manto|Iossa|cag|IT|Saint Joseph, protection, prayer|B1_DJ8TX4CQ|
+Montesanto|Cantàmmo a Gesù!|cag|IT|Naples, place, memory|Amxx9A6gff0|
+Liberi|Cantàmmo a Gesù!|cag|IT|freedom, liberation, youth|jqERnMZSvws|
+Andate in tutto il mondo|Cantàmmo a Gesù!|cag|IT|mission, sending, travel|iU93PBL4OSs|
+Madre del Canto Nuovo|Iossa|cag|IT|Mary, new song, motherhood|j5InVFFkq5Q|
+Tu sei l'Eternità|Iossa|cag|IT|eternity, adoration, stillness|0DdU7dNyy7s|
+Il Bambino Gesù|Iossa|cag|IT|Christmas, childhood, nativity|9m0fhBsjZN0|
+Un cuore nuovo|Cantàmmo a Gesù!|cag|IT|new heart, conversion, change|pc8npmq0U_M|
+Grido sì|Cantàmmo a Gesù!|cag|IT|yes, decision, joy|JbElXYI5CkE|
+La Via Dell'Amor|Cantàmmo a Gesù!|cag|IT|way, love, journey|yZ80esatrWE|
+Il disegno perfetto di Dio|Cantàmmo a Gesù!|cag|IT|plan, providence, trust|hKaq3lxnp0c|
+Soffia Forte|Cantàmmo a Gesù!|cag|IT|wind, spirit, energy|aEdYFH0TlqE|
+C'è Libertà|Cantàmmo a Gesù!|cag|IT|freedom, spirit, celebration|ZEm8OP9Y308|
+Toccami|Cantàmmo a Gesù! & Dylan|cag|IT|touch, healing, longing|JDJ2oIt00HE|
+Tócame Señor|Cantàmmo a Gesù! & Dylan|cag|ES|touch, healing, longing|_f6Q4W9mngI|
+Tu Sei Prezioso Ai Miei Occhi|Cantàmmo a Gesù! & Dylan|cag|IT|worth, tenderness, identity|2ayZ8muKxfk|Tu sei prezioso ai miei occhi worship version
+Vieni e vedi|Cantàmmo a Gesù!|cag|IT|invitation, discovery, friendship|aZPEfnAPyi8|
+Vieni Signor Gesù|Cantàmmo a Gesù!|cag|IT|waiting, Advent, longing|IY7eYsKoqfM|
+Fornace Ardente|Cantàmmo a Gesù!|cag|IT|fire, heart, devotion|Vrrp4TIDxm0|
+Ho scoperto che ci sei|Cantàmmo a Gesù!|cag|IT|discovery, faith, childhood|vd8rJNV2FT8|
+Cielo Aperto|Cantàmmo a Gesù!|cag|IT|heaven, openness, worship|X2qy-M8zMnE|
+Letizia|Cantàmmo a Gesù!|cag|IT|joy, lightness, celebration|QqRrt-mw1ug|
+Ora ho scelto Te|Cantàmmo a Gesù!|cag|IT|choice, vocation, commitment|b7aTS6xDNu8|
+Dio sei qui|Francesco De Vita & Cantàmmo a Gesù!|cag|IT|presence, adoration, quiet|u1PsnscaLxc|
+Non avrò paura mai|Francesco De Vita & Cantàmmo a Gesù!|cag|IT|fear, courage, trust|fRoyEkR2JUE|
+Il mondo non è fatto per te|Francesco De Vita & Cantàmmo a Gesù!|cag|IT|world, belonging, choice|tm9OUQv-iK0|
+Ave Maria|Cantàmmo a Gesù!|cag|IT|Mary, prayer, classical|-MLTDn5VMwI|
+Alleluia (Loda il Signore)|Iossa & Cantàmmo a Gesù!|cag|IT|praise, celebration, liturgy|HscyuyV6UKE|Alleluia loda il signore
+Signore pietà|Iossa & Cantàmmo a Gesù!|cag|IT|mercy, liturgy, repentance|TwPi-Z7MWIQ|
+Padre nostro|Iossa & Cantàmmo a Gesù!|cag|IT|prayer, father, liturgy|pmh7V3rDreI|
+Agnello di Dio|Iossa & Cantàmmo a Gesù!|cag|IT|peace, liturgy, mercy|XCCDA2t07Hk|
+Io accolgo te|Iossa & Cantàmmo a Gesù!|cag|IT|wedding, vows, love|aBEqRZgzs-I|
+Ti farò mia sposa|Iossa & Cantàmmo a Gesù!|cag|IT|wedding, promise, love|Gp5SvMpRWn0|
+La mia famiglia|Iossa & Cantàmmo a Gesù!|cag|IT|family, home, gratitude|ZM7WzXHjYmI|
+Per un breve istante|Iossa & Cantàmmo a Gesù!|cag|IT|time, memory, loss, fragility|-EaViF0V8HI|
+Shalom Lakh Miryam|Iossa & Cantàmmo a Gesù!|cag|HE|Mary, Hebrew, ancient, sacred|2CwmG-zODwY|
+Al Figlio di Davide|Iossa, Cantàmmo a Gesù! & Vivencias Música|cag|IT|procession, hosanna, crowd, Holy Week|togrKh0E__s|
+Al Hijo de David|Iossa, Cantàmmo a Gesù! & Vivencias Música|lat|ES|procession, hosanna, crowd, Holy Week|3u55A4svy-Y|
+Dime Solo una Palabra|Iossa & Jonatan Narváez|lat|ES|healing, faith, plea, quiet|_Je_DNKA-4A|
+M' Shalem (Todo Se Cumple en Ti)|Iossa & Cantàmmo a Gesù!|lat|ES|fulfilment, cross, passion|||M Shalem - Todo se cumple en ti
+M' Shalem|Iossa & Cantàmmo a Gesù!|msh|IT|fulfilment, cross, passion|0RWgdugwWb0|
+La fede di Maria|Cantàmmo a Gesù!|msh|IT|Mary, faith, sorrow|fVXHz4BpW_Y|La fede di maria musical version
+Rallégrati, piena di grazia|Cantàmmo a Gesù!|ral|IT|annunciation, Mary, Christmas|pd_WPPrkkUs|Rallégrati piena di grazia
+Voce di uno|Cantàmmo a Gesù! & Iossa|ral|IT|prophet, desert, announcement|KEeEL4dSito|
+Benedetta tu fra le donne|Cantàmmo a Gesù!|ral|IT|visitation, blessing, women|e-DbdUGn6FE|
+Lo chiamerai Gesù|Cantàmmo a Gesù!|ral|IT|dream, Joseph, name|peR-UaLDdVM|
+Ho fede in Dio, ho fede in te|Cantàmmo a Gesù!|ral|IT|trust, couple, faith|6w4alEEML_g|
+E tu Betlemme|Cantàmmo a Gesù!|ral|IT|prophecy, Bethlehem, Christmas|DuHlHrsZVzo|
+Nella grotta|Cantàmmo a Gesù!|ral|IT|nativity, night, Christmas|lfQ_dE5C8OE|
+Vi annuncio una grande gioia|Cantàmmo a Gesù!|ral|IT|angels, joy, Christmas|prdLz5d95GI|
+Andiamo a Betlemme|Cantàmmo a Gesù!|ral|IT|shepherds, journey, Christmas|58DSOKy5wv4|
+Il Bambino Gesù (Rallégrati!)|Cantàmmo a Gesù!|ral|IT|nativity, lullaby, Christmas|Rekex9EW0kU|Il bambino gesù
+Abbà è con me|Cantàmmo a Gesù!|ral|IT|father, comfort, childhood|T8naG51UH1U|
+"""
+MSH = ["Anima Christi|adoration, soul","Benedizione|blessing, ending","Deposizione|burial, mourning","Dolce Il Chiodo|cross, sorrow","Ecco Il Mio Servo|servant, suffering","Gesù Gesù Yeshua|name, plea","Getsemani|agony, night, fear","Il Canto Delle Donne Piangenti|lament, women","La Pasqua Dell'Agnello|Passover, supper","O Nazareno|trial, crowd","O Rex Iudaeorum|mockery, king, Latin","Patibulum|cross, execution","Prima Caduta|fall, exhaustion","Seconda Caduta|fall, perseverance","Terza Caduta|fall, collapse","Quest'Uomo Chi è|identity, question","Sia Crocifisso|trial, mob, tension","Ti Adoriamo Cristo|adoration, cross","Tutto è Compiuto|death, fulfilment, silence"]
+UNRELEASED = [("My Lighthouse","guidance, storm, light, safety"),("Red","sacrifice, blood, love"),("Lost Then Found","lost, return, redemption"),("I Choose You","choice, commitment, love"),("I See You","being seen, compassion, loneliness"),("Learning Love","growth, forgiveness, love"),("Tomorrow Needs You","hope, staying, future, purpose"),("Trust In Me","trust, fear, reassurance"),("Jesus The Great I AM","identity, majesty, finale")]
+SELECTED = ["Come to My Table","As My Body Breaks","Born to You","The Masterpiece","Already Loved","Eden (In the Beginning)","I Stand Alone","Life Will Always Shine","War of Love","Do You Want to Be Healed?"]
+SECTIONS = [("sel","Tiberio Gracco"),("jtg","Jesus The Great I AM"),("tri","Trinity Trilogy"),("lwas","Life Will Always Shine"),("solo","Iossa · singles"),("lat","En español"),("cag","Cantàmmo a Gesù!"),("msh","M’ Shalem · Passion musical"),("ral","Rallégrati! · Nativity musical")]
+LANG = {"EN":"English","ES":"Spanish","IT":"Italian","NAP":"Neapolitan","HE":"Hebrew"}
+SPOT_MSH = None
+
+def key(s):
+    s = unicodedata.normalize("NFD", s.lower())
+    return re.sub(r"[^a-z0-9]+", "", "".join(c for c in s if not unicodedata.combining(c)))
+
+LY = {}
+base = os.environ.get("TESTI", "")
+for root, _, files in os.walk(base) if base else []:
+    lang = os.path.basename(root)
+    for f in sorted(files):
+        if f.endswith(".txt"):
+            k = key(re.sub(r"^\d+ ", "", f[:-4]))
+            txt = open(os.path.join(root, f), encoding="utf-8").read().strip()
+            LY.setdefault((k, lang if lang in ("EN","ES","IT") else ""), txt)
+store = "licensing/lyrics.json"
+saved = json.load(open(store, encoding="utf-8")) if os.path.exists(store) else {}
+
+def lyric(title, lang, name):
+    k = key(name or title)
+    for l in (lang, "", "EN"):
+        if (k, l) in LY: return LY[(k, l)]
+    return saved.get(title, "")
+
+cat = json.load(open("catalogo/data.json", encoding="utf-8"))
+def spotify(title):
+    for x in cat:
+        if key(x["t"]).startswith(key(title)) and "open.spotify.com/album/" in x.get("u",""):
+            return x["u"].split("/album/")[1].split("?")[0]
+    return ""
+
+items = []
+for line in T.strip().split("\n"):
+    f = (line.split("|") + [""]*7)[:7]
+    if "|||" in line:
+        t,a,s,l,th = line.split("|")[:5]; yt=""; name=line.split("|||")[1]
+    else:
+        t,a,s,l,th,yt,name = f
+    items.append(dict(t=t,a=a,s=s,l=l,th=th.split(", "),yt=yt,sp="" if yt else spotify(t),ly=lyric(t,l,name),u=0))
+for m in MSH:
+    t,th = m.split("|")
+    items.append(dict(t=t,a="Cantàmmo a Gesù!",s="msh",l="IT",th=th.split(", ")+["passion"],yt="",sp=spotify(t),ly=lyric(t,"IT",""),u=0))
+for t,th in UNRELEASED:
+    items.append(dict(t=t,a="Iossa & Dean Mark Hilario Enoza",s="jtg",l="EN",th=th.split(", "),yt="",sp="",ly=lyric(t,"EN",""),u=1))
+
+order = [s for s,_ in SECTIONS]
+items.sort(key=lambda x: order.index(x["s"]))
+seen = {}
+for x in items:
+    b = key(x["t"]) or "track"; seen[b] = seen.get(b,0)+1
+    x["id"] = b if seen[b]==1 else f"{b}-{seen[b]}"
+    x["sel"] = SELECTED.index(x["t"])+1 if x["t"] in SELECTED else 0
+os.makedirs("licensing", exist_ok=True)
+json.dump({x["t"]:x["ly"] for x in items if x["ly"]}, open(store,"w",encoding="utf-8"), ensure_ascii=False, indent=0)
+
+data = json.dumps({"items":items,"sections":SECTIONS,"lang":LANG}, ensure_ascii=False).replace("</","<\\/")
+page = open("licensing_template.html", encoding="utf-8").read().replace("__DATA__", data)
+open("licensing/index.html","w",encoding="utf-8").write(page)
+print("brani", len(items), "| con testo", sum(1 for x in items if x["ly"]), "| senza player", [x["t"] for x in items if not x["yt"] and not x["sp"] and not x["u"]])
+print("senza testo:", [x["t"] for x in items if not x["ly"]])
