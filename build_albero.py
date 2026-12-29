@@ -5,6 +5,8 @@ ROOT=os.path.dirname(os.path.abspath(__file__))
 L=json.load(open(ROOT+'/catalogo/data.json'))
 # il singolo del 2018 si aggiunge dopo l'impaginazione, per non spostare gli altri frutti
 UNO=next(x for x in L if x['b']=='Vieni Signor Gesù' and x['d']=='2018-05-25'); L=[x for x in L if x is not UNO]
+# Cellule (2010, I Ragazzi di Amici): aggiunto dopo, in un posto libero, per non spostare gli altri frutti
+CEL=next(x for x in L if x['b']=='Cellule' and x['p']=='I Ragazzi di Amici'); L=[x for x in L if x is not CEL]
 REL={r['id']:r for r in json.load(open(ROOT+'/catalogo/releases.json'))}
 random.seed(7)
 W=4000; MID=W/2; HALF=1750
@@ -148,6 +150,15 @@ _v=UNO
 G[_v['a']]=[_v]; L.append(_v)
 F.append(dict(k='wp',t=_v['b'],s='Cantàmmo a Gesù!',d=_v['d'],y=frac(_v['d']),c='cat',c2='',z=1,img=_v['a'],u=_v['u'],au='',id='vieni-signor-gesu',x=_slot[0],yw=_slot[1],r=R[1]))
 print('cantammo',(_m['x'],_m['yw']),_slot)
+_y0=yy(2010.5); _x0=bx('pop',_y0); _r=R[1]
+_occ=placed+[(f['x'],f['yw'],f['r']) for f in F]
+for _dx,_dy in cand:
+    _x,_yw=_x0+_dx,_y0+_dy
+    if free(_x,_yw,_r,_occ): break
+else: raise SystemExit('nessun posto per Cellule')
+G[CEL['a']]=[CEL]; L.append(CEL)
+F.append(dict(k='',t='Cellule',s='I Ragazzi di Amici',d=CEL['d'],y=frac(CEL['d']),c='pop',c2='',z=1,img=CEL['a'],u=CEL['u'],au='',id='cellule',x=round(_x),yw=round(_yw),r=_r))
+print('cellule',round(_x),round(_yw))
 # rami: punti campionati (dal piede del tronco alla punta)
 br=[]
 for c,name,col,x in CATS:
