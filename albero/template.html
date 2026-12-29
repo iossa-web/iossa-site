@@ -15,19 +15,19 @@ t=localStorage.getItem('albero-theme')||(matchMedia('(prefers-color-scheme: ligh
 d.lang=l;d.dataset.theme=t;})();
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;600&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#14100f;--bg0:#14100f00;--ink:#f3efe4;--dim:#a99f93;--panel:#1d1715;--card:#241d1a;--line:#6b5f55;--soft:#3a302b;--wood:#5b4334;--year:#8a7a6c;--shadow:#000a;
 --c-terzi:#6fbf73;--c-dance:#35c4d7;--c-pop:#e9b44c;--c-chr:#9a90f5;--c-cat:#f3efe4;--c-nap:#e4572e;--c-mus:#c45ab3}
 :root[data-theme=day]{--bg:#f6f1e7;--bg0:#f6f1e700;--ink:#2a2320;--dim:#6f6458;--panel:#ede6d8;--card:#fffaf0;--line:#a8998a;--soft:#d6ccbd;--wood:#b89c81;--year:#8d7d6d;--shadow:#0003;
 --c-terzi:#2f8a43;--c-dance:#0c8299;--c-pop:#b0741a;--c-chr:#5a4fd0;--c-cat:#2f5d9e;--c-nap:#c23d18;--c-mus:#9c3490}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif}
 #view{position:fixed;inset:0;touch-action:none;cursor:grab;overflow:hidden}
 #view.drag{cursor:grabbing}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}
 #world svg{position:absolute;left:0;top:0;overflow:visible}
-button,a.b{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:40px;cursor:pointer;text-decoration:none}
+button,a.b{font:600 12px/1.2 "Montserrat",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:40px;cursor:pointer;text-decoration:none}
 .fr{position:absolute;border:0;border-radius:50%;background:var(--k) center/cover;box-shadow:0 0 0 3px var(--k),0 0 0 6px var(--k2),0 8px 20px var(--shadow);cursor:pointer;transition:opacity .8s,transform .8s cubic-bezier(.3,1.5,.5,1)}
 .fr.off{opacity:0;transform:scale(.2);pointer-events:none}
 .fr.nc{background:radial-gradient(circle at 35% 30%,var(--card),var(--wood));color:var(--ink);border-radius:50%}
@@ -37,9 +37,9 @@ button,a.b{font:inherit;color:var(--ink);background:var(--panel);border:1px soli
 .fr.dim.on::after{display:none}
 @media (prefers-reduced-motion:reduce){.fr.on::after{animation:none;opacity:.7}}
 .tx.rd{box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 60%,transparent),0 0 34px 8px color-mix(in srgb,var(--k) 35%,transparent);background:var(--card)}
-#guide{position:fixed;left:50%;top:86px;transform:translateX(-50%);width:min(360px,calc(100vw - 24px));padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 30px #0006;font-size:18px;line-height:1.3;text-align:center;z-index:30;display:none;cursor:pointer}
+#guide{position:fixed;left:50%;top:86px;transform:translateX(-50%);width:min(360px,calc(100vw - 24px));padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 30px #0006;font-size:15px;line-height:1.4;text-align:center;z-index:30;display:none;cursor:pointer}
 #guide.on{display:block}#guide p{margin:4px 0}
-.lab{position:absolute;width:220px;margin-left:-110px;text-align:center;font-size:21px;line-height:1.05;pointer-events:none;text-shadow:0 0 6px var(--bg),0 0 6px var(--bg),0 0 4px var(--bg);transition:opacity .8s}
+.lab{position:absolute;width:220px;margin-left:-110px;text-align:center;font:600 17px/1.15 "Hanken Grotesk",system-ui,sans-serif;pointer-events:none;text-shadow:0 0 6px var(--bg),0 0 6px var(--bg),0 0 4px var(--bg);transition:opacity .8s}
 .tx{position:absolute;font-size:25px;line-height:1.3;transition:opacity 1s;pointer-events:none;text-shadow:0 0 10px var(--bg),0 0 6px var(--bg)}
 .tx{padding:8px 12px;margin:-8px -12px;box-sizing:content-box;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:18px;box-shadow:0 0 22px 8px color-mix(in srgb,var(--bg) 80%,transparent)}
 .ln{transition:opacity .6s}.ln.hi{opacity:1;stroke-width:7px}#world.flt .ln{opacity:.12}
@@ -52,31 +52,31 @@ button,a.b{font:inherit;color:var(--ink);background:var(--panel);border:1px soli
 #intro{position:fixed;left:0;right:0;top:0;text-align:center;padding:58px 16px 60px;background:linear-gradient(var(--bg) 55%,var(--bg0));z-index:3}
 #home{position:fixed;left:12px;top:8px;z-index:6;line-height:0}#home img{height:34px;width:auto;display:block}:root[data-theme=day] #home img{filter:brightness(0)}
 #prefs{position:fixed;right:8px;top:8px;z-index:6;display:flex;gap:4px}
-#prefs button{font-size:14px;min-width:34px;height:28px;padding:0 8px;border-color:var(--soft)}
+#prefs button{font-size:12px;min-width:34px;height:28px;padding:0 8px;border-color:var(--soft)}
 #prefs button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
 #intro h1{font:800 clamp(22px,3.8vw,38px)/1.2 "Montserrat",system-ui,sans-serif;letter-spacing:.01em;max-width:20em;margin:0 auto 16px}
-#intro button{font-size:19px;padding:9px 22px;margin:4px}
+#intro button{font-size:13px;padding:12px 24px;margin:4px}
 #legend{position:fixed;left:8px;right:8px;top:44px;display:none;gap:4px;z-index:3;overflow-x:auto;scrollbar-width:none}
 #legend button{white-space:nowrap;flex:none}#legend button:first-child{margin-left:auto}#legend button:last-child{margin-right:auto}
-#legend button{font-size:17px;padding:3px 14px;border-color:var(--line)}
+#legend button{font-size:12px;padding:7px 14px;border-color:var(--line)}
 #legend button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .fr.dim{filter:grayscale(1) brightness(.4);opacity:.45;box-shadow:0 0 0 2px var(--line)}.lab.dim{opacity:.25}
 :root[data-theme=day] .fr.dim{filter:grayscale(1) brightness(1.25);opacity:.3}
-#hint{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(340px,calc(100vw - 32px));padding:10px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 30px #0006;font-size:17px;line-height:1.3;text-align:center;z-index:30;opacity:0;pointer-events:none;transition:opacity .6s}#hint p{margin:3px 0}#hint.on{opacity:.97;pointer-events:auto}
-.tip{display:none;position:absolute;width:420px;margin-left:-210px;text-align:center;font-style:italic;font-size:38px;pointer-events:none;text-shadow:0 0 10px var(--bg),0 0 8px var(--bg);transition:opacity 1s}.tip.off{opacity:0}
+#hint{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(340px,calc(100vw - 32px));padding:10px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 30px #0006;font-size:15px;line-height:1.35;text-align:center;z-index:30;opacity:0;pointer-events:none;transition:opacity .6s}#hint p{margin:3px 0}#hint.on{opacity:.97;pointer-events:auto}
+.tip{display:none;position:absolute;width:420px;margin-left:-210px;text-align:center;font:800 28px/1.15 "Montserrat",system-ui,sans-serif;letter-spacing:.02em;pointer-events:none;text-shadow:0 0 10px var(--bg),0 0 8px var(--bg);transition:opacity 1s}.tip.off{opacity:0}
 #fol{position:absolute;left:0;top:0;pointer-events:none}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--soft);display:none}
 #ctl{display:flex;align-items:center;gap:5px;max-width:900px;margin:0 auto}
 #ctl>button{font-size:19px;line-height:1;width:38px;height:36px;flex:none}
 #snd:not(.on){opacity:.5;text-decoration:line-through}
 #years{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
-#years button{font-size:15px;padding:5px 9px;white-space:nowrap;border-color:transparent;background:none;color:var(--dim)}
+#years button{font-size:12px;padding:7px 9px;letter-spacing:.04em;white-space:nowrap;border-color:transparent;background:none;color:var(--dim)}
 #years button.on{border-color:var(--line);color:var(--ink)}
 #card{position:fixed;left:50%;bottom:68px;transform:translateX(-50%);z-index:5;width:min(440px,calc(100% - 16px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:none;gap:12px;align-items:center}
 #card img{width:76px;height:76px;border-radius:10px;object-fit:cover}
-#card div{flex:1;min-width:0;font-size:17px;line-height:1.15}
-#card b{font-size:21px;font-weight:600;display:block}
-#card a{display:inline-block;margin-top:6px;padding:3px 14px;font-size:16px}
+#card div{flex:1;min-width:0;font:400 15px/1.3 "Hanken Grotesk",system-ui,sans-serif}
+#card b{font:800 16px/1.2 "Montserrat",system-ui,sans-serif;display:block;margin-bottom:2px}
+#card a{display:inline-block;margin-top:8px;padding:6px 14px;font-size:11px}
 #card>button{align-self:flex-start;width:28px;height:28px}
 body{user-select:none;-webkit-user-select:none}
 </style>
@@ -124,7 +124,7 @@ D.links.forEach(([a,b,k],n)=>{const A=D.f[a],B=D.f[b],dx=B.x-A.x,dy=B.yw-A.yw,s2
 D.br.forEach((b,i)=>{let d='';for(let y=B-90;y>B-640;y-=20){const x=M+Math.sin((B-y)/85+i*.9)*(70-(B-y)*.07);d+=(d?' L':'M')+x.toFixed(0)+','+y}
   s+=`<linearGradient id="t${i}" gradientUnits="userSpaceOnUse" x1="0" y1="${B-640}" x2="0" y2="${B-90}"><stop offset="0" style="stop-color:${col[b.c]};stop-opacity:0"/><stop offset=".45" style="stop-color:${col[b.c]};stop-opacity:.5"/><stop offset="1" style="stop-color:${col[b.c]};stop-opacity:0"/></linearGradient><path d="${d}" fill="none" stroke="url(#t${i})" stroke-width="4" stroke-linecap="round"/>`});
 s+='</g>';
-D.years.forEach(([y,v])=>{s+=`<text x="${Math.max(120,M-Math.max(420,1750*Math.min(1,(D.H-v)/D.H*1.75+.04)**.85+230))}" y="${v}" text-anchor="middle" font-size="40" font-style="italic" style="fill:var(--year);paint-order:stroke;stroke:var(--bg);stroke-width:10px" class="yr" data-v="${v}">${y}</text>`});
+D.years.forEach(([y,v])=>{s+=`<text x="${Math.max(120,M-Math.max(420,1750*Math.min(1,(D.H-v)/D.H*1.75+.04)**.85+230))}" y="${v}" text-anchor="middle" font-size="34" font-weight="600" style="font-family:Montserrat,system-ui,sans-serif;letter-spacing:.06em;fill:var(--year);paint-order:stroke;stroke:var(--bg);stroke-width:10px" class="yr" data-v="${v}">${y}</text>`});
 {const b=(()=>{const xs=D.f.flatMap(f=>[f.x-f.r,f.x+f.r]).concat(D.txt.flatMap(t=>[t.x,t.x+t.w]),D.br.map(b=>b.p[b.p.length-1][0]));return[Math.min(...xs)-140,Math.min(...D.br.map(b=>b.last))-250,Math.max(...xs)+140,D.H+10]})();
   s+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" rx="60" fill="none" style="stroke:var(--line)" stroke-width="5" vector-effect="non-scaling-stroke"/>`}
 world.innerHTML=s+'</svg>';world.querySelector('svg').style.position='absolute';
