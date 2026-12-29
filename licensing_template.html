@@ -105,7 +105,7 @@ function scPlay(f,x){
   const e=document.createElement('iframe');e.id='scx';e.allow='autoplay';e.tabIndex=-1;e.setAttribute('aria-hidden','true');
   e.setAttribute('sandbox','allow-scripts allow-same-origin');
   e.style.cssText='position:fixed;left:-9999px;top:0;width:300px;height:166px;border:0';
-  e.src='https://w.soundcloud.com/player/?url='+encodeURIComponent('https://soundcloud.com/iossaofficial/'+atob(x.sc))+'&auto_play=true';
+  e.src='https://w.soundcloud.com/player/?url='+encodeURIComponent('https://api.soundcloud.com/'+atob(x.sc))+'&auto_play=true';
   document.body.appendChild(e);
     const w=scW=SC.Widget(e),E=SC.Widget.Events;
     w.bind(E.READY,()=>{w.getDuration(d=>dur=d);w.play()});
