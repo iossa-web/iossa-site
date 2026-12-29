@@ -85,6 +85,7 @@ Al Hijo de David|Iossa, Cantàmmo a Gesù! & Vivencias Música|lat|ES|procession
 Dime Solo una Palabra|Iossa & Jonatan Narváez|lat|ES|healing, faith, plea, quiet|_Je_DNKA-4A|
 M' Shalem (Fulfilled in You)|Iossa & Cantàmmo a Gesù!|pop|EN|fulfilment, cross, passion||
 Alleluia (Praise the Lord)|Iossa & Cantàmmo a Gesù!|pop|EN|praise, worship||
+Aleluya (Alaba al Señor)|Iossa & Cantàmmo a Gesù!|lat|ES|praise, worship||
 M' Shalem (Todo Se Cumple en Ti)|Iossa & Cantàmmo a Gesù!|lat|ES|fulfilment, cross, passion|||M Shalem - Todo se cumple en ti
 M' Shalem|Iossa & Cantàmmo a Gesù!|msh|IT|fulfilment, cross, passion|0RWgdugwWb0|
 La fede di Maria|Cantàmmo a Gesù!|msh|IT|Mary, faith, sorrow|fVXHz4BpW_Y|La fede di maria musical version
