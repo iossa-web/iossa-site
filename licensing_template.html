@@ -40,6 +40,10 @@ select option{color:#000}
 .ly{white-space:pre-wrap;margin:12px 0 0 58px;color:var(--txt);font-size:.92rem}
 .fr{margin:12px 0 0}
 .fr audio{width:100%}
+.sc{display:flex;gap:10px;align-items:center}
+.scb{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--cream);cursor:pointer}
+.scr{flex:1;accent-color:var(--gold)}
+.sct{font-size:.8rem;min-width:80px;text-align:right}
 .fr iframe{width:100%;border:0;border-radius:8px}
 .fr .yt{aspect-ratio:16/9;height:auto;max-width:520px}
 footer{padding:44px 0 60px}
@@ -89,7 +93,29 @@ function draw(){
  $('#list').innerHTML=out||'<p>No tracks found.</p>';
  $('#n').textContent=r.length+' tracks';
 }
-function stop(){document.querySelectorAll('.fr').forEach(f=>f.remove());document.querySelectorAll('.pl').forEach(b=>b.textContent='▶')}
+// audio SoundCloud: motore nascosto, comandi della pagina
+let scW=null,scApi=null;
+function scLib(){return scApi||(scApi=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://w.soundcloud.com/player/api.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)}))}
+function scOff(){const e=document.getElementById('scx');if(e)e.remove();scW=null}
+function mmss(ms){const t=Math.floor(ms/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function scPlay(f,x){
+  const b=f.querySelector('.scb'),r=f.querySelector('.scr'),n=f.querySelector('.sct');let dur=0;
+  const e=document.createElement('iframe');e.id='scx';e.allow='autoplay';e.tabIndex=-1;e.setAttribute('aria-hidden','true');
+  e.setAttribute('sandbox','allow-scripts allow-same-origin');
+  e.style.cssText='position:fixed;left:-9999px;top:0;width:300px;height:166px;border:0';
+  e.src='https://w.soundcloud.com/player/?url='+encodeURIComponent('https://soundcloud.com/iossaofficial/'+atob(x.sc))+'&auto_play=true';
+  document.body.appendChild(e);
+  scLib().then(()=>{if(!e.isConnected)return;const w=scW=SC.Widget(e),E=SC.Widget.Events;
+    w.bind(E.READY,()=>{w.getDuration(d=>dur=d);w.play()});
+    w.bind(E.PLAY,()=>{b.textContent='❚❚';w.getDuration(d=>dur=d)});
+    w.bind(E.PAUSE,()=>b.textContent='▶');
+    w.bind(E.FINISH,()=>b.textContent='▶');
+    w.bind(E.PLAY_PROGRESS,p=>{r.value=p.relativePosition*1000;n.textContent=mmss(p.currentPosition)+(dur?' / '+mmss(dur):'')});
+    b.onclick=()=>w.toggle();
+    r.onchange=()=>{if(dur)w.seekTo(dur*r.value/1000)};
+  }).catch(()=>{n.textContent='Audio unavailable'});
+}
+function stop(){scOff();document.querySelectorAll('.fr').forEach(f=>f.remove());document.querySelectorAll('.pl').forEach(b=>b.textContent='▶')}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button'); if(!b) return;
  const d=b.dataset, get=id=>D.items.find(x=>x.id===id);
@@ -98,8 +124,9 @@ document.addEventListener('click',e=>{
  else if(d.t){$('#th').value=d.t;draw();scrollTo({top:$('.bar').offsetTop})}
  else if(d.p){const x=get(d.p), was=b.textContent==='■'; stop(); if(was) return;
   b.textContent='■'; const f=document.createElement('div'); f.className='fr';
-  f.innerHTML=x.au?`<audio controls autoplay controlslist="nodownload" oncontextmenu="return false" src="audio/${x.id}.mp3"></audio>`:x.sc?`<iframe sandbox="allow-scripts allow-same-origin allow-presentation" height="166" allow="autoplay" title="${esc(x.t)}" src="https://w.soundcloud.com/player/?url=${encodeURIComponent('https://soundcloud.com/iossaofficial/'+atob(x.sc))}&auto_play=true&show_comments=false"></iframe>`:x.yt?`<iframe sandbox="allow-scripts allow-same-origin allow-presentation" class="yt" src="https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="${esc(x.t)}"></iframe>`
+  f.innerHTML=x.au?`<audio controls autoplay controlslist="nodownload" oncontextmenu="return false" src="audio/${x.id}.mp3"></audio>`:x.sc?`<div class="sc"><button class="scb">❚❚</button><input class="scr" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="sct">0:00</span></div>`:x.yt?`<iframe sandbox="allow-scripts allow-same-origin allow-presentation" class="yt" src="https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="${esc(x.t)}"></iframe>`
    :`<iframe sandbox="allow-scripts allow-same-origin allow-presentation" height="352" src="https://open.spotify.com/embed/album/${x.sp}" allow="encrypted-media" loading="lazy" title="${esc(x.t)}"></iframe>`;
+  if(x.sc&&!x.au) scPlay(f,x);
   b.closest('.tr').appendChild(f)}
  else if(d.ly){const a=b.closest('.tr'), o=a.querySelector('.ly'); if(o){o.remove();return} const p=document.createElement('div');p.className='ly';p.textContent=get(d.ly).ly;a.appendChild(p)}
  else if(d.cp){navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+'#'+d.cp).then(()=>b.textContent='Copied')}
