@@ -83,6 +83,8 @@ Shalom Lakh Miryam|Iossa & Cantàmmo a Gesù!|cag|HE|Mary, Hebrew, ancient, sacr
 Al Figlio di Davide|Iossa, Cantàmmo a Gesù! & Vivencias Música|cag|IT|procession, hosanna, crowd, Holy Week|togrKh0E__s|
 Al Hijo de David|Iossa, Cantàmmo a Gesù! & Vivencias Música|lat|ES|procession, hosanna, crowd, Holy Week|3u55A4svy-Y|
 Dime Solo una Palabra|Iossa & Jonatan Narváez|lat|ES|healing, faith, plea, quiet|_Je_DNKA-4A|
+M' Shalem (Fulfilled in You)|Iossa & Cantàmmo a Gesù!|pop|EN|fulfilment, cross, passion||
+Alleluia (Praise the Lord)|Iossa & Cantàmmo a Gesù!|pop|EN|praise, worship||
 M' Shalem (Todo Se Cumple en Ti)|Iossa & Cantàmmo a Gesù!|lat|ES|fulfilment, cross, passion|||M Shalem - Todo se cumple en ti
 M' Shalem|Iossa & Cantàmmo a Gesù!|msh|IT|fulfilment, cross, passion|0RWgdugwWb0|
 La fede di Maria|Cantàmmo a Gesù!|msh|IT|Mary, faith, sorrow|fVXHz4BpW_Y|La fede di maria musical version
@@ -101,7 +103,7 @@ Abbà è con me|Cantàmmo a Gesù!|ral|IT|father, comfort, childhood|T8naG51UH1U
 MSH = ["Anima Christi|adoration, soul","Benedizione|blessing, ending","Deposizione|burial, mourning","Dolce Il Chiodo|cross, sorrow","Ecco Il Mio Servo|servant, suffering","Gesù Gesù Yeshua|name, plea","Getsemani|agony, night, fear","Il Canto Delle Donne Piangenti|lament, women","La Pasqua Dell'Agnello|Passover, supper","O Nazareno|trial, crowd","O Rex Iudaeorum|mockery, king, Latin","Patibulum|cross, execution","Prima Caduta|fall, exhaustion","Seconda Caduta|fall, perseverance","Terza Caduta|fall, collapse","Quest'Uomo Chi è|identity, question","Sia Crocifisso|trial, mob, tension","Ti Adoriamo Cristo|adoration, cross","Tutto è Compiuto|death, fulfilment, silence"]
 UNRELEASED = [("My Lighthouse","guidance, storm, light, safety"),("Red","sacrifice, blood, love"),("Lost Then Found","lost, return, redemption"),("I Choose You","choice, commitment, love"),("I See You","being seen, compassion, loneliness"),("Learning Love","growth, forgiveness, love"),("Tomorrow Needs You","hope, staying, future, purpose"),("Trust In Me","trust, fear, reassurance"),("Jesus The Great I AM","identity, majesty, finale")]
 SELECTED = ["Come to My Table","As My Body Breaks","Born to You","The Masterpiece","Already Loved","Eden (In the Beginning)","I Stand Alone","Italy","Life Will Always Shine","War of Love","Do You Want to Be Healed?"]
-SECTIONS = [("jtg","Jesus The Great I AM"),("tri","Trinity Trilogy"),("sel","Selected For Film"),("new","New · unreleased"),("cag","Cantàmmo a Gesù!"),("msh","M’ Shalem · Passion musical"),("ral","Rallégrati! · Nativity musical"),("lwas","Life Will Always Shine"),("solo","Iossa · singles"),("lat","En español"),("demo","Demos · in production")]
+SECTIONS = [("jtg","Jesus The Great I AM"),("sel","Selected For Film"),("es","En español"),("demo","Demos · in production"),("pop","Contemporary pop"),("nap","Neapolitan"),("cag","Cantàmmo a Gesù!"),("msh","M’ Shalem · Passion musical"),("ral","Rallégrati! · Nativity musical"),("tri","Trinity Trilogy")]
 LANG = {"EN":"English","ES":"Spanish","IT":"Italian","NAP":"Neapolitan","HE":"Hebrew"}
 # inediti: percorso privato SoundCloud codificato (non compare in chiaro nel repository)
 PRIVATE = [('Italy', 'Iossa & Tiberio Gracco', 'sel', 'EN', 'emigration, homeland, journey, Jonah, Pinocchio, prophet', 'dHJhY2tzLzIyNjI2ODIwODg/c2VjcmV0X3Rva2VuPXMtc2s5U3RUVm1rNXc=', 0, "An emigrant's homeland tribute, layered through the journey of Pinocchio, a modern metaphor of the Biblical story of the prophet Jonah."), ('Madre del Canto Nuevo', 'Iossa & Sofia di Tommaso', 'new', 'ES', 'Virgin Mary, aire de zamba, classical guitar, duet', 'dHJhY2tzLzI0NjY2NjE1NjY/c2VjcmV0X3Rva2VuPXMtMUpVdE42eUhmdDg=', 0, ''), ('Con Vos Mi Jesús', 'Iossa', 'new', 'ES', 'evangelisation, uplifting, youth, mission', 'dHJhY2tzLzI0MTExOTE4MDM/c2VjcmV0X3Rva2VuPXMteWdiVEpxVTk3VHk=', 0, "Inspired by Pope Leo XIV's visit to Argentina."), ('By the River', 'Graceful Movement feat. Iossa', 'demo', 'EN', 'river', 'dHJhY2tzLzEyNzA1ODE2MDQ/c2VjcmV0X3Rva2VuPXMtajBqb2NwMUpUaEE=', 1, ''), ('Isaiah 65, 17 (The Song of Hope)', 'GMJ & Iossa', 'demo', 'EN', 'hope, prophecy, new creation', 'dHJhY2tzLzkwOTE0NjI1Nz9zZWNyZXRfdG9rZW49cy1sM2t0WmZSVVpUTg==', 1, ''), ('The Covenant', 'Iossa', 'demo', 'EN', 'covenant, promise', 'dHJhY2tzLzE4MDI5MjcwODg/c2VjcmV0X3Rva2VuPXMtUXdLSk5xak5valQ=', 1, ''), ('Your Love Makes Me Dream', 'Iossa with Roger Ryan', 'demo', 'EN', 'love, dream', 'dHJhY2tzLzE0MjI2OTg0OTE/c2VjcmV0X3Rva2VuPXMtR2FBU3RQMGltd0E=', 1, ''), ('El Amor No Es Amado', 'Iossa', 'demo', 'ES', 'urban, Latin, collaboration, semi-instrumental', 'dHJhY2tzLzE4MDI4MTc1ODg/c2VjcmV0X3Rva2VuPXMtMUtoVXpNcjJad2Q=', 1, 'Semi-instrumental demo for Latin American Christian urban music: chorus sung by Iossa, verses left open for rappers and other collaborating artists.'), ('El Que Viene de Arriba', 'Iossa', 'demo', 'ES', 'urban, Latin, collaboration, semi-instrumental', 'dHJhY2tzLzE4MDI5MDQ1NjQ/c2VjcmV0X3Rva2VuPXMtY2psZnU2YTFLOHU=', 1, 'Semi-instrumental demo for Latin American Christian urban music: chorus sung by Iossa, verses left open for rappers and other collaborating artists.'), ('De Que Te Quejas', 'Iossa', 'demo', 'ES', 'urban, Latin, collaboration, semi-instrumental', 'dHJhY2tzLzE4MDI5MTc1NTQ/c2VjcmV0X3Rva2VuPXMtU2NTRFVGSlJvS3M=', 1, 'Semi-instrumental demo for Latin American Christian urban music: chorus sung by Iossa, verses left open for rappers and other collaborating artists.')]
@@ -167,6 +169,19 @@ for x in items:
         x["note"] = NOTES[x["t"]]
     if x["t"] == "Eden (In the Beginning)":
         x["sc"] = "dHJhY2tzLzIyNjI2ODE0NzM="
+# brani di Dean non ancora pubblicati: suonano dalla playlist privata (posizione nella playlist)
+SET_JTG = 'cGxheWxpc3RzLzIxMDcxMTg1Mzk/c2VjcmV0X3Rva2VuPXMtWUh1NnplSUJsVHo='
+POS = {"My Lighthouse":0,"Red":1,"Lost Then Found":2,"I Choose You":3,"I See You":4,"Learning Love":5,"Tomorrow Needs You":6,"Trust In Me":7,"Jesus The Great I AM":12}
+for x in items:
+    if x["s"]=="jtg" and x["t"] in POS: x.update(sc=SET_JTG, n=POS[x["t"]])
+# smistamento delle sezioni
+for x in items:
+    s0,l=x["s"],x["l"]
+    if s0 in ("jtg","sel","tri","demo"): continue
+    if l=="ES": x["s"]="es"
+    elif s0 in ("msh","ral"): continue
+    elif l=="NAP" or (l=="IT" and s0=="solo"): x["s"]="nap"
+    elif l=="EN": x["s"]="pop"
 order = [s for s,_ in SECTIONS]
 items.sort(key=lambda x: order.index(x["s"]))
 seen = {}

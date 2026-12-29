@@ -115,7 +115,7 @@ const card=x=>`<article class="tr" id="t-${x.id}"><div class="row">
 ${x.note?`<div class="nt">${esc(x.note)}</div>`:''}${x.u&&!x.sc?'<div class="nt">Private listening link on request.</div>':''}${x.img?`<img class="cv" src="${x.img}" alt="" loading="lazy">`:''}<div>${x.th.map(t=>`<button class="tag" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
 <div class="ac">${x.ly?`<button data-ly="${x.id}">Lyrics</button>`:''}<a href="mailto:info.iossa@gmail.com?subject=${encodeURIComponent('Licensing: '+x.t)}&body=${encodeURIComponent('Track: '+x.t+'\nhttps://www.iossa.me/licensing/#'+x.id+'\n\nProject:\nUse:\nTerritory and term:\n')}">Request license</a><button data-cp="${x.id}">Copy link</button></div>
 </div></div></article>`;
-const open=new Set(['jtg','tri','sel','new']);
+const open=new Set(['jtg','sel','es']);
 let shown=D.items;
 function draw(){
  const q=norm($('#q').value).split(/\s+/).filter(Boolean), l=$('#l').value, th=$('#th').value, fv=Object.keys(F).map(k=>[F[k],$('#'+k).value]).filter(p=>p[1]);
@@ -164,7 +164,7 @@ function scPlay(x){
   e.src='https://w.soundcloud.com/player/?url='+encodeURIComponent('https://api.soundcloud.com/'+atob(x.sc))+'&auto_play=true';
   document.body.appendChild(e);
   const w=scW=SC.Widget(e),E=SC.Widget.Events,ok=()=>scW===w;let d=0;
-  w.bind(E.READY,()=>{w.getDuration(v=>d=v/1000);w.play()});
+  w.bind(E.READY,()=>{if(x.n!=null)w.skip(x.n);w.getDuration(v=>d=v/1000);w.play()});
   w.bind(E.PLAY,()=>{if(ok()){state(true);w.getDuration(v=>d=v/1000)}});
   w.bind(E.PAUSE,()=>ok()&&state(false));
   w.bind(E.FINISH,()=>ok()&&step(1));
