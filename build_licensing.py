@@ -169,11 +169,6 @@ for x in items:
         x["note"] = NOTES[x["t"]]
     if x["t"] == "Eden (In the Beginning)":
         x["sc"] = "dHJhY2tzLzIyNjI2ODE0NzM="
-# brani di Dean non ancora pubblicati: suonano dalla playlist privata (posizione nella playlist)
-SET_JTG = 'cGxheWxpc3RzLzIxMDcxMTg1Mzk/c2VjcmV0X3Rva2VuPXMtWUh1NnplSUJsVHo='
-POS = {"My Lighthouse":0,"Red":1,"Lost Then Found":2,"I Choose You":3,"I See You":4,"Learning Love":5,"Tomorrow Needs You":6,"Trust In Me":7,"Jesus The Great I AM":12}
-for x in items:
-    if x["s"]=="jtg" and x["t"] in POS: x.update(sc=SET_JTG, n=POS[x["t"]])
 # smistamento delle sezioni
 for x in items:
     s0,l=x["s"],x["l"]
