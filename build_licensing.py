@@ -17,8 +17,8 @@ Tu Amor|Iossa & Dean Mark Hilario Enoza|tri|ES|renewal, love, joy|D1EEUYjKk3Q|Ou
 Il Capolavoro|Iossa & Dean Mark Hilario Enoza|tri|IT|identity, worth, creation|KphCIEq-mdw|Masterpiece
 Già Amato|Iossa & Dean Mark Hilario Enoza|tri|IT|acceptance, love, identity|u1xga1Qm_to|Already Loved
 Il Tuo Amor|Iossa & Dean Mark Hilario Enoza|tri|IT|renewal, love, joy|RfjHMvWTgqY|Outpour
-Eden (In the Beginning)|Tiberio Gracco|sel|EN|creation, beginning, innocence, nature|flScdEM4uDA|
-I Stand Alone|Tiberio Gracco|sel|EN|solitude, courage, resilience, struggle|rzcQn4ZGD2o|
+Eden (In the Beginning)|Tiberio Gracco|sel|EN|fall, Adam, deceit, pain, hope|flScdEM4uDA|
+I Stand Alone|Tiberio Gracco|sel|EN|Gethsemane, agony, abandonment, Jesus, solitude|rzcQn4ZGD2o|
 Life Will Always Shine|Iossa|lwas|EN|hope, light, overcoming, finale|jRGRdrIjQqY|
 The Price|Iossa|lwas|EN|cost, sacrifice, choice|nhoxezcJ5NM|
 War of Love|Iossa|lwas|EN|battle, love, conflict, determination|gFXzKchtMSA|
@@ -158,6 +158,15 @@ FR = json.JSONDecoder().raw_decode(D0[D0.index("const D=")+8:])[0]["f"]
 for x in items:
     if x["t"] in COVERS:
         x["img"] = next((f["img"] for f in FR if key(f["t"]) == key(COVERS[x["t"]])), "")
+# presentazioni scritte dall'artista (SoundCloud)
+NOTES = {"Eden (In the Beginning)": "The fall of the first man: deceit, pain, and hope through brokenness, as told by centuries-old Adam.",
+ "I Stand Alone": "A peek into the Holy Hour: the agony of Jesus in the garden of Gethsemane, his feeling of abandonment."}
+INTRO = {"sel": "A collaboration and fusion between Japanese haiku poetry, Mediterranean and American culture and Christian music. The cinematic flare is palpable, as well as the weight of loneliness of the protagonist of the song."}
+for x in items:
+    if x["t"] in NOTES:
+        x["note"] = NOTES[x["t"]]
+    if x["t"] == "Eden (In the Beginning)":
+        x["sc"] = "ZWRlbg=="
 order = [s for s,_ in SECTIONS]
 items.sort(key=lambda x: order.index(x["s"]))
 seen = {}
@@ -169,7 +178,7 @@ for x in items:
 os.makedirs("licensing", exist_ok=True)
 json.dump({x["t"]:x["ly"] for x in items if x["ly"]}, open(store,"w",encoding="utf-8"), ensure_ascii=False, indent=0)
 
-data = json.dumps({"items":items,"sections":SECTIONS,"lang":LANG}, ensure_ascii=False).replace("</","<\\/")
+data = json.dumps({"items":items,"sections":SECTIONS,"intro":INTRO,"lang":LANG}, ensure_ascii=False).replace("</","<\\/")
 page = open("licensing_template.html", encoding="utf-8").read().replace("__DATA__", data)
 open("licensing/index.html","w",encoding="utf-8").write(page)
 print("brani", len(items), "| con testo", sum(1 for x in items if x["ly"]), "| senza player", [x["t"] for x in items if not x["yt"] and not x["sp"] and not x["u"]])

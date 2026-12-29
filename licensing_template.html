@@ -89,23 +89,25 @@ function draw(){
  let r=D.items.filter(x=>q.every(w=>x.h.includes(w))&&(!l||x.l===l)&&(!th||x.th.includes(th)));
  let out='';
  if(!all&&!filtering){r=r.filter(x=>x.sel).sort((a,b)=>a.sel-b.sel); out='<h2>Selected</h2>'+r.map(card).join('');}
- else D.sections.forEach(([k,n])=>{const s=r.filter(x=>x.s===k); if(s.length) out+=`<h2>${esc(n)}</h2>`+s.map(card).join('');});
+ else D.sections.forEach(([k,n])=>{const s=r.filter(x=>x.s===k); if(s.length) out+=`<h2>${esc(n)}</h2>${D.intro[k]?`<p class="nt">${esc(D.intro[k])}</p>`:''}`+s.map(card).join('');});
  $('#list').innerHTML=out||'<p>No tracks found.</p>';
  $('#n').textContent=r.length+' tracks';
 }
 // audio SoundCloud: motore nascosto, comandi della pagina
 let scW=null,scApi=null;
 function scLib(){return scApi||(scApi=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://w.soundcloud.com/player/api.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)}))}
+scLib().catch(()=>{});
 function scOff(){const e=document.getElementById('scx');if(e)e.remove();scW=null}
 function mmss(ms){const t=Math.floor(ms/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 function scPlay(f,x){
   const b=f.querySelector('.scb'),r=f.querySelector('.scr'),n=f.querySelector('.sct');let dur=0;
+  scLib().then(()=>{if(!f.isConnected)return;
   const e=document.createElement('iframe');e.id='scx';e.allow='autoplay';e.tabIndex=-1;e.setAttribute('aria-hidden','true');
   e.setAttribute('sandbox','allow-scripts allow-same-origin');
   e.style.cssText='position:fixed;left:-9999px;top:0;width:300px;height:166px;border:0';
   e.src='https://w.soundcloud.com/player/?url='+encodeURIComponent('https://soundcloud.com/iossaofficial/'+atob(x.sc))+'&auto_play=true';
   document.body.appendChild(e);
-  scLib().then(()=>{if(!e.isConnected)return;const w=scW=SC.Widget(e),E=SC.Widget.Events;
+    const w=scW=SC.Widget(e),E=SC.Widget.Events;
     w.bind(E.READY,()=>{w.getDuration(d=>dur=d);w.play()});
     w.bind(E.PLAY,()=>{b.textContent='❚❚';w.getDuration(d=>dur=d)});
     w.bind(E.PAUSE,()=>b.textContent='▶');
