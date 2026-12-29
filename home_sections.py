@@ -137,6 +137,7 @@ S = dict(
            "Leí la Biblia para el canal de YouTube de Don Michele Madonna e hice videos y bandas sonoras para el Servizio Nuove Forme di Evangelizzazione de la Arquidiócesis de Nápoles."),
     listen=P("Listen", "Ascolta", "Escuchar"),
     visit=P("Visit", "Visita", "Visitar"),
+    ch_lic=P("Pick a song for your film", "Scegli una canzone per il tuo film", "Elegí una canción para tu película"),
     ch_cta=P("Tell me about your project", "Parlami del tuo progetto", "Contame tu proyecto"),
 
     bd_t=P("Iossa Live Band", "Iossa Live Band", "Iossa Live Band"),
@@ -279,7 +280,7 @@ def christian(L, simg, V):
         f'<div class="chaps"><details class="chap"><summary>{tr(S["imp_t"])}</summary><div class="imp">'
         f'<ul class="facts">{facts}</ul></div></details>'
         f'<details class="chap"><summary>{tr(S["of_t"])}</summary><div class="offer"><ul class="offers">{offers}</ul></div></details></div>'
-        f'<div class="btns">{ask("christian", "ch_cta")}</div></div></section>'
+        f'<div class="btns">{ask("christian", "ch_cta")}<a class="btn" href="/licensing/">{tr(S["ch_lic"])}</a></div></div></section>'
     )
 
 
