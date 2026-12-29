@@ -47,6 +47,7 @@ select option{color:#000}
 .fr iframe{width:100%;border:0;border-radius:8px}
 .fr .yt{aspect-ratio:16/9;height:auto;max-width:520px}
 footer{padding:44px 0 60px}
+.nt a{color:inherit;text-decoration:underline}
 </style></head><body>
 <header class="w">
 <a href="/"><img src="/assets/iossa-wordmark.svg" alt="Iossa"></a>
@@ -88,7 +89,7 @@ function draw(){
  let r=D.items.filter(x=>q.every(w=>x.h.includes(w))&&(!l||x.l===l)&&(!th||x.th.includes(th)));
  let out='';
  if(un) r=r.filter(x=>x.u);
- D.sections.forEach(([k,n])=>{const s=r.filter(x=>x.s===k); if(s.length) out+=`<h2>${esc(n)}</h2>${D.intro[k]?`<p class="nt">${esc(D.intro[k])}</p>`:''}`+s.map(card).join('');});
+ D.sections.forEach(([k,n])=>{const s=r.filter(x=>x.s===k); if(s.length) out+=`<h2>${esc(n)}</h2>${D.intro[k]?`<p class="nt">${D.intro[k]}</p>`:''}`+s.map(card).join('');});
  $('#list').innerHTML=out||'<p>No tracks found.</p>';
  $('#n').textContent=r.length+' tracks';
 }
