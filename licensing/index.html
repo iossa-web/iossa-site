@@ -112,7 +112,7 @@ const meta=x=>[x.g,(x.mood||[]).join(', '),x.tempo&&(x.tempo+(x.bpm?' '+x.bpm+' 
 const card=x=>`<article class="tr" id="t-${x.id}"><div class="row">
 <button class="pl" data-p="${x.id}" aria-label="Play ${esc(x.t)}" ${x.au||x.yt||x.sp||x.sc?'':'disabled'}>▶</button><div>
 <div class="t">${esc(x.t)}${x.u?'<span class="tag un">Unreleased</span>':''}${x.demo?'<span class="tag un">Demo</span>':''}</div><div class="m">${esc(x.a)} · ${D.lang[x.l]}</div>${meta(x)?`<div class="m">${esc(meta(x))}</div>`:''}
-${x.note?`<div class="nt">${esc(x.note)}</div>`:''}${x.u&&!x.sc?'<div class="nt">Private listening link on request.</div>':''}${x.img?`<img class="cv" src="${x.img}" alt="" loading="lazy">`:''}<div>${x.th.map(t=>`<button class="tag" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+${x.note?`<div class="nt">${esc(x.note)}</div>`:''}${x.u&&!x.sc&&!x.au?'<div class="nt">Private listening link on request.</div>':''}${x.img?`<img class="cv" src="${x.img}" alt="" loading="lazy">`:''}<div>${x.th.map(t=>`<button class="tag" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
 <div class="ac">${x.ly?`<button data-ly="${x.id}">Lyrics</button>`:''}<a href="mailto:info.iossa@gmail.com?subject=${encodeURIComponent('Licensing: '+x.t)}&body=${encodeURIComponent('Track: '+x.t+'\nhttps://www.iossa.me/licensing/#'+x.id+'\n\nProject:\nUse:\nTerritory and term:\n')}">Request license</a><button data-cp="${x.id}">Copy link</button></div>
 </div></div></article>`;
 const open=new Set(['jtg','sel','es']);
