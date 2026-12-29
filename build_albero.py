@@ -243,6 +243,9 @@ for i,f in enumerate(F):
 print('legami',len(links),'tralci doppi',len(dbl))
 assert sum(len(v) for v in G.values())==len(L)
 print('catalogo',len(L),'voci, tutte nell’albero in',len(F),'frutti')
+_cv=json.load(open(ROOT+'/albero/covers.json'))
+for f in F:
+    if f.get('img') in _cv: f['img']=_cv[f['img']]
 data=dict(links=links,dbl=dbl,vine=vine,W=W,H=round(HW),cats=CATS,br=br,f=F,txt=T,ch=CH,years=[[y,round(yy(y))] for y in range(Y0,Y1)])
 html=open(ROOT+'/albero/template.html').read().replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('</','<\\/'))
 open(ROOT+'/albero/index.html','w').write(html)
