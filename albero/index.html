@@ -210,40 +210,23 @@ function wire(){try{if(!ac){const C=window.AudioContext||window.webkitAudioConte
   if(ac.state!=='running')ac.resume()}catch(e){}}
 function ramp(i,to,sec,from){if(!GN[i])return;const g=GN[i].gain,n=ac.currentTime,v=from===undefined?g.value:from;
   g.cancelScheduledValues(n);g.setValueAtTime(v,n);g.linearRampToValueAtTime(to,n+sec)}
-/* si sta lasciando la regione: il brano si allontana senza sparire, poi sfuma sotto il successivo */
-let leaving=false;
-function leave(){if(leaving)return;leaving=true;ramp(PL.indexOf(audio),.4,3)}
-const OUT=4,IN=1.6;
-addEventListener('click',wire,true);addEventListener('pointerup',wire,true);
-function unlock(){if(unlocked)return;unlocked=true;
-  const n=400,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
-  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
-  const u=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));PL.forEach(p=>{if(p.paused){p.src=u;p.play().catch(()=>{unlocked=false})}})}
-scSetup();
-addEventListener('click',unlock,true);addEventListener('pointerup',unlock,true);
-// brani presi dal SoundCloud di Angelo: lettore nascosto, senza widget visibile
-let sc,scReady=false,scWant=false;
-var scNow;
-const mark=on=>$('#snd').setAttribute('aria-label',on?T_.playing:T_.audio);
-function scSetup(){const f=D.f.find(f=>f.au&&f.au.startsWith('sc:'));if(!f)return;
-  const fr=document.createElement('iframe');fr.allow='autoplay';fr.title='audio';fr.tabIndex=-1;fr.setAttribute('aria-hidden','true');
-  fr.style.cssText='position:fixed;left:-9999px;top:0;width:300px;height:120px;border:0';
-  scNow=f.au.slice(3);fr.src='https://w.soundcloud.com/player/?auto_play=false&url='+encodeURIComponent(f.au.slice(3));
-  const js=document.createElement('script');js.src='https://w.soundcloud.com/player/api.js';
-  js.onload=()=>{sc=SC.Widget(fr);sc.bind(SC.Widget.Events.READY,()=>{scReady=true;if(scWant)sc.play()});
-    sc.bind(SC.Widget.Events.PLAY_PROGRESS,()=>{if(scWant)mark(true);else sc.pause()})};
-  document.body.append(fr,js)}
-function quiet(){leaving=false;PL.forEach((p,i)=>{clearTimeout(offT[i]);p.pause()});scWant=false;if(scReady)sc.pause();mark(false);clearTimeout(stopT)}
-function fadeAway(i){const p=PL[i];clearTimeout(offT[i]);if(p.paused)return;if(!GN[i]){p.pause();return}
-  ramp(i,0,OUT);offT[i]=setTimeout(()=>p.pause(),OUT*1000+100)}
-let turn=0;
-function hear(f,url){const au=url||f.au;if(!sound||!au){quiet();return false}
-  clearTimeout(stopT);leaving=false;wire();
-  if(au.startsWith('sc:')){quiet();scWant=true;if(scReady){const u=au.slice(3);if(u!==scNow){scNow=u;sc.load(u,{auto_play:true})}else{sc.seekTo(0);sc.play()}}}
-  else{const old=PL.indexOf(audio),i=1-old,p=PL[i],me=++turn;clearTimeout(offT[i]);ramp(i,0,0,0);p.pause();audio=p;p.src=au;p.volume=1;
-    /* il precedente comincia a uscire solo quando il nuovo suona davvero: nessun vuoto */
-    p.play().then(()=>{if(me!==turn)return;fadeAway(old);ramp(i,1,IN,0);mark(true)}).catch(()=>{if(me===turn)fadeAway(old)})}
+/* passaggio: il brano sfuma per intero e subito entra il successivo, mentre la camera si sposta */
+const OUT=2.5,IN=.8;let pend,turn=0;
+const playing=()=>!audio.paused&&audio.dataset.au;
+function quiet(){turn++;clearTimeout(pend);PL.forEach((p,i)=>{clearTimeout(offT[i]);p.pause();delete p.dataset.au});scWant=false;if(scReady)sc.pause();mark(false);clearTimeout(stopT)}
+/* prepara il brano seguente nel lettore libero, così parte senza attesa */
+function ready(au){const p=PL[1-PL.indexOf(audio)];if(sound&&au&&p.paused&&p.dataset.next!==au){p.dataset.next=au;p.preload='auto';p.src=au;p.load()}}
+function hear(f,url){const au=url||f.au;clearTimeout(pend);if(!sound||!au){quiet();return false}
+  clearTimeout(stopT);wire();
+  const old=PL.indexOf(audio),i=1-old,p=PL[i],me=++turn;clearTimeout(offT[i]);p.pause();ramp(i,0,0,0);
+  if(p.dataset.next!==au||p.played.length){p.src=au}delete p.dataset.next;p.dataset.au=au;audio=p;p.volume=1;
+  const out=()=>{const q=PL[old];if(q.paused)return;ramp(old,0,.3);offT[old]=setTimeout(()=>q.pause(),350)};
+  p.play().then(()=>{if(me!==turn)return;out();ramp(i,1,IN,0);mark(true)}).catch(()=>{if(me===turn)out()});
   if(!url)stopT=setTimeout(quiet,28000);return true}
+function swap(f,url){const au=url||f.au;clearTimeout(pend);if(!sound||!au){quiet();return}
+  if(playing()===au)return;
+  if(!playing()){hear(f,url);return}
+  ramp(PL.indexOf(audio),0,OUT);pend=setTimeout(()=>hear(f,url),(OUT-.3)*1000)}
 const woke=new Set();
 function light(i,extra=[],play=-1){const main=new Set(i),sec=new Set(extra);txt.forEach(d=>d.classList.remove('rd'));
   world.querySelectorAll('.ln').forEach(p=>p.classList.toggle('hi',main.has(+p.dataset.a)||main.has(+p.dataset.b)));
@@ -289,22 +272,24 @@ function enter(i,play=true){idx=i;const c=D.ch[i],all=[...$('#years').children],
 function run(step){cancelAnimationFrame(craf);let last=performance.now();
   const tick=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(step(dt)!==false)craf=requestAnimationFrame(tick)};craf=requestAnimationFrame(tick)}
 const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-/* con testo: viaggio lungo i rami, poi lettura */
+/* con testo: viaggio lungo i rami, poi lettura. La camera parte quando il brano comincia a sfumare
+   e arriva quando il successivo è già entrato */
+const TRIP=5.5;
+const nextSong=i=>i<D.ch.length-1?D.ch[i+1].a:D.fin.a;
 function withText(i){const c=D.ch[i],a={...cam},z=shot(c);
   const between=D.f.filter(f=>f.yw<=Math.max(a.y,z.y)&&f.yw>=Math.min(a.y,z.y)&&Math.abs(f.x-(a.x+z.x)/2)<900);
   const m=between.length?{x:between.reduce((s,f)=>s+f.x,0)/between.length,y:(a.y+z.y)/2}:{x:(a.x+z.x)/2,y:(a.y+z.y)/2};
-  const T=4.2,read=Math.max(14,4+D.txt[c.t].p[lang].split(' ').length/3.8);let t=0,in_=false;
-  enter(i,false);let heard=false;
+  const read=Math.min(21,Math.max(13,4+D.txt[c.t].p[lang].split(' ').length/3.8));let t=0,pre=false;
+  enter(i,false);swap(D.f[c.s],c.a);
   run(dt=>{t+=dt;
-    if(!heard&&t>=.3){heard=true;hear(D.f[c.s],c.a)}
-    if(t>T+read-3)leave();
-    if(t<T){const p=ease(t/T),u=1-p,dip=1-.25*Math.sin(Math.PI*p);
+    if(!pre&&t>TRIP+1){pre=true;ready(nextSong(i))}
+    if(t<TRIP){const p=ease(t/TRIP),u=1-p,dip=1-.25*Math.sin(Math.PI*p);
       place({x:u*u*a.x+2*u*p*(2*m.x-(a.x+z.x)/2)+p*p*z.x,y:u*u*a.y+2*u*p*m.y+p*p*z.y,k:a.k*Math.pow(z.k/a.k,p)*dip})}
-    else{const p=Math.min(1,(t-T)/read);place(shot(c,(1-Math.cos(Math.PI*p))/2))}
+    else{const p=Math.min(1,(t-TRIP)/read);place(shot(c,(1-Math.cos(Math.PI*p))/2))}
     wake();
-    if(t>T+read){if(!auto)return false;if(i<D.ch.length-1)walk(i+1);else finale();return false}})}
+    if(t>TRIP+read){if(!auto)return false;if(i<D.ch.length-1)walk(i+1);else finale();return false}})}
 /* senza testo: una sola linea continua che passa per le copertine di ogni sezione */
-const DUR=12;
+const STAY=9,IDLE=.3/STAY; /* sosta che non si ferma: nella regione si scivola piano, fra le regioni si accelera */
 function points(){const P=D.ch.map((c,i)=>{const q=center(region(c));return{x:q.x+(i%2?70:-70),y:c.y-60}});
   /* la camera sale sempre: mai ferma né indietro su un tratto */
   for(let i=1;i<P.length;i++)P[i].y=Math.min(P[i].y,P[i-1].y-120);
@@ -313,22 +298,27 @@ function spline(P,u){const n=P.length,i=Math.max(0,Math.min(n-2,Math.floor(u))),
   const f=k=>{const a=g(i-1)[k],b=g(i)[k],c=g(i+1)[k],d=g(i+2)[k];return .5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t)};
   return{x:f('x'),y:f('y')}}
 function noTextRun(i){const P=points(),n=P.length;P.unshift({x:P[0].x,y:P[0].y+500});P.push({x:P[n-1].x,y:P[n-1].y-300});
-  /* il tratto u (1..n) corrisponde alle sezioni */
-  let u=i+.55,a={...cam},blend=0;const k=phone()?.42:.6;enter(i);
-  run(dt=>{u+=dt/DUR;blend=Math.min(1,blend+dt/2.5);
-    const q=spline(P,u),p=ease(blend),kk=k*(1+.07*Math.sin(u*2.1));
-    place({x:a.x+(q.x-a.x)*p,y:a.y+(q.y-a.y)*p,k:a.k+(kk-a.k)*p});wake();
-    if((idx+1.5-u)*DUR<3&&u<idx+1.5)leave();
-    const j=Math.max(0,Math.min(n-1,Math.round(u)-1));if(j!==idx){if(!auto)return false;enter(j)}
-    if(u>n+.45){finale();return false}})}
+  /* la sezione j sta in u=j+1 */
+  let u=i+.85,t=0,go=false,j=i,swapped=false,a={...cam},blend=0;const k=phone()?.42:.6;
+  enter(i,false);swap(D.f[D.ch[i].s],D.ch[i].a);
+  run(dt=>{t+=dt;blend=Math.min(1,blend+dt/4);let dip=1;
+    if(!go){u+=IDLE*dt;
+      if(t>2)ready(nextSong(j));
+      if(t>=STAY){if(!auto)return false;if(j===n-1){finale();return false}
+        go=true;t=0;swapped=false;swap(D.f[D.ch[j+1].s],D.ch[j+1].a)}}
+    else{const w=Math.sin(Math.PI*Math.min(1,t/TRIP))**2,fast=2*.7/TRIP-IDLE;u+=(IDLE+(fast-IDLE)*w)*dt;dip=1-.16*w;
+      if(!swapped&&t>OUT){swapped=true;j++;enter(j,false)}
+      if(t>=TRIP){go=false;t=0;u=j+.85}}
+    const q=spline(P,u),p=ease(blend),kk=k*dip;
+    place({x:a.x+(q.x-a.x)*p,y:a.y+(q.y-a.y)*p,k:a.k+(kk-a.k)*p});wake()})}
 function guide(){const g=$('#guide');g.innerHTML=T_.end.map(t=>`<p>${t}</p>`).join('');g.classList.add('on')}
 function unguide(){$('#guide').classList.remove('on')}
 $('#guide').onclick=unguide;
 /* fine del percorso: albero intero e istruzioni per i filtri */
-function finale(){setAuto(false);closeCard();unhint();grow(0);D.f.forEach((f,i)=>woke.add(i));light([],[],D.fin.s);guide();fly(overview(),3200);hear(D.f[D.fin.s],D.fin.a,true)}
+function finale(){setAuto(false);cancelAnimationFrame(craf);closeCard();unhint();grow(0);D.f.forEach((f,i)=>woke.add(i));light([],[],D.fin.s);guide();fly(overview(),5500);swap(D.f[D.fin.s],D.fin.a)}
 function walk(i){
   unguide();open();i=Math.max(0,Math.min(D.ch.length-1,i));clearTimeout(tmr);closeCard();
-  if(!auto){enter(i);const c=D.ch[i];fly(noText()?{...center(region(c)),k:phone()?.42:.6}:shot(c));return}
+  if(!auto){enter(i,false);const c=D.ch[i];swap(D.f[c.s],c.a);fly(noText()?{...center(region(c)),k:phone()?.42:.6}:shot(c));return}
   if(noText())noTextRun(i);else withText(i)}
 function step(){if(idx<D.ch.length-1)walk(idx+1);else finale()}
 function explore(){if(auto)setAuto(false);cancelAnimationFrame(craf)}
