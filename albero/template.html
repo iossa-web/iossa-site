@@ -199,23 +199,26 @@ function fit(x0,y0,x1,y1,max=1.1){const top=topPad(),bot=64,h=innerHeight-top-bo
   return{x:(x0+x1)/2,y:(y0+y1)/2+(bot-top)/2/k,k}}
 function overview(){const b=bounds();return fit(b.x0,b.y0,b.x1,b.y1,1)}
 /* suono: solo gli mp3 disponibili, senza player in vista */
-const audio=new Audio();let sound=true,stopT;
+/* due lettori: il brano nuovo entra mentre il precedente sta ancora uscendo */
+const PL=[new Audio(),new Audio()],GN=[],offT=[];let audio=PL[0],sound=true,stopT;
 let unlocked=false;
-let ac,gain,leaving=false;
+/* il volume passa da Web Audio, perché iPhone ignora audio.volume */
+let ac;
 function wire(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
   if(navigator.audioSession)navigator.audioSession.type='playback';
-  ac=new C();gain=ac.createGain();ac.createMediaElementSource(audio).connect(gain);gain.connect(ac.destination)}
+  ac=new C();PL.forEach((p,i)=>{GN[i]=ac.createGain();ac.createMediaElementSource(p).connect(GN[i]);GN[i].connect(ac.destination)})}
   if(ac.state!=='running')ac.resume()}catch(e){}}
-function ramp(to,sec,from){if(!gain)return;const g=gain.gain,n=ac.currentTime,v=from===undefined?g.value:from;
+function ramp(i,to,sec,from){if(!GN[i])return;const g=GN[i].gain,n=ac.currentTime,v=from===undefined?g.value:from;
   g.cancelScheduledValues(n);g.setValueAtTime(v,n);g.linearRampToValueAtTime(to,n+sec)}
-/* lunga dissolvenza: si sta lasciando la regione */
-const FADE=5;
-function leave(sec=FADE){if(leaving)return;leaving=true;ramp(0,sec)}
+/* si sta lasciando la regione: il brano si allontana senza sparire, poi sfuma sotto il successivo */
+let leaving=false;
+function leave(){if(leaving)return;leaving=true;ramp(PL.indexOf(audio),.4,3)}
+const OUT=4,IN=1.6;
 addEventListener('click',wire,true);addEventListener('pointerup',wire,true);
 function unlock(){if(unlocked)return;unlocked=true;
   const n=400,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
   w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
-  audio.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));audio.play().catch(()=>{unlocked=false})}
+  const u=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));PL.forEach(p=>{if(p.paused){p.src=u;p.play().catch(()=>{unlocked=false})}})}
 scSetup();
 addEventListener('click',unlock,true);addEventListener('pointerup',unlock,true);
 // brani presi dal SoundCloud di Angelo: lettore nascosto, senza widget visibile
@@ -230,9 +233,16 @@ function scSetup(){const f=D.f.find(f=>f.au&&f.au.startsWith('sc:'));if(!f)retur
   js.onload=()=>{sc=SC.Widget(fr);sc.bind(SC.Widget.Events.READY,()=>{scReady=true;if(scWant)sc.play()});
     sc.bind(SC.Widget.Events.PLAY_PROGRESS,()=>{if(scWant)mark(true);else sc.pause()})};
   document.body.append(fr,js)}
-function quiet(){leaving=false;audio.pause();scWant=false;if(scReady)sc.pause();mark(false);clearTimeout(stopT)}
-function hear(f,url,long){const au=url||f.au;quiet();if(!sound||!au)return false;f={au};
-  if(f.au.startsWith('sc:')){scWant=true;if(scReady){const u=f.au.slice(3);if(u!==scNow){scNow=u;sc.load(u,{auto_play:true})}else{sc.seekTo(0);sc.play()}}}else{wire();ramp(1,.8,0);audio.src=f.au;audio.volume=1;audio.play().then(()=>mark(true)).catch(()=>{})}
+function quiet(){leaving=false;PL.forEach((p,i)=>{clearTimeout(offT[i]);p.pause()});scWant=false;if(scReady)sc.pause();mark(false);clearTimeout(stopT)}
+function fadeAway(i){const p=PL[i];clearTimeout(offT[i]);if(p.paused)return;if(!GN[i]){p.pause();return}
+  ramp(i,0,OUT);offT[i]=setTimeout(()=>p.pause(),OUT*1000+100)}
+let turn=0;
+function hear(f,url){const au=url||f.au;if(!sound||!au){quiet();return false}
+  clearTimeout(stopT);leaving=false;wire();
+  if(au.startsWith('sc:')){quiet();scWant=true;if(scReady){const u=au.slice(3);if(u!==scNow){scNow=u;sc.load(u,{auto_play:true})}else{sc.seekTo(0);sc.play()}}}
+  else{const old=PL.indexOf(audio),i=1-old,p=PL[i],me=++turn;clearTimeout(offT[i]);ramp(i,0,0,0);p.pause();audio=p;p.src=au;p.volume=1;
+    /* il precedente comincia a uscire solo quando il nuovo suona davvero: nessun vuoto */
+    p.play().then(()=>{if(me!==turn)return;fadeAway(old);ramp(i,1,IN,0);mark(true)}).catch(()=>{if(me===turn)fadeAway(old)})}
   if(!url)stopT=setTimeout(quiet,28000);return true}
 const woke=new Set();
 function light(i,extra=[],play=-1){const main=new Set(i),sec=new Set(extra);txt.forEach(d=>d.classList.remove('rd'));
@@ -284,9 +294,9 @@ function withText(i){const c=D.ch[i],a={...cam},z=shot(c);
   const between=D.f.filter(f=>f.yw<=Math.max(a.y,z.y)&&f.yw>=Math.min(a.y,z.y)&&Math.abs(f.x-(a.x+z.x)/2)<900);
   const m=between.length?{x:between.reduce((s,f)=>s+f.x,0)/between.length,y:(a.y+z.y)/2}:{x:(a.x+z.x)/2,y:(a.y+z.y)/2};
   const T=4.2,read=Math.max(14,4+D.txt[c.t].p[lang].split(' ').length/3.8);let t=0,in_=false;
-  enter(i,false);let heard=false;const wait=leaving&&!audio.paused?2:0;
+  enter(i,false);let heard=false;
   run(dt=>{t+=dt;
-    if(!heard&&t>=wait){heard=true;hear(D.f[c.s],c.a)}
+    if(!heard&&t>=.3){heard=true;hear(D.f[c.s],c.a)}
     if(t>T+read-3)leave();
     if(t<T){const p=ease(t/T),u=1-p,dip=1-.25*Math.sin(Math.PI*p);
       place({x:u*u*a.x+2*u*p*(2*m.x-(a.x+z.x)/2)+p*p*z.x,y:u*u*a.y+2*u*p*m.y+p*p*z.y,k:a.k*Math.pow(z.k/a.k,p)*dip})}
@@ -308,7 +318,7 @@ function noTextRun(i){const P=points(),n=P.length;P.unshift({x:P[0].x,y:P[0].y+5
   run(dt=>{u+=dt/DUR;blend=Math.min(1,blend+dt/2.5);
     const q=spline(P,u),p=ease(blend),kk=k*(1+.07*Math.sin(u*2.1));
     place({x:a.x+(q.x-a.x)*p,y:a.y+(q.y-a.y)*p,k:a.k+(kk-a.k)*p});wake();
-    if((idx+1.5-u)*DUR<FADE&&u<idx+1.5)leave((idx+1.5-u)*DUR);
+    if((idx+1.5-u)*DUR<3&&u<idx+1.5)leave();
     const j=Math.max(0,Math.min(n-1,Math.round(u)-1));if(j!==idx){if(!auto)return false;enter(j)}
     if(u>n+.45){finale();return false}})}
 function guide(){const g=$('#guide');g.innerHTML=T_.end.map(t=>`<p>${t}</p>`).join('');g.classList.add('on')}

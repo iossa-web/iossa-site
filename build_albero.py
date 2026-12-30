@@ -232,7 +232,7 @@ SEZ2={'dance':lambda i:dd(i,'2012',day('surrender')) and F[i]['d']<day('surrende
  'cantammo':lambda i:dd(i,'2018','2019-12-31') and ln(i,'cat')}
 for ch in CH:
     tid=TESTI[ch['t']][0]; sid,url,start=SUONA[tid]; j=find(sid)
-    ch['s']=j; ch['a']=(url+('#t=%d'%start if start else '')) if url else F[j]['au']
+    ch['s']=j; ch['a']=(url+('#t=%g'%start if start else '')) if url else F[j]['au']
     tx=T[ch['t']]
     if j not in ch['f'] and math.hypot(F[j]['x']-tx['x']-tx['w']/2,F[j]['yw']-tx['y'])<900: ch['f'].insert(0,j)
     for extra in {'primo':['cellule'],'life':['give-a-voice'],'cantammo':['vieni-signor-gesu','figlio-di-re']}.get(tid,[]):
