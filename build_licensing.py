@@ -50,7 +50,6 @@ Liberi|Cantàmmo a Gesù!|cag|IT|freedom, liberation, youth|jqERnMZSvws|
 Andate in tutto il mondo|Cantàmmo a Gesù!|cag|IT|mission, sending, travel|iU93PBL4OSs|
 Madre del Canto Nuovo|Iossa|cag|IT|Mary, new song, motherhood|j5InVFFkq5Q|
 Tu sei l'Eternità|Iossa|cag|IT|eternity, adoration, stillness|0DdU7dNyy7s|
-Il Bambino Gesù|Iossa|cag|IT|Christmas, childhood, nativity|9m0fhBsjZN0|
 Un cuore nuovo|Cantàmmo a Gesù!|cag|IT|new heart, conversion, change|pc8npmq0U_M|
 Grido sì|Cantàmmo a Gesù!|cag|IT|yes, decision, joy|JbElXYI5CkE|
 La Via Dell'Amor|Cantàmmo a Gesù!|cag|IT|way, love, journey|yZ80esatrWE|
@@ -98,7 +97,7 @@ E tu Betlemme|Cantàmmo a Gesù!|ral|IT|prophecy, Bethlehem, Christmas|DuHlHrsZV
 Nella grotta|Cantàmmo a Gesù!|ral|IT|nativity, night, Christmas|lfQ_dE5C8OE|
 Vi annuncio una grande gioia|Cantàmmo a Gesù!|ral|IT|angels, joy, Christmas|prdLz5d95GI|
 Andiamo a Betlemme|Cantàmmo a Gesù!|ral|IT|shepherds, journey, Christmas|58DSOKy5wv4|
-Il Bambino Gesù (Rallégrati!)|Cantàmmo a Gesù!|ral|IT|nativity, lullaby, Christmas|Rekex9EW0kU|Il bambino gesù
+Il Bambino Gesù|Cantàmmo a Gesù!|ral|IT|nativity, lullaby, Christmas|Rekex9EW0kU|Il bambino gesù
 Abbà è con me|Cantàmmo a Gesù!|ral|IT|father, comfort, childhood|T8naG51UH1U|
 """
 MSH = ["Anima Christi|adoration, soul","Benedizione|blessing, ending","Deposizione|burial, mourning","Dolce Il Chiodo|cross, sorrow","Ecco Il Mio Servo|servant, suffering","Gesù Gesù Yeshua|name, plea","Getsemani|agony, night, fear","Il Canto Delle Donne Piangenti|lament, women","La Pasqua Dell'Agnello|Passover, supper","O Nazareno|trial, crowd","O Rex Iudaeorum|mockery, king, Latin","Patibulum|cross, execution","Prima Caduta|fall, exhaustion","Seconda Caduta|fall, perseverance","Terza Caduta|fall, collapse","Quest'Uomo Chi è|identity, question","Sia Crocifisso|trial, mob, tension","Ti Adoriamo Cristo|adoration, cross","Tutto è Compiuto|death, fulfilment, silence"]
@@ -182,6 +181,8 @@ for x in items:
 for t, i, l in [("Figlio di Re","figliodire","IT"), ("La fede di Maria","lafededimaria-studio","IT"), ("M' Shalem","mshalem-studio","IT"), ("Vieni dal Libano","vienidallibano","IT")]:
     same = next((x for x in items if key(x["t"]) == key(t)), None)
     items.append(dict(t=t,a="Cantàmmo a Gesù!",s="cag",l=l,th=list(same["th"]) if same else [],yt="",sp="",ly=same["ly"] if same else saved.get(t,""),u=0,fid=i))
+# l'Ave Maria originale, accanto a quella di Bach-Gounod
+items.insert(next(n for n,x in enumerate(items) if x["t"]=="Ave Maria"), dict(t="Ave Maria",a="Cantàmmo a Gesù!",s="cag",l="IT",th=["Mary","prayer"],yt="",sp="",ly="",u=0,fid="avemaria-originale"))
 # album dal vivo "Una Porta di Speranza": sezione a sé, nell'ordine del disco
 LIVE = ["Ammore è 'o nomme tuojo","Alleluia (Loda il Signore)","Vieni dal Libano","Per un breve istante","Tu sei l'Eternità","La mia famiglia","Ti farò mia sposa","Shalom Lakh Miryam","Montesanto","Figlio di Re","Liberi","Vai, vai","Il Bambino Gesù","Cantàmmo a Gesù","M' Shalem","'A Fede 'e Maria"]
 porta = {key(k): v["text"] for k, v in json.load(open("porta_lyrics.json", encoding="utf-8")).items()}
@@ -192,8 +193,9 @@ for t in LIVE:
 # senza file di studio: restano solo nella sezione Live
 items = [x for x in items if not (x["s"] != "live" and x["t"] in ("Vai, vai", "Shalom Lakh Miryam"))]
 # musical nell'ordine della storia, come nel disco
-TRACKS = {"msh": ["Ti Adoriamo Cristo","La Pasqua Dell'Agnello","Getsemani","Sia Crocifisso","Anima Christi","Patibulum","Prima Caduta","La fede di Maria","O Nazareno","Ecco Il Mio Servo","Seconda Caduta","Il Canto Delle Donne Piangenti","Terza Caduta","Quest'Uomo Chi è","Dolce Il Chiodo","Gesù Gesù Yeshua","O Rex Iudaeorum","Tutto è Compiuto","Deposizione","M' Shalem","Benedizione"],
-          "ral": ["Voce di uno","Rallégrati, piena di grazia","Benedetta tu fra le donne","Lo chiamerai Gesù","Ho fede in Dio, ho fede in te","E tu Betlemme","Nella grotta","Vi annuncio una grande gioia","Andiamo a Betlemme","Il Bambino Gesù (Rallégrati!)","Abbà è con me"]}
+TRACKS = {"jtg": ["My Lighthouse","Red","Lost Then Found","I Choose You","I See You","Learning Love","Tomorrow Needs You","Trust In Me","Come to My Table","As My Body Breaks","Do You Want to Be Healed?","Born to You","Jesus The Great I AM"],
+          "msh": ["Ti Adoriamo Cristo","La Pasqua Dell'Agnello","Getsemani","Sia Crocifisso","Anima Christi","Patibulum","Prima Caduta","La fede di Maria","O Nazareno","Ecco Il Mio Servo","Seconda Caduta","Il Canto Delle Donne Piangenti","Terza Caduta","Quest'Uomo Chi è","Dolce Il Chiodo","Gesù Gesù Yeshua","O Rex Iudaeorum","Tutto è Compiuto","Deposizione","M' Shalem","Benedizione"],
+          "ral": ["Voce di uno","Rallégrati, piena di grazia","Benedetta tu fra le donne","Lo chiamerai Gesù","Ho fede in Dio, ho fede in te","E tu Betlemme","Nella grotta","Vi annuncio una grande gioia","Andiamo a Betlemme","Il Bambino Gesù","Abbà è con me"]}
 order = [s for s,_ in SECTIONS]
 # primi brani di Contemporary pop, in quest'ordine
 FIRST = ["M' Shalem (Fulfilled in You)", "Alleluia (Praise the Lord)", "God is at Work"]
@@ -219,9 +221,10 @@ for x in items:
         d = int(float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p])))
         x["dur"] = "%d:%02d" % divmod(d, 60)
     x.update(META.get(x["id"], {}))
-# manca il file della versione originale: il titolo dice quale versione si ascolta
+# le versioni diverse si scrivono come sono uscite, con la dicitura tra parentesi
+VERSIONI = {"tuseipreziosoaimieiocchi": "Worship Version", "vienievedi": "Extended Version", "avemaria": "Bach-Gounod", "lafededimaria": "Musical Version", "mshalem": "Musical Version"}
 for x in items:
-    if x["id"] == "tuseipreziosoaimieiocchi": x["t"] += " (Worship Version)"
+    if x["id"] in VERSIONI: x["t"] += " (%s)" % VERSIONI[x["id"]]
 data = json.dumps({"items":items,"sections":SECTIONS,"intro":INTRO,"lang":LANG}, ensure_ascii=False).replace("</","<\\/")
 page = open("licensing_template.html", encoding="utf-8").read().replace("__DATA__", data)
 open("licensing/index.html","w",encoding="utf-8").write(page)
