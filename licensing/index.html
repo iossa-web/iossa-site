@@ -134,13 +134,13 @@ function toggle(h){const s=h.nextElementSibling,o=s.hidden;s.hidden=!o;h.classLi
 // player fisso: resta attivo mentre si cerca e scorre
 const au=$('#au'); let cur=null,scW=null,scApi=null,playing=false,dur=0,queue=[];
 function scLib(){return scApi||(scApi=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://w.soundcloud.com/player/api.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)}))}
-scLib().catch(()=>{});
+scLib().then(()=>D.items.filter(x=>x.sc&&!x.au).forEach(scMake)).catch(()=>{});
 function mmss(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 const has=x=>x.au||x.sc||x.yt||x.sp, kind=x=>x.au?'au':x.sc?'sc':x.yt?'yt':'sp';
 function mark(){document.querySelectorAll('.pl').forEach(b=>b.textContent=cur&&b.dataset.p===cur.id&&playing?'❚❚':'▶')}
 function state(p){playing=p;$('#pp').textContent=p?'❚❚':'▶';mark()}
 function prog(pos,d){dur=d;if(d)$('#pr').value=pos/d*1000;$('#pc').textContent=mmss(pos)+(d?' / '+mmss(d):'')}
-function clear(){au.pause();au.removeAttribute('src');$('#pe').innerHTML='';const e=$('#scx');if(e)e.remove();scW=null;dur=0;$('#pr').value=0;$('#pc').textContent='0:00'}
+function clear(){au.pause();au.removeAttribute('src');$('#pe').innerHTML='';if(scW)scW.pause();scW=null;dur=0;$('#pr').value=0;$('#pc').textContent='0:00'}
 function play(x){
  clear();cur=x;const k=kind(x);
  $('#pb').hidden=false;document.body.classList.add('playing');
@@ -148,6 +148,7 @@ function play(x){
  $('#pm').href='mailto:info.iossa@gmail.com?subject='+encodeURIComponent('Licensing: '+x.t)+'&body='+encodeURIComponent('Track: '+x.t+'\nhttps://www.iossa.me/licensing/#'+x.id+'\n\nProject:\nUse:\nTerritory and term:\n');
  $('#ps').hidden=k==='yt'||k==='sp';$('#pp').hidden=k==='sp';
  state(true);
+ if(k==='sc'&&pre[x.id]){scW=pre[x.id].w;if(pre[x.id].ready){scW.seekTo(0);scW.play()}return}
  if(k==='au'){au.src='audio/'+x.id+'.mp3';au.play().catch(()=>state(false))}
  else if(k==='sc') scPlay(x);
  else{const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');f.allow='autoplay; encrypted-media';f.title=x.t;
@@ -156,20 +157,26 @@ function play(x){
   else{f.height=80;f.src='https://open.spotify.com/embed/album/'+x.sp}
   $('#pe').appendChild(f)}
 }
+// SoundCloud (solo inediti): i player nascosti si caricano prima del click, così parte al primo tocco
+const pre={};
+function scMake(x){
+ if(pre[x.id])return pre[x.id];
+ const e=document.createElement('iframe');e.allow='autoplay';e.tabIndex=-1;e.setAttribute('aria-hidden','true');
+ e.setAttribute('sandbox','allow-scripts allow-same-origin');
+ e.style.cssText='position:fixed;left:-9999px;top:0;width:300px;height:166px;border:0';
+ e.src='https://w.soundcloud.com/player/?url='+encodeURIComponent('https://api.soundcloud.com/'+atob(x.sc));
+ document.body.appendChild(e);
+ const w=SC.Widget(e),E=SC.Widget.Events,o=pre[x.id]={w,ready:false,d:0},ok=()=>cur===x;
+ w.bind(E.READY,()=>{o.ready=true;w.getDuration(v=>o.d=v/1000);if(ok())w.play()});
+ w.bind(E.PLAY,()=>{if(!ok()){w.pause();return}state(true);w.getDuration(v=>o.d=v/1000)});
+ w.bind(E.PAUSE,()=>ok()&&state(false));
+ w.bind(E.FINISH,()=>ok()&&step(1));
+ w.bind(E.PLAY_PROGRESS,p=>ok()&&prog(p.currentPosition/1000,o.d));
+ return o;
+}
 function scPlay(x){
- scLib().then(()=>{if(cur!==x)return;
-  const e=document.createElement('iframe');e.id='scx';e.allow='autoplay';e.tabIndex=-1;e.setAttribute('aria-hidden','true');
-  e.setAttribute('sandbox','allow-scripts allow-same-origin');
-  e.style.cssText='position:fixed;left:-9999px;top:0;width:300px;height:166px;border:0';
-  e.src='https://w.soundcloud.com/player/?url='+encodeURIComponent('https://api.soundcloud.com/'+atob(x.sc))+'&auto_play=true';
-  document.body.appendChild(e);
-  const w=scW=SC.Widget(e),E=SC.Widget.Events,ok=()=>scW===w;let d=0;
-  w.bind(E.READY,()=>{if(x.n!=null)w.skip(x.n);w.getDuration(v=>d=v/1000);w.play()});
-  w.bind(E.PLAY,()=>{if(ok()){state(true);w.getDuration(v=>d=v/1000)}});
-  w.bind(E.PAUSE,()=>ok()&&state(false));
-  w.bind(E.FINISH,()=>ok()&&step(1));
-  w.bind(E.PLAY_PROGRESS,p=>ok()&&prog(p.currentPosition/1000,d));
- }).catch(()=>{$('#pc').textContent='Audio unavailable'});
+ scLib().then(()=>{if(cur!==x)return;const o=scMake(x);scW=o.w;if(o.ready){o.w.seekTo(0);o.w.play()}})
+  .catch(()=>{$('#pc').textContent='Audio unavailable'});
 }
 function step(n){
  if(!cur)return; const l=queue.filter(has), i=l.indexOf(cur), x=l[i+n];
