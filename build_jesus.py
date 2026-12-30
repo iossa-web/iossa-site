@@ -339,11 +339,19 @@ def streams(name, out):
 BYIMG = {t["img"]: t for t in TRACKS}
 
 
+def buy_link(title):
+    import urllib.parse as _u
+    subj = _u.quote(f"Painting inquiry: {title}", safe="")
+    body = _u.quote(f'I would like to inquire about the painting "{title}". Is it still available?', safe="")
+    href = f"mailto:deanmarkenoza@gmail.com?cc=info.iossa@gmail.com&subject={subj}&body={body}"
+    return f'<a class="buy" href="{_h.escape(href)}">{tr(T["buy"])}</a>'
+
+
 def cap_html(t):
     h = f"<b>{_h.escape(t['name'])}</b>"
     if t.get("art"):
         h += f"<i>{_h.escape(t['art'][0])}</i><span>{tr(t['art'][1])}</span>"
-    return h + f'<a class="buy" role="link" aria-disabled="true">{tr(T["buy"])}</a>'
+    return h + buy_link(t["art"][0] if t.get("art") else t["name"])
 
 
 def zoom_attrs(t):
@@ -416,7 +424,7 @@ def track(t):
         pq = f'<blockquote class="pq" lang="en"><p>“{_h.escape(q)}”</p><a href="{u}" target="_blank" rel="noopener">{_h.escape(src)} ↗</a></blockquote>'
     cap = ""
     if t.get("art"):
-        cap = f'<figcaption><b>{_h.escape(t["art"][0])}</b><span>{tr(t["art"][1])}</span><a class="buy" role="link" aria-disabled="true">{tr(T["buy"])}</a></figcaption>'
+        cap = f'<figcaption><b>{_h.escape(t["art"][0])}</b><span>{tr(t["art"][1])}</span>{buy_link(t["art"][0])}</figcaption>'
     q = ""
     if t.get("quote"):
         q = f'<blockquote class="pq" lang="en"><p>“{_h.escape(t["quote"][0])}”</p><cite><a href="{t["quote"][2]}" target="_blank" rel="noopener">{_h.escape(t["quote"][1])} ↗</a></cite></blockquote>'
@@ -772,7 +780,7 @@ img[data-full]{cursor:zoom-in}
 .lb img{max-width:100%;max-height:calc(100dvh - 190px);object-fit:contain;box-shadow:0 10px 50px #000}
 .lbc{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;align-items:baseline;text-align:center}
 .lbc b{font:800 1rem/1.3 var(--f-head)}.lbc i{font-style:normal;color:var(--fg)}.lbc span{color:var(--muted);font-size:.88rem}
-.buy{display:block;font:700 .72rem/1.4 var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px dashed #e2b66b66;cursor:default;width:fit-content;max-width:100%;text-align:center;pointer-events:none;opacity:.85}
+.buy{display:block;font:700 .72rem/1.4 var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px dashed #e2b66b66;cursor:pointer;width:fit-content;max-width:100%;text-align:center;text-decoration:none}.buy{pointer-events:auto}.buy:hover{color:var(--fg);border-bottom-style:solid}
 .lbc{flex-direction:column;align-items:center}
 .lb{transition:background .5s ease,backdrop-filter .5s ease;background:#000000}
 .lb.in{background:#000f}
