@@ -179,7 +179,9 @@ for x in items:
     elif l=="NAP" or (l=="IT" and s0=="solo"): x["s"]="nap"
     elif l=="EN": x["s"]="pop"
 order = [s for s,_ in SECTIONS]
-items.sort(key=lambda x: order.index(x["s"]))
+# primi brani di Contemporary pop, in quest'ordine
+FIRST = ["M' Shalem (Fulfilled in You)", "Alleluia (Praise the Lord)", "God is at Work"]
+items.sort(key=lambda x: (order.index(x["s"]), FIRST.index(x["t"]) if x["t"] in FIRST else len(FIRST)))
 seen = {}
 for x in items:
     b = key(x["t"]) or "track"; seen[b] = seen.get(b,0)+1
