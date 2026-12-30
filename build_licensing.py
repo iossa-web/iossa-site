@@ -200,6 +200,9 @@ for x in items:
         d = int(float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p])))
         x["dur"] = "%d:%02d" % divmod(d, 60)
     x.update(META.get(x["id"], {}))
+# audio dall'album dal vivo (Una Porta di Speranza): suffisso nel titolo, id e link invariati
+for x in items:
+    if x["id"] in ("vaivai", "shalomlakhmiryam"): x["t"] += " (live)"
 data = json.dumps({"items":items,"sections":SECTIONS,"intro":INTRO,"lang":LANG}, ensure_ascii=False).replace("</","<\\/")
 page = open("licensing_template.html", encoding="utf-8").read().replace("__DATA__", data)
 open("licensing/index.html","w",encoding="utf-8").write(page)
