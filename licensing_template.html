@@ -67,22 +67,21 @@ body.playing{padding-bottom:150px}
 #pe .yt{width:240px;height:135px;margin-left:auto;margin-right:auto}
 @media(max-width:600px){.f{flex-wrap:nowrap;overflow-x:auto}.f>*{flex:none}#n{margin-left:0}}
 .nt a{color:inherit;text-decoration:underline}
-.lg{margin:-6px 0 10px}.lg button{background:none;border:0;color:inherit;opacity:.5;cursor:pointer;font:inherit;font-size:.75rem;padding:6px 10px 6px 0}.lg button.on{opacity:1;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center}.lg{margin:0}.lg button{background:none;border:0;color:inherit;opacity:.5;cursor:pointer;font:inherit;font-size:.75rem;padding:6px 10px 6px 0}.lg button.on{opacity:1;font-weight:700}
 .rh{margin:24px 0 6px}.rh small{opacity:.6;font-weight:400}
 </style></head><body>
 <header class="w">
-<a href="/"><img src="/assets/iossa-wordmark.svg" alt="Iossa"></a>
-<h1>Music for picture</h1>
-<p id="hello">I have organized and collected my Christian music, so you can browse it quickly and easily.</p>
-<p class="lg"><button data-h="en">EN</button><button data-h="es">ES</button><button data-h="it">IT</button></p>
-<p>Licensing handled directly. Listen here, no account needed.</p>
-<p><a class="btn main" href="mailto:info.iossa@gmail.com?subject=Licensing%20enquiry">Licensing enquiry</a></p>
+<div class="top"><a href="/"><img src="/assets/iossa-wordmark.svg" alt="Iossa"></a><p class="lg"><button data-h="en">EN</button><button data-h="es">ES</button><button data-h="it">IT</button></p></div>
+<h1 data-i="h1">Music for picture</h1>
+<p data-i="hello">I have organized and collected my Christian music, so you can browse it quickly and easily.</p>
+<p data-i="direct">Licensing handled directly. Listen here, no account needed.</p>
+<p><a class="btn main" data-i="enquiry" href="mailto:info.iossa@gmail.com?subject=Licensing%20enquiry">Licensing enquiry</a></p>
 </header>
 <section class="w" id="sh" hidden></section>
 <div class="bar"><div class="w">
 <input id="q" type="search" placeholder="Search theme, mood, title, lyrics…" aria-label="Search">
 <div class="f">
-<button class="btn on" id="ba">Full catalog</button><button class="btn" id="bu">Unreleased</button>
+<button class="btn on" id="ba" data-i="full">Full catalog</button><button class="btn" id="bu" data-i="unrel">Unreleased</button>
 <select id="l" aria-label="Language"><option value="">All languages</option></select>
 <select id="g" aria-label="Genre"><option value="">All genres</option></select>
 <select id="mo" aria-label="Mood"><option value="">All moods</option></select>
@@ -93,7 +92,7 @@ body.playing{padding-bottom:150px}
 </div></div></div>
 <main class="w" id="list"></main>
 <footer class="w">
-<p>Instrumentals, stems, clean edits and further information: on request.</p>
+<p data-i="foot">Instrumentals, stems, clean edits and further information: on request.</p>
 <p><a href="mailto:info.iossa@gmail.com">info.iossa@gmail.com</a> · <a href="/">iossa.me</a></p>
 </footer>
 <div id="pb" hidden><div class="w">
@@ -101,6 +100,7 @@ body.playing{padding-bottom:150px}
 <div class="sc" id="ps"><input class="scr" id="pr" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="sct" id="pc">0:00</span></div>
 <div id="pe"></div></div></div>
 <audio id="au" preload="none"></audio>
+<script src="i18n.js"></script>
 <script>
 const D=__DATA__;
 const $=s=>document.querySelector(s), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -108,19 +108,22 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').re
 const squash=s=>s.replace(/ /g,'');
 // punteggio del titolo: uguale > inizia > contiene > tutte le parole
 const rank=(x,p,q)=>x.nt===p||squash(x.nt)===squash(p)?4:x.nt.startsWith(p)?3:squash(x.nt).includes(squash(p))?2:q.every(w=>x.nt.includes(w))?1:0;
-let un=false;
+let un=false, L='en';
+const t=k=>I18N.ui[L][k], tr=o=>L==='en'?null:o[L];
+const thN=k=>L==='en'?k:(I18N.th[k]||[k,k])[L==='es'?0:1], lgN=k=>(tr(I18N.lang)||{})[k]||D.lang[k];
+const noteN=n=>{if(L==='en')return n;const k=Object.keys(I18N.note).find(k=>n.startsWith(k));return k?I18N.note[k][L==='es'?0:1]:n};
 const PLAY='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
-D.items.forEach(x=>x.h=norm([x.g||'',(x.mood||[]).join(' '),x.tempo||'',x.voice||'',x.note||'',x.u?'unreleased':'',x.demo?'demo':'',x.t,x.a,x.th.join(' '),D.lang[x.l],x.ly].join(' '))); D.items.forEach(x=>x.nt=norm(x.t));
-Object.entries(D.lang).forEach(([k,v])=>$('#l').add(new Option(v,k)));
-[...new Set(D.items.flatMap(x=>x.th))].sort((a,b)=>a.localeCompare(b)).forEach(t=>$('#th').add(new Option(t,t)));
+D.items.forEach(x=>x.h=norm([x.g||'',(x.mood||[]).join(' '),x.tempo||'',x.voice||'',x.note||'',x.u?'unreleased':'',x.demo?'demo':'',x.t,x.a,x.th.join(' '),x.th.map(k=>(I18N.th[k]||[]).join(' ')).join(' '),D.lang[x.l],Object.values(I18N.lang).map(o=>o[x.l]).join(' '),...Object.entries(I18N.note).filter(([k])=>(x.note||'').startsWith(k)).flatMap(e=>e[1]),x.ly].join(' '))); D.items.forEach(x=>x.nt=norm(x.t));
+function fill(id,first,list){const s=$('#'+id),v=s.value;s.innerHTML='';s.add(new Option(first,''));list.forEach(([k,n])=>s.add(new Option(n,k)));s.value=v}
+const THEMES=[...new Set(D.items.flatMap(x=>x.th))];
 const F={g:x=>x.g?[x.g]:[],mo:x=>x.mood||[],tp:x=>x.tempo?[x.tempo]:[],vo:x=>x.voice?[x.voice]:[]};
 Object.entries(F).forEach(([id,f])=>{const v=[...new Set(D.items.flatMap(f))].sort();v.forEach(t=>$('#'+id).add(new Option(t,t)));if(!v.length)$('#'+id).hidden=true});
 const meta=x=>[x.g,(x.mood||[]).join(', '),x.tempo&&(x.tempo+(x.bpm?' '+x.bpm+' BPM':'')),x.voice,x.dur].filter(Boolean).join(' · ');
 const card=x=>`<article class="tr" id="t-${x.id}"><div class="row">
 <button class="pl" data-p="${x.id}" aria-label="Play ${esc(x.t)}" ${x.au||x.yt||x.sp||x.sc?'':'disabled'}>${PLAY}</button><div>
-<div class="t">${esc(x.t)}${x.u?'<span class="tag un">Unreleased</span>':''}${x.demo?'<span class="tag un">Demo</span>':''}</div><div class="m">${esc(x.a)} · ${D.lang[x.l]}</div>${meta(x)?`<div class="m">${esc(meta(x))}</div>`:''}
-${x.note?`<div class="nt">${esc(x.note)}</div>`:''}${x.u&&!x.sc&&!x.au?'<div class="nt">Private listening link on request.</div>':''}${x.img?`<img class="cv" src="${x.img}" alt="" loading="lazy">`:''}<div>${x.th.map(t=>`<button class="tag" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-<div class="ac">${x.ly?`<button data-ly="${x.id}">Lyrics</button>`:''}<a href="mailto:info.iossa@gmail.com?subject=${encodeURIComponent('Licensing: '+x.t)}&body=${encodeURIComponent('Track: '+x.t+'\nhttps://www.iossa.me/licensing/#'+x.id+'\n\nProject:\nUse:\nTerritory and term:\n')}">Request license</a><button data-cp="${x.id}">Copy link</button></div>
+<div class="t">${esc(x.t)}${x.u?`<span class="tag un">${t('unrel1')}</span>`:''}${x.demo?`<span class="tag un">${t('demo')}</span>`:''}</div><div class="m">${esc(x.a)} · ${lgN(x.l)}</div>${meta(x)?`<div class="m">${esc(meta(x))}</div>`:''}
+${x.note?`<div class="nt">${esc(noteN(x.note))}</div>`:''}${x.u&&!x.sc&&!x.au?`<div class="nt">${t('private')}</div>`:''}${x.img?`<img class="cv" src="${x.img}" alt="" loading="lazy">`:''}<div>${x.th.map(k=>`<button class="tag" data-t="${esc(k)}">${esc(thN(k))}</button>`).join('')}</div>
+<div class="ac">${x.ly?`<button data-ly="${x.id}">${t('lyrics')}</button>`:''}<a href="mailto:info.iossa@gmail.com?subject=${encodeURIComponent('Licensing: '+x.t)}&body=${encodeURIComponent('Track: '+x.t+'\nhttps://www.iossa.me/licensing/#'+x.id+'\n\nProject:\nUse:\nTerritory and term:\n')}">${t('request')}</a><button data-cp="${x.id}">${t('copy')}</button></div>
 </div></div></article>`;
 const open=new Set(['jtg','sel','es']);
 let shown=D.items;
@@ -132,13 +135,13 @@ function draw(){
  let out='';
  shown=[];
  if(q.length){ // con una ricerca: prima i brani il cui titolo corrisponde, poi il resto
-  const t=r.filter(x=>rank(x,p,q)).sort((a,b)=>rank(b,p,q)-rank(a,p,q)), o=r.filter(x=>!rank(x,p,q));
-  shown=t.concat(o);
-  out=(t.length?`<h3 class="rh">Titles <small>${t.length}</small></h3>${t.map(card).join('')}`:'')+(o.length?`<h3 class="rh">Found in lyrics, themes or credits <small>${o.length}</small></h3>${o.map(card).join('')}`:'');
+  const tm=r.filter(x=>rank(x,p,q)).sort((a,b)=>rank(b,p,q)-rank(a,p,q)), o=r.filter(x=>!rank(x,p,q));
+  shown=tm.concat(o);
+  out=(tm.length?`<h3 class="rh">${t('titles')} <small>${tm.length}</small></h3>${tm.map(card).join('')}`:'')+(o.length?`<h3 class="rh">${t('found')} <small>${o.length}</small></h3>${o.map(card).join('')}`:'');
  } else D.sections.forEach(([k,n])=>{const s=r.filter(x=>x.s===k); if(!s.length) return; const o=all||open.has(k); shown.push(...s);
-  out+=`<h2 data-s="${k}" class="${o?'open':''}" tabindex="0" role="button" aria-expanded="${!!o}">${esc(n)} <small>${s.length}</small></h2><div class="sec"${o?'':' hidden'}>${D.intro[k]?`<p class="nt">${D.intro[k]}</p>`:''}${s.map(card).join('')}</div>`;});
- $('#list').innerHTML=out||'<p>No tracks found.</p>';
- $('#n').textContent=r.length+' tracks';
+  out+=`<h2 data-s="${k}" class="${o?'open':''}" tabindex="0" role="button" aria-expanded="${!!o}">${esc((tr(I18N.sec)||{})[k]||n)} <small>${s.length}</small></h2><div class="sec"${o?'':' hidden'}>${D.intro[k]?`<p class="nt">${(tr(I18N.intro)||{})[k]||D.intro[k]}</p>`:''}${s.map(card).join('')}</div>`;});
+ $('#list').innerHTML=out||'<p>'+t('none')+'</p>';
+ $('#n').textContent=r.length+' '+t('tracks');
  mark();
 }
 function toggle(h){const s=h.nextElementSibling,o=s.hidden;s.hidden=!o;h.classList.toggle('open',o);h.setAttribute('aria-expanded',o);o?open.add(h.dataset.s):open.delete(h.dataset.s)}
@@ -188,7 +191,7 @@ function scMake(x){
 function scGo(o){o.retry=4;o.asked=Date.now();if(o.played)o.w.seekTo(0);o.w.play()}
 function scPlay(x){
  scLib().then(()=>{if(cur!==x)return;const o=scMake(x);scW=o.w;if(o.ready)scGo(o)})
-  .catch(()=>{$('#pc').textContent='Audio unavailable'});
+  .catch(()=>{$('#pc').textContent=t('noaudio')});
 }
 function step(n){
  if(!cur)return; const l=queue.filter(has), i=l.indexOf(cur), x=l[i+n];
@@ -215,7 +218,7 @@ document.addEventListener('click',e=>{
  else if(d.t){$('#th').value=d.t;draw();scrollTo({top:$('.bar').offsetTop})}
  else if(d.p){const x=get(d.p); if(cur===x) toggle_play(); else{queue=b.closest('#sh')?ordered():shown.slice();play(x)}}
  else if(d.ly){const a=b.closest('.tr'), o=a.querySelector('.ly'); if(o){o.remove();return} const p=document.createElement('div');p.className='ly';p.textContent=get(d.ly).ly;a.appendChild(p)}
- else if(d.cp){navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+'#'+d.cp).then(()=>b.textContent='Copied')}
+ else if(d.cp){navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+'#'+d.cp).then(()=>b.textContent=t('copied'))}
 });
 $('#q').addEventListener('input',draw); ['l','th',...Object.keys(F)].forEach(i=>$('#'+i).onchange=draw);
 document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('h2[data-s]'); if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(h)}});
@@ -223,12 +226,20 @@ const ordered=()=>D.sections.flatMap(([k])=>D.items.filter(x=>x.s===k));
 // link a un brano: il brano in cima, il catalogo sotto
 function jump(){const x=D.items.find(i=>i.id===location.hash.slice(1)), box=$('#sh'); box.hidden=!x; if(!x) return;
  open.add(x.s); un=false; draw();
- box.innerHTML=card(x).replace(` id="t-${x.id}"`,'')+'<p><a class="btn" href="#list" id="ex">Explore the full catalog ↓</a></p>';
+ box.innerHTML=card(x).replace(` id="t-${x.id}"`,'')+`<p><a class="btn" href="#list" id="ex">${t('explore')}</a></p>`;
  $('#ex').onclick=e=>{e.preventDefault();$('.bar').scrollIntoView({behavior:'smooth'})};
  mark(); scrollTo(0,0)}
-const HI={en:'I have organized and collected my Christian music, so you can browse it quickly and easily.',es:'He organizado y reunido mi música cristiana para que puedas explorarla de forma rápida y sencilla.',it:'Ho organizzato e raccolto la mia musica cristiana, così puoi esplorarla in modo veloce e semplice.'};
-function hello(k){$('#hello').textContent=HI[k];$('#hello').lang=k;document.querySelectorAll('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.h===k))}
-document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>hello(b.dataset.h));
-const nl=(navigator.language||'en').slice(0,2); hello(HI[nl]?nl:'en');
+function setLang(k){L=k;document.documentElement.lang=k;document.title=t('title');
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ $('#q').placeholder=t('search');$('#q').setAttribute('aria-label',t('search'));
+ fill('l',t('alll'),Object.keys(D.lang).map(c=>[c,lgN(c)]));
+ fill('th',t('allth'),THEMES.map(c=>[c,thN(c)]).sort((a,b)=>a[1].localeCompare(b[1],k)));
+ [['g','allg'],['mo','allm'],['tp','allt'],['vo','allv']].forEach(([id,key])=>{const o=$('#'+id).options;if(o&&o[0])o[0].text=t(key)});
+ [['pv','prev'],['pp','play'],['nx','next'],['pm','request'],['px','close'],['pr','pos']].forEach(([id,key])=>$('#'+id).setAttribute('aria-label',t(key)));
+ document.querySelectorAll('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.h===k));
+ try{localStorage.setItem('lic-lang',k)}catch(e){}}
+document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>{setLang(b.dataset.h);draw();if(location.hash)jump()});
+let saved;try{saved=localStorage.getItem('lic-lang')}catch(e){}
+const nl=saved||(navigator.language||'en').slice(0,2); setLang(I18N.ui[nl]?nl:'en');
 draw(); jump(); addEventListener('hashchange',jump);
 </script></body></html>
