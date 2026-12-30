@@ -104,7 +104,7 @@ Abbà è con me|Cantàmmo a Gesù!|ral|IT|father, comfort, childhood|T8naG51UH1U
 MSH = ["Anima Christi|adoration, soul","Benedizione|blessing, ending","Deposizione|burial, mourning","Dolce Il Chiodo|cross, sorrow","Ecco Il Mio Servo|servant, suffering","Gesù Gesù Yeshua|name, plea","Getsemani|agony, night, fear","Il Canto Delle Donne Piangenti|lament, women","La Pasqua Dell'Agnello|Passover, supper","O Nazareno|trial, crowd","O Rex Iudaeorum|mockery, king, Latin","Patibulum|cross, execution","Prima Caduta|fall, exhaustion","Seconda Caduta|fall, perseverance","Terza Caduta|fall, collapse","Quest'Uomo Chi è|identity, question","Sia Crocifisso|trial, mob, tension","Ti Adoriamo Cristo|adoration, cross","Tutto è Compiuto|death, fulfilment, silence"]
 UNRELEASED = [("My Lighthouse","guidance, storm, light, safety"),("Red","sacrifice, blood, love"),("Lost Then Found","lost, return, redemption"),("I Choose You","choice, commitment, love"),("I See You","being seen, compassion, loneliness"),("Learning Love","growth, forgiveness, love"),("Tomorrow Needs You","hope, staying, future, purpose"),("Trust In Me","trust, fear, reassurance"),("Jesus The Great I AM","identity, majesty, finale")]
 SELECTED = ["Come to My Table","As My Body Breaks","Born to You","The Masterpiece","Already Loved","Eden (In the Beginning)","I Stand Alone","Italy","Life Will Always Shine","War of Love","Do You Want to Be Healed?"]
-SECTIONS = [("jtg","Jesus The Great I AM"),("sel","Selected For Film"),("es","En español"),("demo","Demos · in production"),("pop","Contemporary pop"),("nap","Neapolitan"),("cag","Cantàmmo a Gesù!"),("msh","M’ Shalem · Passion musical"),("ral","Rallégrati! · Nativity musical"),("tri","Trinity Trilogy")]
+SECTIONS = [("jtg","Jesus The Great I AM"),("sel","Selected For Film"),("es","En español"),("demo","Demos · in production"),("pop","Contemporary pop"),("nap","Neapolitan"),("cag","Cantàmmo a Gesù!"),("live","Live · Una Porta di Speranza"),("msh","M’ Shalem · Passion musical"),("ral","Rallégrati! · Nativity musical"),("tri","Trinity Trilogy")]
 LANG = {"EN":"English","ES":"Spanish","IT":"Italian","NAP":"Neapolitan","HE":"Hebrew"}
 # inediti: percorso privato SoundCloud codificato (non compare in chiaro nel repository)
 PRIVATE = [('Italy', 'Iossa & Tiberio Gracco', 'sel', 'EN', 'emigration, homeland, journey, Jonah, Pinocchio, prophet', 'dHJhY2tzLzIyNjI2ODIwODg/c2VjcmV0X3Rva2VuPXMtc2s5U3RUVm1rNXc=', 0, "An emigrant's homeland tribute, layered through the journey of Pinocchio, a modern metaphor of the Biblical story of the prophet Jonah."), ('Madre del Canto Nuevo', 'Iossa & Sofia di Tommaso', 'new', 'ES', 'Virgin Mary, aire de zamba, classical guitar, duet', 'dHJhY2tzLzI0NjY2NjE1NjY/c2VjcmV0X3Rva2VuPXMtMUpVdE42eUhmdDg=', 0, ''), ('Con Vos Mi Jesús', 'Iossa', 'new', 'ES', 'evangelisation, uplifting, youth, mission', 'dHJhY2tzLzI0MTExOTE4MDM/c2VjcmV0X3Rva2VuPXMteWdiVEpxVTk3VHk=', 0, "Inspired by Pope Leo XIV's visit to Argentina."), ('By the River', 'Graceful Movement feat. Iossa', 'demo', 'EN', 'river', 'dHJhY2tzLzEyNzA1ODE2MDQ/c2VjcmV0X3Rva2VuPXMtajBqb2NwMUpUaEE=', 1, ''), ('Isaiah 65, 17 (The Song of Hope)', 'GMJ & Iossa', 'demo', 'EN', 'hope, prophecy, new creation', 'dHJhY2tzLzkwOTE0NjI1Nz9zZWNyZXRfdG9rZW49cy1sM2t0WmZSVVpUTg==', 1, ''), ('The Covenant', 'Iossa', 'demo', 'EN', 'covenant, promise', 'dHJhY2tzLzE4MDI5MjcwODg/c2VjcmV0X3Rva2VuPXMtUXdLSk5xak5valQ=', 1, ''), ('Your Love Makes Me Dream', 'Iossa with Roger Ryan', 'demo', 'EN', 'love, dream', 'dHJhY2tzLzE0MjI2OTg0OTE/c2VjcmV0X3Rva2VuPXMtR2FBU3RQMGltd0E=', 1, ''), ('El Amor No Es Amado', 'Iossa', 'demo', 'ES', 'urban, Latin, collaboration, semi-instrumental', 'dHJhY2tzLzE4MDI4MTc1ODg/c2VjcmV0X3Rva2VuPXMtMUtoVXpNcjJad2Q=', 1, 'Semi-instrumental demo for Latin American Christian urban music: chorus sung by Iossa, verses left open for rappers and other collaborating artists.'), ('El Que Viene de Arriba', 'Iossa', 'demo', 'ES', 'urban, Latin, collaboration, semi-instrumental', 'dHJhY2tzLzE4MDI5MDQ1NjQ/c2VjcmV0X3Rva2VuPXMtY2psZnU2YTFLOHU=', 1, 'Semi-instrumental demo for Latin American Christian urban music: chorus sung by Iossa, verses left open for rappers and other collaborating artists.'), ('De Que Te Quejas', 'Iossa', 'demo', 'ES', 'urban, Latin, collaboration, semi-instrumental', 'dHJhY2tzLzE4MDI5MTc1NTQ/c2VjcmV0X3Rva2VuPXMtU2NTRFVGSlJvS3M=', 1, 'Semi-instrumental demo for Latin American Christian urban music: chorus sung by Iossa, verses left open for rappers and other collaborating artists.')]
@@ -178,14 +178,33 @@ for x in items:
     elif s0 in ("msh","ral"): continue
     elif l=="NAP" or (l=="IT" and s0=="solo"): x["s"]="nap"
     elif l=="EN": x["s"]="pop"
+# brani di studio dello stesso disco o album, con id fisso
+for t, i, l in [("Figlio di Re","figliodire","IT"), ("La fede di Maria","lafededimaria-studio","IT"), ("M' Shalem","mshalem-studio","IT"), ("Vieni dal Libano","vienidallibano","IT")]:
+    same = next((x for x in items if key(x["t"]) == key(t)), None)
+    items.append(dict(t=t,a="Cantàmmo a Gesù!",s="cag",l=l,th=list(same["th"]) if same else [],yt="",sp="",ly=same["ly"] if same else saved.get(t,""),u=0,fid=i))
+# album dal vivo "Una Porta di Speranza": sezione a sé, nell'ordine del disco
+LIVE = ["Ammore è 'o nomme tuojo","Alleluia (Loda il Signore)","Vieni dal Libano","Per un breve istante","Tu sei l'Eternità","La mia famiglia","Ti farò mia sposa","Shalom Lakh Miryam","Montesanto","Figlio di Re","Liberi","Vai, vai","Il Bambino Gesù","Cantàmmo a Gesù","M' Shalem","'A Fede 'e Maria"]
+porta = {key(k): v["text"] for k, v in json.load(open("porta_lyrics.json", encoding="utf-8")).items()}
+for t in LIVE:
+    same = next((x for x in items if key(x["t"]) == key(t)), None)
+    ly = saved.get(t + " (live)") or (same and same["ly"]) or porta.get(key(t), "")
+    items.append(dict(t=t+" (live)",a="Iossa & Cantàmmo a Gesù!",s="live",l=same["l"] if same else "IT",th=list(same["th"]) if same else [],yt="",sp="",ly=ly,u=0,fid=key(t)+"-live"))
+# senza file di studio: restano solo nella sezione Live
+items = [x for x in items if not (x["s"] != "live" and x["t"] in ("Vai, vai", "Shalom Lakh Miryam"))]
+# musical nell'ordine della storia, come nel disco
+TRACKS = {"msh": ["Ti Adoriamo Cristo","La Pasqua Dell'Agnello","Getsemani","Sia Crocifisso","Anima Christi","Patibulum","Prima Caduta","La fede di Maria","O Nazareno","Ecco Il Mio Servo","Seconda Caduta","Il Canto Delle Donne Piangenti","Terza Caduta","Quest'Uomo Chi è","Dolce Il Chiodo","Gesù Gesù Yeshua","O Rex Iudaeorum","Tutto è Compiuto","Deposizione","M' Shalem","Benedizione"],
+          "ral": ["Voce di uno","Rallégrati, piena di grazia","Benedetta tu fra le donne","Lo chiamerai Gesù","Ho fede in Dio, ho fede in te","E tu Betlemme","Nella grotta","Vi annuncio una grande gioia","Andiamo a Betlemme","Il Bambino Gesù (Rallégrati!)","Abbà è con me"]}
 order = [s for s,_ in SECTIONS]
 # primi brani di Contemporary pop, in quest'ordine
 FIRST = ["M' Shalem (Fulfilled in You)", "Alleluia (Praise the Lord)", "God is at Work"]
-items.sort(key=lambda x: (order.index(x["s"]), FIRST.index(x["t"]) if x["t"] in FIRST else len(FIRST)))
+def posizione(x):
+    if x["s"] in TRACKS: return TRACKS[x["s"]].index(x["t"])
+    return FIRST.index(x["t"]) if x["t"] in FIRST else len(FIRST)
+items.sort(key=lambda x: (order.index(x["s"]), posizione(x)))
 seen = {}
 for x in items:
-    b = key(x["t"]) or "track"; seen[b] = seen.get(b,0)+1
-    x["id"] = b if seen[b]==1 else f"{b}-{seen[b]}"
+    b = key(x["t"]) or "track"; seen[b] = seen.get(b,0)+(0 if "fid" in x else 1)
+    x["id"] = x.pop("fid", None) or (b if seen[b]==1 else f"{b}-{seen[b]}")
     x["au"] = 1 if os.path.exists(f"licensing/audio/{x['id']}.mp3") else 0  # mp3 interno
     x["sel"] = SELECTED.index(x["t"])+1 if x["t"] in SELECTED else 0
 os.makedirs("licensing", exist_ok=True)
@@ -200,9 +219,9 @@ for x in items:
         d = int(float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p])))
         x["dur"] = "%d:%02d" % divmod(d, 60)
     x.update(META.get(x["id"], {}))
-# audio dall'album dal vivo (Una Porta di Speranza): suffisso nel titolo, id e link invariati
+# manca il file della versione originale: il titolo dice quale versione si ascolta
 for x in items:
-    if x["id"] in ("vaivai", "shalomlakhmiryam"): x["t"] += " (live)"
+    if x["id"] == "tuseipreziosoaimieiocchi": x["t"] += " (Worship Version)"
 data = json.dumps({"items":items,"sections":SECTIONS,"intro":INTRO,"lang":LANG}, ensure_ascii=False).replace("</","<\\/")
 page = open("licensing_template.html", encoding="utf-8").read().replace("__DATA__", data)
 open("licensing/index.html","w",encoding="utf-8").write(page)
