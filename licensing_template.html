@@ -67,11 +67,12 @@ body.playing{padding-bottom:150px}
 #pe .yt{width:240px;height:135px;margin-left:auto;margin-right:auto}
 @media(max-width:600px){.f{flex-wrap:nowrap;overflow-x:auto}.f>*{flex:none}#n{margin-left:0}}
 .nt a{color:inherit;text-decoration:underline}
+.rh{margin:24px 0 6px}.rh small{opacity:.6;font-weight:400}
 </style></head><body>
 <header class="w">
 <a href="/"><img src="/assets/iossa-wordmark.svg" alt="Iossa"></a>
 <h1>Music for picture</h1>
-<p>Christian music by Iossa for film, TV and media: pop, worship, Neapolitan and Latin songs, Passion and Nativity musicals.</p>
+<p>I have organized and collected my Christian music released so far, and a good part of the unreleased work too, so you can browse it quickly and efficiently.</p>
 <p>Licensing handled directly. Listen here, no account needed.</p>
 <p><a class="btn main" href="mailto:info.iossa@gmail.com?subject=Licensing%20enquiry">Licensing enquiry</a></p>
 </header>
@@ -101,9 +102,12 @@ body.playing{padding-bottom:150px}
 <script>
 const D=__DATA__;
 const $=s=>document.querySelector(s), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’‘`´]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const squash=s=>s.replace(/ /g,'');
+// punteggio del titolo: uguale > inizia > contiene > tutte le parole
+const rank=(x,p,q)=>x.nt===p||squash(x.nt)===squash(p)?4:x.nt.startsWith(p)?3:squash(x.nt).includes(squash(p))?2:q.every(w=>x.nt.includes(w))?1:0;
 let un=false;
-D.items.forEach(x=>x.h=norm([x.g||'',(x.mood||[]).join(' '),x.tempo||'',x.voice||'',x.note||'',x.u?'unreleased':'',x.demo?'demo':'',x.t,x.a,x.th.join(' '),D.lang[x.l],x.ly].join(' ')));
+D.items.forEach(x=>x.h=norm([x.g||'',(x.mood||[]).join(' '),x.tempo||'',x.voice||'',x.note||'',x.u?'unreleased':'',x.demo?'demo':'',x.t,x.a,x.th.join(' '),D.lang[x.l],x.ly].join(' '))); D.items.forEach(x=>x.nt=norm(x.t));
 Object.entries(D.lang).forEach(([k,v])=>$('#l').add(new Option(v,k)));
 [...new Set(D.items.flatMap(x=>x.th))].sort((a,b)=>a.localeCompare(b)).forEach(t=>$('#th').add(new Option(t,t)));
 const F={g:x=>x.g?[x.g]:[],mo:x=>x.mood||[],tp:x=>x.tempo?[x.tempo]:[],vo:x=>x.voice?[x.voice]:[]};
@@ -118,13 +122,17 @@ ${x.note?`<div class="nt">${esc(x.note)}</div>`:''}${x.u&&!x.sc&&!x.au?'<div cla
 const open=new Set(['jtg','sel','es']);
 let shown=D.items;
 function draw(){
- const q=norm($('#q').value).split(/\s+/).filter(Boolean), l=$('#l').value, th=$('#th').value, fv=Object.keys(F).map(k=>[F[k],$('#'+k).value]).filter(p=>p[1]);
+ const p=norm($('#q').value), q=p.split(' ').filter(Boolean), l=$('#l').value, th=$('#th').value, fv=Object.keys(F).map(k=>[F[k],$('#'+k).value]).filter(p=>p[1]);
  $('#bu').classList.toggle('on',un); $('#ba').classList.toggle('on',!un);
- let r=D.items.filter(x=>q.every(w=>x.h.includes(w))&&(!l||x.l===l)&&(!th||x.th.includes(th))&&fv.every(([f,v])=>f(x).includes(v))&&(!un||x.u));
+ let r=D.items.filter(x=>(q.every(w=>x.h.includes(w))||(p&&rank(x,p,q)))&&(!l||x.l===l)&&(!th||x.th.includes(th))&&fv.every(([f,v])=>f(x).includes(v))&&(!un||x.u));
  const all=un||q.length||l||th||fv.length;
  let out='';
  shown=[];
- D.sections.forEach(([k,n])=>{const s=r.filter(x=>x.s===k); if(!s.length) return; const o=all||open.has(k); shown.push(...s);
+ if(q.length){ // con una ricerca: prima i brani il cui titolo corrisponde, poi il resto
+  const t=r.filter(x=>rank(x,p,q)).sort((a,b)=>rank(b,p,q)-rank(a,p,q)), o=r.filter(x=>!rank(x,p,q));
+  shown=t.concat(o);
+  out=(t.length?`<h3 class="rh">Titles <small>${t.length}</small></h3>${t.map(card).join('')}`:'')+(o.length?`<h3 class="rh">Found in lyrics, themes or credits <small>${o.length}</small></h3>${o.map(card).join('')}`:'');
+ } else D.sections.forEach(([k,n])=>{const s=r.filter(x=>x.s===k); if(!s.length) return; const o=all||open.has(k); shown.push(...s);
   out+=`<h2 data-s="${k}" class="${o?'open':''}" tabindex="0" role="button" aria-expanded="${!!o}">${esc(n)} <small>${s.length}</small></h2><div class="sec"${o?'':' hidden'}>${D.intro[k]?`<p class="nt">${D.intro[k]}</p>`:''}${s.map(card).join('')}</div>`;});
  $('#list').innerHTML=out||'<p>No tracks found.</p>';
  $('#n').textContent=r.length+' tracks';
