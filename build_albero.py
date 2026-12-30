@@ -223,6 +223,26 @@ for ch in CH:
     tid=TESTI[ch['t']][0]
     ch['g']=[i for i in range(len(F)) if i not in ch['f'] and SEZ[tid](i)]
     print(tid,len(ch['f']),len(ch['g']),end='; ')
+# sezioni indicate da Angelo (2026-12-30) e, intorno alle uscite principali, le vicine con luce più tenue
+def dd(i,a,b): return a<=F[i]['d']<=b
+def day(i): return F[find(i)]['d']
+SEZ2={'dance':lambda i:dd(i,'2012',day('surrender')) and F[i]['d']<day('surrender') and F[i]['c']!='mus',
+ 'fede':lambda i:dd(i,day('leap-of-faith'),day('north-to-south')),
+ 'voci':lambda i:dd(i,day('don-t-be-fool'),day('never-go-back')),
+ 'cantammo':lambda i:dd(i,'2018','2019-12-31') and ln(i,'cat')}
+for ch in CH:
+    tid=TESTI[ch['t']][0]; sid,url,start=SUONA[tid]; j=find(sid)
+    ch['s']=j; ch['a']=(url+('#t=%d'%start if start else '')) if url else F[j]['au']
+    tx=T[ch['t']]
+    if j not in ch['f'] and math.hypot(F[j]['x']-tx['x']-tx['w']/2,F[j]['yw']-tx['y'])<900: ch['f'].insert(0,j)
+    for extra in {'primo':['cellule'],'life':['give-a-voice'],'cantammo':['vieni-signor-gesu','figlio-di-re']}.get(tid,[]):
+        if find(extra) not in ch['f']: ch['f'].append(find(extra))
+    near={i for i,f in enumerate(F) for m in ch['f'] if math.hypot(f['x']-F[m]['x'],f['yw']-F[m]['yw'])<430}
+    more={i for i in range(len(F)) if SEZ2.get(tid,lambda i:False)(i)}
+    base_=set() if tid in('dance','fede','voci') else set(ch['g'])
+    ch['g']=sorted((base_|near|more)-set(ch['f']))
+    assert ch['a'],tid
+FIN=dict(s=find(FINE[0]),a=FINE[1]+'#t=%d'%FINE[2])
 vine=[]
 for a,b,t in INTRECCI:
     y0=min(yy(t)+260,FORK[a]-200,FORK[b]-200); y1=yy(t)-240
@@ -258,7 +278,7 @@ print('catalogo',len(L),'voci, tutte nell’albero in',len(F),'frutti')
 _cv=json.load(open(ROOT+'/albero/covers.json'))
 for f in F:
     if f.get('img') in _cv: f['img']=_cv[f['img']]
-data=dict(links=links,dbl=dbl,vine=vine,W=W,H=round(HW),cats=CATS,br=br,f=F,txt=T,ch=CH,years=[[y,round(yy(y))] for y in range(Y0,Y1)])
+data=dict(links=links,dbl=dbl,vine=vine,W=W,H=round(HW),cats=CATS,br=br,f=F,txt=T,ch=CH,fin=FIN,years=[[y,round(yy(y))] for y in range(Y0,Y1)])
 html=open(ROOT+'/albero/template.html').read().replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('</','<\\/'))
 open(ROOT+'/albero/index.html','w').write(html)
 print(len(F),'frutti',collections.Counter(f['c'] for f in F),'mondo',W,round(HW),'audio',sum(1 for f in F if f['au']))

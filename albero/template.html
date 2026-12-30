@@ -35,6 +35,11 @@ button,a.b{font:600 12px/1.2 "Montserrat",system-ui,sans-serif;letter-spacing:.0
 .fr.on::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:0 0 0 6px var(--k),0 0 55px 20px var(--k);opacity:.15;animation:glow var(--dur,2.4s) ease-in-out var(--del,0s) infinite}
 @keyframes glow{0%,100%{opacity:.08}50%{opacity:1}}
 .fr.dim.on::after{display:none}
+.fr.on.soft::after{animation-name:glow2;box-shadow:0 0 0 4px var(--k),0 0 36px 12px var(--k)}
+.fr.on.wk::after{animation-name:glow3;box-shadow:0 0 0 3px var(--k),0 0 24px 7px var(--k)}
+@keyframes glow2{0%,100%{opacity:.12}50%{opacity:.55}}
+@keyframes glow3{0%,100%{opacity:.04}50%{opacity:.32}}
+.fr.play{z-index:4;transform:scale(1.45)}
 @media (prefers-reduced-motion:reduce){.fr.on::after{animation:none;opacity:.7}}
 .tx.rd{box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 60%,transparent),0 0 34px 8px color-mix(in srgb,var(--k) 35%,transparent);background:var(--card)}
 #guide{position:fixed;left:50%;top:86px;transform:translateX(-50%);width:min(360px,calc(100vw - 24px));padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 30px #0006;font-size:15px;line-height:1.4;text-align:center;z-index:30;display:none;cursor:pointer}
@@ -215,53 +220,104 @@ function scSetup(){const f=D.f.find(f=>f.au&&f.au.startsWith('sc:'));if(!f)retur
     sc.bind(SC.Widget.Events.PLAY_PROGRESS,()=>{if(scWant)mark(true);else sc.pause()})};
   document.body.append(fr,js)}
 function quiet(){audio.pause();scWant=false;if(scReady)sc.pause();mark(false);clearTimeout(stopT)}
-function hear(f){quiet();if(!sound||!f.au)return false;
+function hear(f,url,long){const au=url||f.au;quiet();if(!sound||!au)return false;f={au};
   if(f.au.startsWith('sc:')){scWant=true;if(scReady){const u=f.au.slice(3);if(u!==scNow){scNow=u;sc.load(u,{auto_play:true})}else{sc.seekTo(0);sc.play()}}}else{audio.src=f.au;audio.volume=1;audio.play().then(()=>mark(true)).catch(()=>{})}
-  stopT=setTimeout(quiet,28000);return true}
-function light(i,extra=[]){const on=new Set([...i,...extra]);txt.forEach(d=>d.classList.remove('rd'));world.querySelectorAll('.ln').forEach(p=>p.classList.toggle('hi',i.includes(+p.dataset.a)||i.includes(+p.dataset.b)));fr.forEach((b,j)=>{const v=on.has(j);if(v&&!b.classList.contains('on')){const d=1.4+Math.random()*2.2;b.style.setProperty('--dur',d.toFixed(2)+'s');b.style.setProperty('--del',(-Math.random()*d).toFixed(2)+'s')}b.classList.toggle('on',v)})}
+  if(!url)stopT=setTimeout(quiet,28000);return true}
+const woke=new Set();
+function light(i,extra=[],play=-1){const main=new Set(i),sec=new Set(extra);txt.forEach(d=>d.classList.remove('rd'));
+  world.querySelectorAll('.ln').forEach(p=>p.classList.toggle('hi',main.has(+p.dataset.a)||main.has(+p.dataset.b)));
+  fr.forEach((b,j)=>{const m=main.has(j)||j===play,so=!m&&sec.has(j),w=!m&&!so&&woke.has(j),v=m||so||w;
+    if(v&&!b.classList.contains('on')){const d=1.4+Math.random()*2.2;b.style.setProperty('--dur',d.toFixed(2)+'s');b.style.setProperty('--del',(-Math.random()*d).toFixed(2)+'s')}
+    b.classList.toggle('on',v);b.classList.toggle('soft',so);b.classList.toggle('wk',w);b.classList.toggle('play',j===play)})}
 /* percorso */
 let idx=0,auto=false,tmr;
 $('#years').innerHTML=D.ch.map((c,i)=>`<button data-i="${i}"></button>`).join('');
 function setAuto(v){auto=v;$('#pp').textContent=v?'❚❚':'▶\uFE0E';$('#pp').ariaLabel=v?T_.pause:T_.resume;clearTimeout(tmr)}
 function open(){$('#intro').style.display='none';$('#dock').style.display='block';$('#legend').style.display='flex'}
-function chapterRect(c){
-  const t=D.txt[c.t],phone=innerWidth<700,dist=f=>Math.hypot(f.x-t.x-t.w/2,f.yw-t.y-t.h/2);
-  let main=c.f.map(i=>D.f[i]);
-  /* senza uscite principali la camera include le minori vicine al testo */
-  if(!main.length)main=c.g.map(i=>D.f[i]).filter(f=>dist(f)<650).sort((a,b)=>dist(a)-dist(b)).slice(0,10);
+/* regia: con il testo la camera scorre lungo i rami e poi resta, in lento movimento, su testo e copertine;
+   senza testo è un unico movimento continuo sopra le copertine, senza soste */
+const phone=()=>innerWidth<700, noText=()=>document.body.classList.contains('notx');
+const clampv=(v,a,b)=>a>b?(a+b)/2:Math.max(a,Math.min(b,v));
+const center=ids=>({x:ids.reduce((s,i)=>s+D.f[i].x,0)/ids.length,y:ids.reduce((s,i)=>s+D.f[i].yw,0)/ids.length});
+/* le copertine della sezione che stanno alla sua altezza; se non ce ne sono, quelle accanto al testo */
+function region(c){const t=D.txt[c.t];let ids=[...new Set([c.s,...c.f])].filter(i=>Math.abs(D.f[i].yw-c.y)<650);
+  for(let r=450;ids.length<2&&r<2000;r+=250)ids=[...new Set([...ids,...D.f.map((f,i)=>i).filter(i=>Math.abs(D.f[i].yw-c.y)<r*.7&&Math.abs(D.f[i].x-t.x-t.w/2)<r)])];
+  return ids}
+/* inquadratura con testo: mai stretta sul solo testo, che però resta tutto visibile */
+function shot(c,p=0){const t=D.txt[c.t],main=region(c).filter(i=>i===c.s||c.f.includes(i)||!c.f.length).map(i=>D.f[i]);
   let x0=t.x,y0=t.y,x1=t.x+t.w,y1=t.y+t.h;
-  main.forEach(f=>{x0=Math.min(x0,f.x-f.r);y0=Math.min(y0,f.yw-f.r);x1=Math.max(x1,f.x+f.r);y1=Math.max(y1,f.yw+f.r+40)});
-  const cap=phone?.5:.72,r=fit(x0-120,y0-120,x1+120,y1+120,cap);
-  if(phone&&r.k<.42){ /* telefono: prima il testo, poi le copertine */ const q=fit(t.x-20,t.y-20,t.x+t.w+20,t.y+t.h+20,cap);return[q,main.length?fit(x0-80,y0-80,x1+80,y1+80,cap):null]}
-  return[r,null]}
+  main.forEach(f=>{x0=Math.min(x0,f.x-f.r);y0=Math.min(y0,f.yw-f.r);x1=Math.max(x1,f.x+f.r);y1=Math.max(y1,f.yw+f.r)});
+  const top=86,bot=64,h=innerHeight-top-bot,lo=phone()?.36:.5,hi=phone()?.5:.72;
+  const k=clampv(Math.min((innerWidth-24)/(x1-x0+160),h/(y1-y0+160)),lo,hi)*(1-.08*p);
+  const q=center(region(c));
+  let x=(x0+x1)/2+(q.x-(x0+x1)/2)*p*.6, y=(y0+y1)/2+(q.y-(y0+y1)/2)*p*.6;
+  x=clampv(x,t.x+t.w-(innerWidth/2-6)/k,t.x+(innerWidth/2-6)/k);
+  y=clampv(y,t.y+t.h-(innerHeight/2-bot)/k,t.y+(innerHeight/2-top)/k);
+  return{x,y:y+(bot-top)/2/k,k}}
+function place(to){cam={x:to.x,y:to.y,k:to.k};
+  world.style.transform=`translate(${innerWidth/2-cam.x*cam.k}px,${innerHeight/2-cam.y*cam.k}px) scale(${cam.k})`}
+/* le copertine prendono vita man mano che la camera le raggiunge */
+function wake(){const lim=cam.y-innerHeight*.2/cam.k,half=innerWidth/cam.k;let n=0;
+  D.f.forEach((f,i)=>{if(!woke.has(i)&&f.yw>lim&&Math.abs(f.x-cam.x)<half){woke.add(i);n++;const b=fr[i];
+    if(!b.classList.contains('on')){const d=1.6+Math.random()*2.2;b.style.setProperty('--dur',d.toFixed(2)+'s');b.style.setProperty('--del',(-Math.random()*d).toFixed(2)+'s');b.classList.add('on','wk')}}})}
+let now_=-1;
+function enter(i,play=true){idx=i;const c=D.ch[i],all=[...$('#years').children],name=all[i].textContent,b=all.find(q=>q.textContent===name);
+  all.forEach(q=>q.classList.toggle('on',q===b));
+  $('#years').scrollTo({left:b.offsetLeft-$('#years').offsetLeft-50,behavior:'smooth'});
+  grow(c.y);light(c.f,c.g,c.s);txt[c.t].classList.add('rd');now_=i;if(play)hear(D.f[c.s],c.a)}
+function run(step){cancelAnimationFrame(craf);let last=performance.now();
+  const tick=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(step(dt)!==false)craf=requestAnimationFrame(tick)};craf=requestAnimationFrame(tick)}
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+/* con testo: viaggio lungo i rami, poi lettura */
+function withText(i){const c=D.ch[i],a={...cam},z=shot(c);
+  const between=D.f.filter(f=>f.yw<=Math.max(a.y,z.y)&&f.yw>=Math.min(a.y,z.y)&&Math.abs(f.x-(a.x+z.x)/2)<900);
+  const m=between.length?{x:between.reduce((s,f)=>s+f.x,0)/between.length,y:(a.y+z.y)/2}:{x:(a.x+z.x)/2,y:(a.y+z.y)/2};
+  const T=4.2,read=Math.max(14,4+D.txt[c.t].p[lang].split(' ').length/3.8);let t=0,in_=false;
+  enter(i,false);hear(D.f[c.s],c.a);
+  run(dt=>{t+=dt;
+    if(t<T){const p=ease(t/T),u=1-p,dip=1-.25*Math.sin(Math.PI*p);
+      place({x:u*u*a.x+2*u*p*(2*m.x-(a.x+z.x)/2)+p*p*z.x,y:u*u*a.y+2*u*p*m.y+p*p*z.y,k:a.k*Math.pow(z.k/a.k,p)*dip})}
+    else{const p=Math.min(1,(t-T)/read);place(shot(c,(1-Math.cos(Math.PI*p))/2))}
+    wake();
+    if(t>T+read){if(!auto)return false;if(i<D.ch.length-1)walk(i+1);else finale();return false}})}
+/* senza testo: una sola linea continua che passa per le copertine di ogni sezione */
+const DUR=12;
+function points(){const P=D.ch.map((c,i)=>{const q=center(region(c));return{x:q.x+(i%2?70:-70),y:c.y-60}});
+  /* la camera sale sempre: mai ferma né indietro su un tratto */
+  for(let i=1;i<P.length;i++)P[i].y=Math.min(P[i].y,P[i-1].y-120);
+  return P}
+function spline(P,u){const n=P.length,i=Math.max(0,Math.min(n-2,Math.floor(u))),t=u-i,g=j=>P[Math.max(0,Math.min(n-1,j))];
+  const f=k=>{const a=g(i-1)[k],b=g(i)[k],c=g(i+1)[k],d=g(i+2)[k];return .5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t)};
+  return{x:f('x'),y:f('y')}}
+function noTextRun(i){const P=points(),n=P.length;P.unshift({x:P[0].x,y:P[0].y+500});P.push({x:P[n-1].x,y:P[n-1].y-300});
+  /* il tratto u (1..n) corrisponde alle sezioni */
+  let u=i+.55,a={...cam},blend=0;const k=phone()?.42:.6;enter(i);
+  run(dt=>{u+=dt/DUR;blend=Math.min(1,blend+dt/2.5);
+    const q=spline(P,u),p=ease(blend),kk=k*(1+.07*Math.sin(u*2.1));
+    place({x:a.x+(q.x-a.x)*p,y:a.y+(q.y-a.y)*p,k:a.k+(kk-a.k)*p});wake();
+    const j=Math.max(0,Math.min(n-1,Math.round(u)-1));if(j!==idx){if(!auto)return false;enter(j)}
+    if(u>n+.45){finale();return false}})}
 function guide(){const g=$('#guide');g.innerHTML=T_.end.map(t=>`<p>${t}</p>`).join('');g.classList.add('on')}
 function unguide(){$('#guide').classList.remove('on')}
 $('#guide').onclick=unguide;
 /* fine del percorso: albero intero e istruzioni per i filtri */
-function finale(){setAuto(false);quiet();closeCard();unhint();grow(0);light([]);guide();fly(overview(),2600)}
+function finale(){setAuto(false);closeCard();unhint();grow(0);D.f.forEach((f,i)=>woke.add(i));light([],[],D.fin.s);guide();fly(overview(),3200);hear(D.f[D.fin.s],D.fin.a,true)}
 function walk(i){
-  unguide();open();idx=Math.max(0,Math.min(D.ch.length-1,i));const c=D.ch[idx];clearTimeout(tmr);closeCard();
-  const all=[...$('#years').children],name=all[idx].textContent,b=all.find(q=>q.textContent===name);
-  all.forEach(q=>q.classList.toggle('on',q===b));
-  $('#years').scrollTo({left:b.offsetLeft-$('#years').offsetLeft-50,behavior:'smooth'});
-  grow(c.y);const[a,z]=chapterRect(c);fly(a);light(c.f,c.g);txt[c.t].classList.add('rd');
-  const played=c.f.length?hear(D.f[c.f[0]]):(quiet(),false);
-  if(!auto)return;
-  const ms=1000*Math.max(4+D.txt[c.t].p[lang].split(' ').length/3.8,played?14:0);
-  tmr=setTimeout(()=>{if(z)fly(z);tmr=setTimeout(()=>{if(idx<D.ch.length-1)walk(idx+1);else finale()},z?ms*.35:ms*.0)},z?ms*.65:ms);
-}
+  unguide();open();i=Math.max(0,Math.min(D.ch.length-1,i));clearTimeout(tmr);closeCard();
+  if(!auto){enter(i);const c=D.ch[i];fly(noText()?{...center(region(c)),k:phone()?.42:.6}:shot(c));return}
+  if(noText())noTextRun(i);else withText(i)}
 function step(){if(idx<D.ch.length-1)walk(idx+1);else finale()}
 function explore(){if(auto)setAuto(false);cancelAnimationFrame(craf)}
 let hintT;
 function hint(){const h=$('#hint');h.innerHTML=T_.help.map(t=>`<p>${t}</p>`).join('');h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(unhint,11000)}
 function unhint(){$('#hint').classList.remove('on')}
 $('#hint').onclick=unhint;
-$('#go').onclick=()=>{hint();setAuto(true);cam=fit(M-600,D.H-900,M+600,D.H);apply();walk(0)};
+$('#go').onclick=()=>{hint();woke.clear();setAuto(true);cam=fit(M-600,D.H-900,M+600,D.H);apply();walk(0)};
 $('#all').onclick=()=>{hint();open();setAuto(false);grow(0);fly(overview())};
 $('#prev').onclick=()=>walk(idx-1);$('#next').onclick=()=>step();
-$('#pp').onclick=()=>{if(auto){setAuto(false);quiet()}else{setAuto(true);walk(idx)}};
+$('#pp').onclick=()=>{if(auto){setAuto(false);cancelAnimationFrame(craf);quiet()}else{setAuto(true);walk(idx)}};
 $('#years').onclick=e=>{const b=e.target.closest('button');if(b)walk(+b.dataset.i)};
-$('#txb').onclick=()=>{const on=$('#txb').classList.toggle('on');document.body.classList.toggle('notx',!on)};
+$('#txb').onclick=()=>{const on=$('#txb').classList.toggle('on');document.body.classList.toggle('notx',!on);if(auto)walk(idx)};
 $('#snd').onclick=()=>{sound=!sound;$('#snd').classList.toggle('on',sound);if(!sound)quiet()};
 function zoom(f,px=innerWidth/2,py=innerHeight/2){const k=Math.max(.08,Math.min(2,cam.k*f)),wx=cam.x+(px-innerWidth/2)/cam.k,wy=cam.y+(py-innerHeight/2)/cam.k;
   cam={x:wx-(px-innerWidth/2)/k,y:wy-(py-innerHeight/2)/k,k};apply()}
