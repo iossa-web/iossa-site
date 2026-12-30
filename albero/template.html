@@ -39,7 +39,7 @@ button,a.b{font:600 12px/1.2 "Montserrat",system-ui,sans-serif;letter-spacing:.0
 .fr.on.wk::after{animation-name:glow3;box-shadow:0 0 0 3px var(--k),0 0 24px 7px var(--k)}
 @keyframes glow2{0%,100%{opacity:.12}50%{opacity:.55}}
 @keyframes glow3{0%,100%{opacity:.04}50%{opacity:.32}}
-.fr.play{z-index:4;transform:scale(1.45)}
+.fr.play{z-index:4}
 @media (prefers-reduced-motion:reduce){.fr.on::after{animation:none;opacity:.7}}
 .tx.rd{box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 60%,transparent),0 0 34px 8px color-mix(in srgb,var(--k) 35%,transparent);background:var(--card)}
 #guide{position:fixed;left:50%;top:86px;transform:translateX(-50%);width:min(360px,calc(100vw - 24px));padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 30px #0006;font-size:15px;line-height:1.4;text-align:center;z-index:30;display:none;cursor:pointer}
@@ -201,6 +201,17 @@ function overview(){const b=bounds();return fit(b.x0,b.y0,b.x1,b.y1,1)}
 /* suono: solo gli mp3 disponibili, senza player in vista */
 const audio=new Audio();let sound=true,stopT;
 let unlocked=false;
+let ac,gain,leaving=false;
+function wire(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  if(navigator.audioSession)navigator.audioSession.type='playback';
+  ac=new C();gain=ac.createGain();ac.createMediaElementSource(audio).connect(gain);gain.connect(ac.destination)}
+  if(ac.state!=='running')ac.resume()}catch(e){}}
+function ramp(to,sec,from){if(!gain)return;const g=gain.gain,n=ac.currentTime,v=from===undefined?g.value:from;
+  g.cancelScheduledValues(n);g.setValueAtTime(v,n);g.linearRampToValueAtTime(to,n+sec)}
+/* lunga dissolvenza: si sta lasciando la regione */
+const FADE=5;
+function leave(sec=FADE){if(leaving)return;leaving=true;ramp(0,sec)}
+addEventListener('click',wire,true);addEventListener('pointerup',wire,true);
 function unlock(){if(unlocked)return;unlocked=true;
   const n=400,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
   w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
@@ -219,9 +230,9 @@ function scSetup(){const f=D.f.find(f=>f.au&&f.au.startsWith('sc:'));if(!f)retur
   js.onload=()=>{sc=SC.Widget(fr);sc.bind(SC.Widget.Events.READY,()=>{scReady=true;if(scWant)sc.play()});
     sc.bind(SC.Widget.Events.PLAY_PROGRESS,()=>{if(scWant)mark(true);else sc.pause()})};
   document.body.append(fr,js)}
-function quiet(){audio.pause();scWant=false;if(scReady)sc.pause();mark(false);clearTimeout(stopT)}
+function quiet(){leaving=false;audio.pause();scWant=false;if(scReady)sc.pause();mark(false);clearTimeout(stopT)}
 function hear(f,url,long){const au=url||f.au;quiet();if(!sound||!au)return false;f={au};
-  if(f.au.startsWith('sc:')){scWant=true;if(scReady){const u=f.au.slice(3);if(u!==scNow){scNow=u;sc.load(u,{auto_play:true})}else{sc.seekTo(0);sc.play()}}}else{audio.src=f.au;audio.volume=1;audio.play().then(()=>mark(true)).catch(()=>{})}
+  if(f.au.startsWith('sc:')){scWant=true;if(scReady){const u=f.au.slice(3);if(u!==scNow){scNow=u;sc.load(u,{auto_play:true})}else{sc.seekTo(0);sc.play()}}}else{wire();ramp(1,.8,0);audio.src=f.au;audio.volume=1;audio.play().then(()=>mark(true)).catch(()=>{})}
   if(!url)stopT=setTimeout(quiet,28000);return true}
 const woke=new Set();
 function light(i,extra=[],play=-1){const main=new Set(i),sec=new Set(extra);txt.forEach(d=>d.classList.remove('rd'));
@@ -273,8 +284,10 @@ function withText(i){const c=D.ch[i],a={...cam},z=shot(c);
   const between=D.f.filter(f=>f.yw<=Math.max(a.y,z.y)&&f.yw>=Math.min(a.y,z.y)&&Math.abs(f.x-(a.x+z.x)/2)<900);
   const m=between.length?{x:between.reduce((s,f)=>s+f.x,0)/between.length,y:(a.y+z.y)/2}:{x:(a.x+z.x)/2,y:(a.y+z.y)/2};
   const T=4.2,read=Math.max(14,4+D.txt[c.t].p[lang].split(' ').length/3.8);let t=0,in_=false;
-  enter(i,false);hear(D.f[c.s],c.a);
+  enter(i,false);let heard=false;const wait=leaving&&!audio.paused?2:0;
   run(dt=>{t+=dt;
+    if(!heard&&t>=wait){heard=true;hear(D.f[c.s],c.a)}
+    if(t>T+read-3)leave();
     if(t<T){const p=ease(t/T),u=1-p,dip=1-.25*Math.sin(Math.PI*p);
       place({x:u*u*a.x+2*u*p*(2*m.x-(a.x+z.x)/2)+p*p*z.x,y:u*u*a.y+2*u*p*m.y+p*p*z.y,k:a.k*Math.pow(z.k/a.k,p)*dip})}
     else{const p=Math.min(1,(t-T)/read);place(shot(c,(1-Math.cos(Math.PI*p))/2))}
@@ -295,6 +308,7 @@ function noTextRun(i){const P=points(),n=P.length;P.unshift({x:P[0].x,y:P[0].y+5
   run(dt=>{u+=dt/DUR;blend=Math.min(1,blend+dt/2.5);
     const q=spline(P,u),p=ease(blend),kk=k*(1+.07*Math.sin(u*2.1));
     place({x:a.x+(q.x-a.x)*p,y:a.y+(q.y-a.y)*p,k:a.k+(kk-a.k)*p});wake();
+    if((idx+1.5-u)*DUR<FADE&&u<idx+1.5)leave((idx+1.5-u)*DUR);
     const j=Math.max(0,Math.min(n-1,Math.round(u)-1));if(j!==idx){if(!auto)return false;enter(j)}
     if(u>n+.45){finale();return false}})}
 function guide(){const g=$('#guide');g.innerHTML=T_.end.map(t=>`<p>${t}</p>`).join('');g.classList.add('on')}
