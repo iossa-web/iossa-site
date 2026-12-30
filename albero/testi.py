@@ -220,9 +220,9 @@ _A='/albero/audio/'; _L='/licensing/audio/'
 SUONA={'primo':('why-can-t-i',None,0),'teatro':('c-era-una-volta-scugnizzi',None,0),'dance':('again',None,0),
  'surrender':('surrender',None,0),'identita':('here-i-am',None,0),'fede':('risk-it-all',None,0),'voci':('feels-so-good',None,0),
  'cantammo':('m-shalem',None,0),'isaia':('criature',None,0),'altri':('spero',None,0),'life':('life-will-always-shine',None,0),
- 'roger':('gesu-e-vivo',_L+'gesuevivo.mp3',0),'klyma':('asia',None,0),'morales':('chill',None,0),'napoli':('n-appoco',None,0),
- 'musical':('m-shalem-il-musical-sulla-passione-di-gesu',_L+'orexiudaeorum.mp3',0),
- 'porta':('una-porta-di-speranza-live',_L+'montesanto-live.mp3',165.3),'tiberio':('eden-in-the-beginning',None,0),
+ 'roger':('gesu-e-vivo',_A+'gesu-e-vivo-intro.mp3',0),'klyma':('asia',None,0),'morales':('chill',None,0),'napoli':('n-appoco',None,0),
+ 'musical':('m-shalem-il-musical-sulla-passione-di-gesu',_A+'o-rex-iudaeorum.mp3',0),
+ 'porta':('una-porta-di-speranza-live',_A+'montesanto-live-anima.mp3',0),'tiberio':('eden-in-the-beginning',None,0),
  'oggi':('come-to-my-table',None,0)}
 # albero intero, in chiusura: M' Shalem (Musical Version) dal minuto 2:03
-FINE=('m-shalem-il-musical-sulla-passione-di-gesu',_L+'mshalem.mp3',123)
+FINE=('m-shalem-il-musical-sulla-passione-di-gesu',_A+'m-shalem-musical-finale.mp3',0)

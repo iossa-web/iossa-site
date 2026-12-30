@@ -242,7 +242,7 @@ for ch in CH:
     base_=set() if tid in('dance','fede','voci') else set(ch['g'])
     ch['g']=sorted((base_|near|more)-set(ch['f']))
     assert ch['a'],tid
-FIN=dict(s=find(FINE[0]),a=FINE[1]+'#t=%d'%FINE[2])
+FIN=dict(s=find(FINE[0]),a=FINE[1])
 vine=[]
 for a,b,t in INTRECCI:
     y0=min(yy(t)+260,FORK[a]-200,FORK[b]-200); y1=yy(t)-240

@@ -199,34 +199,66 @@ function fit(x0,y0,x1,y1,max=1.1){const top=topPad(),bot=64,h=innerHeight-top-bo
   return{x:(x0+x1)/2,y:(y0+y1)/2+(bot-top)/2/k,k}}
 function overview(){const b=bounds();return fit(b.x0,b.y0,b.x1,b.y1,1)}
 /* suono: solo gli mp3 disponibili, senza player in vista */
-/* due lettori: il brano nuovo entra mentre il precedente sta ancora uscendo */
-const PL=[new Audio(),new Audio()],GN=[],offT=[];let audio=PL[0],sound=true,stopT;
-let unlocked=false;
-/* il volume passa da Web Audio, perché iPhone ignora audio.volume */
-let ac;
-function wire(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-  if(navigator.audioSession)navigator.audioSession.type='playback';
-  ac=new C();PL.forEach((p,i)=>{GN[i]=ac.createGain();ac.createMediaElementSource(p).connect(GN[i]);GN[i].connect(ac.destination)})}
-  if(ac.state!=='running')ac.resume()}catch(e){}}
-function ramp(i,to,sec,from){if(!GN[i])return;const g=GN[i].gain,n=ac.currentTime,v=from===undefined?g.value:from;
-  g.cancelScheduledValues(n);g.setValueAtTime(v,n);g.linearRampToValueAtTime(to,n+sec)}
-/* passaggio: il brano sfuma per intero e subito entra il successivo, mentre la camera si sposta */
-const OUT=2.5,IN=.8;let pend,turn=0;
-const playing=()=>!audio.paused&&audio.dataset.au;
-function quiet(){turn++;clearTimeout(pend);PL.forEach((p,i)=>{clearTimeout(offT[i]);p.pause();delete p.dataset.au});scWant=false;if(scReady)sc.pause();mark(false);clearTimeout(stopT)}
-/* prepara il brano seguente nel lettore libero, così parte senza attesa */
-function ready(au){const p=PL[1-PL.indexOf(audio)];if(sound&&au&&p.paused&&p.dataset.next!==au){p.dataset.next=au;p.preload='auto';p.src=au;p.load()}}
-function hear(f,url){const au=url||f.au;clearTimeout(pend);if(!sound||!au){quiet();return false}
-  clearTimeout(stopT);wire();
-  const old=PL.indexOf(audio),i=1-old,p=PL[i],me=++turn;clearTimeout(offT[i]);p.pause();ramp(i,0,0,0);
-  if(p.dataset.next!==au||p.played.length){p.src=au}delete p.dataset.next;p.dataset.au=au;audio=p;p.volume=1;
-  const out=()=>{const q=PL[old];if(q.paused)return;ramp(old,0,.3);offT[old]=setTimeout(()=>q.pause(),350)};
-  p.play().then(()=>{if(me!==turn)return;out();ramp(i,1,IN,0);mark(true)}).catch(()=>{if(me===turn)out()});
+/* suono via Web Audio: un solo contesto, sbloccato al primo tocco; i brani sono decodificati e programmati
+   sull'orologio audio, così il successivo parte nell'istante in cui il precedente finisce di sfumare */
+let sound=true,stopT,ac,master;
+const keepOn=new Audio();keepOn.loop=true; /* un silenzio in riproduzione: su iPhone l'audio suona anche col tasto silenzioso */
+function unlock(){try{
+  if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    if(navigator.audioSession)navigator.audioSession.type='playback';
+    ac=new C();master=ac.createGain();master.connect(ac.destination);
+    const n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+    w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+    keepOn.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
+    const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(master);s.start()}
+  if(ac.state!=='running')ac.resume();
+  if(keepOn.paused)keepOn.play().catch(()=>{})}catch(e){}}
+['click','touchend','pointerup','keydown'].forEach(t=>addEventListener(t,unlock,true));
+// brani presi dal SoundCloud di Angelo: lettore nascosto, senza widget visibile
+let sc,scReady=false,scWant=false;
+var scNow;
+const mark=on=>$('#snd').setAttribute('aria-label',on?T_.playing:T_.audio);
+function scSetup(){const f=D.f.find(f=>f.au&&f.au.startsWith('sc:'));if(!f)return;
+  const fr=document.createElement('iframe');fr.allow='autoplay';fr.title='audio';fr.tabIndex=-1;fr.setAttribute('aria-hidden','true');
+  fr.style.cssText='position:fixed;left:-9999px;top:0;width:300px;height:120px;border:0';
+  scNow=f.au.slice(3);fr.src='https://w.soundcloud.com/player/?auto_play=false&url='+encodeURIComponent(f.au.slice(3));
+  const js=document.createElement('script');js.src='https://w.soundcloud.com/player/api.js';
+  js.onload=()=>{sc=SC.Widget(fr);sc.bind(SC.Widget.Events.READY,()=>{scReady=true;if(scWant)sc.play()});
+    sc.bind(SC.Widget.Events.PLAY_PROGRESS,()=>{if(scWant)mark(true);else sc.pause()})};
+  document.body.append(fr,js)}
+scSetup();
+/* passaggio: lunga dissolvenza in uscita, nessuna pausa, entrata di 0,3 secondi */
+const OUT=5,IN=.3,BUF=new Map();let want=null,live=[];
+function load(au){unlock();let p=BUF.get(au);
+  if(!p){p=fetch(au).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no)));
+    p.catch(()=>BUF.delete(au));BUF.set(au,p);while(BUF.size>4)BUF.delete(BUF.keys().next().value)}
+  return p}
+function ready(au){if(sound&&au&&!au.startsWith('sc:'))load(au)}
+function play(buf,at){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.loop=true;s.connect(g);g.connect(master);
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(1,at+IN);s.start(at);live.push({s,g,at});mark(true)}
+function drop(n){try{n.s.stop()}catch(e){}n.g.disconnect()}
+function quiet(){want=null;live.forEach(drop);live=[];scWant=false;if(scReady)sc.pause();mark(false);clearTimeout(stopT)}
+/* il volume resta udibile fino alla fine della dissolvenza */
+const CURVE=Float32Array.from({length:64},(_,i)=>i===63?0:Math.cos(Math.PI/2*Math.pow(i/63,1.7)));
+function start(au,long){if(want===au&&live.length)return;want=au;
+  load(au).then(buf=>{if(want!==au)return;const now=ac.currentTime;
+    /* un brano programmato ma non ancora partito viene sostituito, nello stesso istante */
+    live.filter(n=>n.at>now+.02).forEach(drop);live=live.filter(n=>n.at<=now+.02);
+    let at=now+.02;
+    if(live.length){const sec=long?OUT:.4;
+      live.forEach(n=>{if(!n.end){n.end=now+.01+sec;n.g.gain.cancelScheduledValues(now);
+        n.g.gain.setValueCurveAtTime(CURVE,now+.01,sec);n.s.stop(n.end+.02);
+        n.s.onended=()=>{live=live.filter(x=>x!==n);n.g.disconnect()}}});
+      at=Math.max(...live.map(n=>n.end))}
+    play(buf,at)}).catch(()=>{})}
+function hear(f,url){const au=url||f.au;if(!sound||!au){quiet();return false}
+  clearTimeout(stopT);
+  if(au.startsWith('sc:')){quiet();scWant=true;if(scReady){const u=au.slice(3);if(u!==scNow){scNow=u;sc.load(u,{auto_play:true})}else{sc.seekTo(0);sc.play()}}}
+  else start(au,false);
   if(!url)stopT=setTimeout(quiet,28000);return true}
-function swap(f,url){const au=url||f.au;clearTimeout(pend);if(!sound||!au){quiet();return}
-  if(playing()===au)return;
-  if(!playing()){hear(f,url);return}
-  ramp(PL.indexOf(audio),0,OUT);pend=setTimeout(()=>hear(f,url),(OUT-.3)*1000)}
+function swap(f,url){const au=url||f.au;if(!sound||!au){quiet();return}
+  if(au.startsWith('sc:')){hear(f,url);return}
+  clearTimeout(stopT);start(au,true)}
 const woke=new Set();
 function light(i,extra=[],play=-1){const main=new Set(i),sec=new Set(extra);txt.forEach(d=>d.classList.remove('rd'));
   world.querySelectorAll('.ln').forEach(p=>p.classList.toggle('hi',main.has(+p.dataset.a)||main.has(+p.dataset.b)));
@@ -274,7 +306,7 @@ function run(step){cancelAnimationFrame(craf);let last=performance.now();
 const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 /* con testo: viaggio lungo i rami, poi lettura. La camera parte quando il brano comincia a sfumare
    e arriva quando il successivo è già entrato */
-const TRIP=5.5;
+const TRIP=7;
 const nextSong=i=>i<D.ch.length-1?D.ch[i+1].a:D.fin.a;
 function withText(i){const c=D.ch[i],a={...cam},z=shot(c);
   const between=D.f.filter(f=>f.yw<=Math.max(a.y,z.y)&&f.yw>=Math.min(a.y,z.y)&&Math.abs(f.x-(a.x+z.x)/2)<900);
@@ -315,7 +347,7 @@ function guide(){const g=$('#guide');g.innerHTML=T_.end.map(t=>`<p>${t}</p>`).jo
 function unguide(){$('#guide').classList.remove('on')}
 $('#guide').onclick=unguide;
 /* fine del percorso: albero intero e istruzioni per i filtri */
-function finale(){setAuto(false);cancelAnimationFrame(craf);closeCard();unhint();grow(0);D.f.forEach((f,i)=>woke.add(i));light([],[],D.fin.s);guide();fly(overview(),5500);swap(D.f[D.fin.s],D.fin.a)}
+function finale(){setAuto(false);cancelAnimationFrame(craf);closeCard();unhint();grow(0);D.f.forEach((f,i)=>woke.add(i));light([],[],D.fin.s);guide();fly(overview(),7000);swap(D.f[D.fin.s],D.fin.a)}
 function walk(i){
   unguide();open();i=Math.max(0,Math.min(D.ch.length-1,i));clearTimeout(tmr);closeCard();
   if(!auto){enter(i,false);const c=D.ch[i];swap(D.f[c.s],c.a);fly(noText()?{...center(region(c)),k:phone()?.42:.6}:shot(c));return}
