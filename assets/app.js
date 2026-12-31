@@ -37,7 +37,7 @@
     if (!a || e.metaKey || e.ctrlKey) return;
     e.preventDefault();
     var src = a.dataset.id
-      ? 'https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&rel=0'
+      ? 'https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)
       : 'https://www.youtube-nocookie.com/embed/videoseries?list=' + a.dataset.list + '&autoplay=1&rel=0';
     var f = d.createElement('iframe');
     f.src = src; f.title = a.getAttribute('aria-label') || 'YouTube';
@@ -138,13 +138,14 @@
         });
         b.addEventListener('mouseleave', stop);
       }
+      function ytu(f){var n=0,dn=0;function p(c,a){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:c,args:a||[]}),'*')}catch(x){}}addEventListener('message',function(e){if(e.source!==f.contentWindow||dn)return;var d;try{d=JSON.parse(e.data)}catch(x){return}if(d&&d.info&&d.info.muted===true){dn=1;p('unMute');p('setVolume',[100])}});f.addEventListener('load',function(){var t=setInterval(function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(x){}if(++n>10)clearInterval(t)},500)})}
       b.addEventListener('click', function () {
         stop();
         var f = d.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+        f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);
         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'YouTube';
         f.className = 'ar-yt ar-if' + (b.dataset.short ? ' ar-sh' : '');
-        b.replaceWith(f);
+        b.replaceWith(f); ytu(f);
       });
     });
     [].forEach.call(d.querySelectorAll('.bcarw'), function (w) {
